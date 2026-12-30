@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+<defs><linearGradient id="bud"><stop offset="0" stop-color="#f5b562"/><stop offset="1" stop-color="#ffe4a6"/></linearGradient></defs>
+<path d="M40 40C35 38.5 29.5 34 26 27" fill="none" stroke="#78a26b" stroke-width="1.7" stroke-linecap="round"/>
+<g transform="translate(26 27) rotate(-125)"><path d="M0 0C0 -4.8 6.3 -5.52 14 0C6.3 5.52 0 4.8 0 0Z" fill="url(#bud)"/><path d="M2.1 0.96Q7.7 2.64 13.3 0" fill="none" stroke="#eea95a" stroke-opacity=".7" stroke-width=".7" stroke-linecap="round"/><path d="M0 0C2 -2.3 5 -2.3 6.5 0C5 1.5 2 1.5 0 0Z" transform="rotate(-28)" fill="#78a26b"/><path d="M0 0C2 -2.3 5 -2.3 6.5 0C5 1.5 2 1.5 0 0Z" transform="rotate(28)" fill="#78a26b"/></g>
+</svg>

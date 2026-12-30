@@ -121,7 +121,7 @@ for(const rail of document.querySelectorAll('[data-study-page="concepts"]')){
  window.addEventListener('resize',scheduleConceptLinks);
  window.addEventListener('hashchange',()=>{pendingHashTopic=linkedHashTopic();scheduleConceptLinks();});
  document.addEventListener('toggle',scheduleConceptLinks,true);
- document.addEventListener('ai-idea-change',scheduleConceptLinks);
+ document.addEventListener('concept-idea-change',scheduleConceptLinks);
  function cancelPendingHash(){
   if(!pendingHashTopic)return;
   pendingHashTopic=undefined;

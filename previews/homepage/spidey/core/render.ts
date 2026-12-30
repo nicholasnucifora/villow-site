@@ -18,50 +18,47 @@ export function stringDeviceWidth(a: AnchorFrame, pixelRatio: number) {
 }
 
 /**
- * Draws the string and particles on a viewport-sized canvas. Simulation works
- * in document px; this is where they're shifted by the scroll offset into the
- * viewport. (The spider itself is spider.ts.)
+ * Draws the string and particles. Simulation works in document px; the canvas
+ * may cover the viewport or a smaller stage.
  */
 export function createRenderer(root: HTMLElement, canvas: HTMLCanvasElement) {
-  const ctx = canvas.getContext("2d")!;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas unavailable");
   let scaleX = 1;
   let scaleY = 1;
   let color = "";
 
-  // Exactly one canvas pixel per device pixel, so nothing drawn on it gets resampled (blurry or shimmery).
-  const fit = (cssWidth: number, cssHeight: number, deviceWidth?: number, deviceHeight?: number) => {
+  // Match CSS pixels on every frame so resizing and zoom keep the grab targets aligned.
+  const fit = () => {
+    const { width: cssWidth, height: cssHeight } = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = deviceWidth ?? Math.round(cssWidth * dpr);
-    canvas.height = deviceHeight ?? Math.round(cssHeight * dpr);
+    const width = Math.max(1, Math.round(cssWidth * dpr));
+    const height = Math.max(1, Math.round(cssHeight * dpr));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
     scaleX = canvas.width / (cssWidth || 1);
     scaleY = canvas.height / (cssHeight || 1);
   };
-  const observer = new ResizeObserver(([entry]) => {
-    const device = entry.devicePixelContentBoxSize?.[0];
-    fit(entry.contentRect.width, entry.contentRect.height, device?.inlineSize, device?.blockSize);
-  });
-  try {
-    observer.observe(canvas, { box: "device-pixel-content-box" });
-  } catch {
-    observer.observe(canvas);
-  }
-  fit(canvas.clientWidth, canvas.clientHeight);
+  fit();
 
   // Colour comes from CSS (`color` on the root), so it follows light/dark mode.
   const readColor = () => (color = getComputedStyle(root).color);
   readColor();
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColor);
+  const scheme = matchMedia("(prefers-color-scheme: dark)");
+  scheme.addEventListener("change", readColor);
 
   return {
+    dispose() { scheme.removeEventListener("change", readColor); },
     /** Device px per CSS px on the canvas. */
     get pixelRatio() {
+      fit();
       return scaleX;
     },
 
     /**
      * `alpha`: how far between the last two physics steps to draw (see Rope.at).
      * `drawSpider` draws on top of the string, in the same document-px space.
-     * `stringShift` nudges the string sideways (CSS px) to sit on the pixel grid.
+     * `threadContact` meets the rendered body after its pose transforms.
      * `thread` is the colour picked in the Spider Den (silk follows the page's ink).
      */
     draw(
@@ -70,11 +67,12 @@ export function createRenderer(root: HTMLElement, canvas: HTMLCanvasElement) {
       a: AnchorFrame,
       alpha: number,
       drawSpider?: (ctx: CanvasRenderingContext2D) => void,
-      stringShift = 0,
+      threadContact?: Point,
       thread: keyof typeof THREADS = "silk",
     ) {
-      const sx = window.scrollX;
-      const sy = window.scrollY;
+      const bounds = canvas.getBoundingClientRect();
+      const sx = bounds.left + window.scrollX;
+      const sy = bounds.top + window.scrollY;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -82,8 +80,9 @@ export function createRenderer(root: HTMLElement, canvas: HTMLCanvasElement) {
       ctx.strokeStyle = color;
 
       const pts = rope.points.map((_, i) => rope.at(i, alpha));
+      pts[0] = a;
+      if (threadContact) pts[pts.length - 1] = threadContact;
       ctx.save();
-      ctx.translate(stringShift, 0);
       ctx.strokeStyle = threadStyle(ctx, thread, pts, color);
       drawString(ctx, pts, stringDeviceWidth(a, scaleX) / scaleX);
       ctx.restore();

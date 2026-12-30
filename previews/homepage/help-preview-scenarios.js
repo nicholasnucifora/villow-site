@@ -1,9 +1,13 @@
+import { oneTimeCurrencies } from './help-currency.js';
+
 // Local design fixtures. These use the real support controller and markup.
 const group = (name, entries) => entries.map(([id, label, options = {}]) => ({ id, label, group: name, ...options }));
 export const supportScenarios = [
   ...group('Payments', [
     ['payment-once', 'One-time support'], ['payment-monthly', 'Monthly support', { monthly: true }],
-    ['payment-custom', 'Custom amount', { amount: '12.34' }], ['payment-currency', 'Currency estimate', { currency: 'USD' }],
+    ['payment-custom', 'Custom amount', { amount: '12.34' }],
+    ['payment-local-currency', 'One-time currency picker', { suggestedCurrency: 'USD' }],
+    ['payment-currency', 'Monthly currency estimate', { currency: 'USD', monthly: true }],
     ['payment-invalid', 'Amount below the minimum', { amount: '4', submit: 'checkout' }],
     ['payment-opening', 'Opening checkout', { submit: 'checkout', waiting: 'checkout' }],
     ['payment-error', 'Checkout error', { submit: 'checkout', failure: 'checkout' }],
@@ -14,7 +18,7 @@ export const supportScenarios = [
     ['payment-processing', 'Payment still confirming', { payment: 'returned', receipt: { payment: 'processing' } }],
     ['payment-cancelled', 'Checkout cancelled', { payment: 'cancelled' }],
     ['payment-paused', 'Payments unavailable', { payments: false }],
-    ['currency-unavailable', 'Currency estimates unavailable', { failure: 'exchange-rates' }],
+    ['currency-unavailable', 'Currency estimates unavailable', { currency: 'USD', monthly: true, failure: 'exchange-rates' }],
     ['service-unavailable', 'Connection unavailable', { failure: 'config' }],
   ]),
   ...group('Discord · email', [
@@ -56,7 +60,7 @@ export const supportScenarios = [
     ['messages-empty', 'No messages yet'], ['messages', 'Supporter messages', { feed: true }],
     ['messages-loading', 'Messages loading · stays hidden', { waiting: 'supporters' }],
     ['messages-error', 'Messages unavailable · stays hidden', { failure: 'supporters' }],
-    ['privacy', 'Sharing & privacy', { email: 'removal' }],
+    ['privacy', 'Sharing details', { email: 'removal' }],
     ['removal-sending', 'Sending removal email', { email: 'removal', send: true, waiting: 'removal-request' }],
     ['removal-email', 'Removal email requested', { email: 'removal', send: true }],
     ['removal-email-failed', 'Removal email error', { email: 'removal', send: true, failure: 'removal-request' }],
@@ -77,7 +81,14 @@ const fixtureNotes = [
   ['Morgan', 'More room for the things I actually care about. Thank you.'],
   ['Riley', 'Here’s to thoughtful tools and a better web.'],
 ];
-const supporters = Array.from({ length: 50 }, (_, i) => ({ displayName: fixtureNotes[i % 6][0], message: fixtureNotes[i % 6][1], kind: i % 2 ? 'once' : 'monthly', monthlyStatus: i % 3 ? 'active' : 'previous', amount: [500, 1234, 1000, 2000][i % 4], currency: 'aud', date: new Date(Date.UTC(2026, 10, 5 - i)).toISOString().slice(0, 10) }));
+const fixtureAmounts = [500, 25000, 5000, 10000, null, 2500];
+const supporters = Array.from({ length: 50 }, (_, i) => {
+  const index = i % fixtureNotes.length;
+  const [displayName, message] = fixtureNotes[index];
+  const amount = fixtureAmounts[index];
+  return { displayName, message, kind: i % 2 ? 'once' : 'monthly', monthlyStatus: i % 3 ? 'active' : 'previous',
+    ...(amount ? { amount, currency: 'aud' } : {}), previewSample: true, date: new Date(Date.UTC(2026, 10, 5 - i)).toISOString().slice(0, 10) };
+});
 
 export function createSupportPreview(search) {
   const params = new URLSearchParams(search);
@@ -98,7 +109,9 @@ export function createSupportPreview(search) {
         throw Object.assign(new Error(message), { status });
       }
       switch (route) {
-        case 'config': return { enabled: state.payments !== false, mode: 'live', currency: 'aud', portal: 'https://billing.stripe.com/p/login/preview', discord: { enabled: state.discord !== false }, messageReview: state.receipt ? 'automatic' : 'manual' };
+        case 'config': return { enabled: state.payments !== false, mode: 'live', currency: 'aud', oneTimeCurrencies,
+          suggestedCurrency: state.suggestedCurrency ?? 'AUD', monthlyAmounts: [10, 20, 50], portal: 'https://billing.stripe.com/p/login/preview',
+          discord: { enabled: state.discord !== false }, messageReview: state.receipt ? 'automatic' : 'manual' };
         case 'checkout-status': return state.receipt || { payment: 'processing' };
         case 'exchange-rates': return { base: 'AUD', date: '2026-11-05', rates: { AUD: 1, USD: .65, EUR: .60, GBP: .5, JPY: 100 }, dates: {} };
         case 'supporters': {
@@ -134,7 +147,11 @@ export async function applySupportPreview(preview, { root, configReady, ratesRea
   if (state.feed) await feedReady;
   const get = selector => root.querySelector(selector);
   const change = element => element.dispatchEvent(new Event('change', { bubbles: true }));
-  if (state.monthly) { get('input[name="kind"][value="monthly"]').checked = true; change(get('[data-checkout]')); }
+  if (state.monthly) {
+    const monthly = get('input[name="kind"][value="monthly"]');
+    monthly.checked = true;
+    change(monthly);
+  }
   if (state.amount) {
     get('input[name="amount"][value="custom"]').checked = true;
     get('#help-custom-value').value = state.amount;

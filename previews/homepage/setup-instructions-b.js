@@ -1,12 +1,12 @@
 import {initialiseExtensionGuides} from './setup-extension-guide-b.js';
 import {createSetupTransition} from './setup-transitions.js';
 import './setup-motion.js';
-import {previewPageURL} from './preview-pages.js';
+import {previewPageURL,previewPages} from './preview-pages.js';
 
 const descriptions = {
- web: ['Set up or join a Villow.', 'Use your own installation, or join someone you trust.'],
+ web: ['Set up or join a Villow.', 'Create your own private Villow, or join one run by someone you trust.'],
  extension: ['Set up the extension.', 'Choose your device and browser to start watching on YouTube with your chosen limits.'],
- both: ['Set up or join a Villow.', 'Use your own installation, or join someone you trust.'],
+ both: ['Set up or join a Villow.', 'Create your own private Villow, or join one run by someone you trust.'],
 };
 const choices = [...document.querySelectorAll('[data-instructions-path]')];
 const content = document.querySelector('[data-setup-content]');
@@ -33,8 +33,15 @@ function renderPath(path) {
   else choice.removeAttribute('aria-current');
  });
  document.querySelectorAll('[data-hosting-link]').forEach(link => { link.href = `${previewPageURL('setup-hosting')}?path=${path}`; });
+ document.querySelectorAll('.setup-manual-link').forEach(link => {
+  const url = new URL(link.href);
+  url.searchParams.set('path', path);
+  link.href = url.href;
+ });
  document.querySelectorAll('.setup-instructions-back').forEach(link => {
-  link.href = `${previewPageURL('setup')}?choice=${path === 'web' ? 'no' : 'yes'}`;
+  const from = new URLSearchParams(location.search).get('from');
+  const preset = from && previewPages.setup.presets.some(([key])=>key===from) ? from : undefined;
+  link.href = previewPageURL('setup',preset);
  });
  displayedPath = path;
 }

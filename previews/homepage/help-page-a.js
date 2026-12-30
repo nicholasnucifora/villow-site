@@ -1,10 +1,14 @@
-import { roundedEstimate, money, amountIssue } from './help-currency.js';
+import { audContribution, oneTimeCurrencies as currencyCatalog, currencyForLocales, roundedEstimate, money, amountIssue } from './help-currency.js';
 import { mountSupporterFeed } from './help-support-feed.js';
 import { mountCheckoutReturn } from './help-checkout-return.js';
 import { createSupportPreview, applySupportPreview, previewLocation } from './help-preview-scenarios.js';
 import { mountSupportStates } from './help-preview-controls.js';
 import { mountSupportPreviewMotion } from './help-preview-motion.js';
+const pageParams = new URLSearchParams(location.search);
 const preview = createSupportPreview(location.search);
+const isLoopback = ['http://127.0.0.1:4411', 'http://localhost:4411'].includes(location.origin);
+const sandboxOrigin = isLoopback || ['http://127.0.0.1:4412', 'http://localhost:4412'].includes(location.origin);
+const sandboxCheckout = sandboxOrigin && !preview && pageParams.get('stripe-sandbox') === '1';
 function previewNavigate(state) {
   if (window.parent !== window) window.parent.postMessage({ type: 'help-preview-select', state }, location.origin);
   else location.assign(previewLocation(state, location.href));
@@ -21,7 +25,7 @@ if (preview) {
 } else mountSupportStates();
 mountSupportPreviewMotion();
 // Owner-authorised live integration; design files still remain local.
-const api = 'https://fixtheweb-support.nuciforan.workers.dev/v1/projects/villow';
+const api = sandboxCheckout ? '/__support-sandbox/v1/projects/villow' : 'https://fixtheweb-support.nuciforan.workers.dev/v1/projects/villow';
 const root = document.querySelector('[data-support]');
 if (root) {
   const get = selector => root.querySelector(selector);
@@ -29,7 +33,16 @@ if (root) {
   const pay = get('[data-pay]');
   const status = get('[data-payment-status]');
   const custom = get('#help-custom-value');
+  const currencySelect = get('[data-currency]');
+  const presetChoices = checkout.querySelectorAll('[data-amount-kinds]');
+  const customChoice = get('[data-custom-option]');
   const removal = get('[data-removal]');
+  const sandboxSetup = get('[data-stripe-sandbox-setup]');
+  if (sandboxCheckout) {
+    get('[data-stripe-sandbox]').hidden = false;
+    get('[data-open-discord]').hidden = true;
+    get('.help-inline-tools').hidden = true;
+  }
   const openDialog = dialog => { if (!dialog.open) dialog.showModal(); };
   root.querySelectorAll('[data-close-dialog]').forEach(button => {
     button.addEventListener('click', () => button.closest('dialog').close());
@@ -42,28 +55,42 @@ if (root) {
   });
   let enabled = false;
   let configured = false;
+  // The original live configuration offers A$10 and A$20 from the new menu.
+  let monthlyAmounts = [10, 20];
   let token = null;
   // Explicit all-sample view. The normal loopback preview adds only enough
   // labelled samples for two distinct rows while real messages are sparse.
-  let exampleMode = new URLSearchParams(location.search).get('example-messages') === '1';
+  let exampleMode = isLoopback && new URLSearchParams(location.search).get('example-messages') === '1';
+  if (exampleMode) {
+    for (const link of document.querySelectorAll('[data-study-page="help"] .preview-tabs a')) {
+      const url = new URL(link.href);
+      url.searchParams.set('example-messages', '1');
+      link.href = url.href;
+    }
+  }
   let checkoutBusy = false;
-  let currency = 'AUD';
-  let rates = { AUD: 1 };
+  let payableCurrencies = { AUD: audContribution };
+  let oneTimeCurrencies = isLoopback || sandboxCheckout ? currencyCatalog : payableCurrencies;
+  const rates = { AUD: 1 };
+  const sandboxCurrency = sandboxCheckout ? pageParams.get('currency') : null;
+  const sandboxAmount = sandboxCheckout ? pageParams.get('amount') : null;
+  let keepSelectedCurrency = Object.hasOwn(currencyCatalog, sandboxCurrency);
+  let preferredCurrency = keepSelectedCurrency ? sandboxCurrency : 'AUD';
   let discordEnabled = false;
   let discordToken = null;
   const examples = [
-    { displayName: 'Alex', message: 'A calmer way to spend time online. I came for a little more control over my feed, and stayed because the small details make it feel like someone is on my side. Thank you.', kind: 'monthly', monthlyStatus: 'active', date: '2026-11-03' },
-    { displayName: 'Sam', message: 'Small projects with big ideas deserve room to grow. Keep going!', kind: 'once', date: '2026-11-02' },
-    { displayName: 'Taylor', message: 'Thanks for putting people first. Looking forward to what comes next.', kind: 'monthly', monthlyStatus: 'active', date: '2026-11-01' },
-    { displayName: 'Jamie', message: 'The internet can feel different. I love having somewhere that helps me choose what to watch, then gives me room to get on with the rest of my day. Thanks for taking the time to build this with care. Happy to support the small joys that make it feel human.', kind: 'once', date: '2026-10-31' },
-    { displayName: 'Morgan', message: 'More room for the things I actually care about. Thank you.', kind: 'monthly', monthlyStatus: 'active', date: '2026-10-30' },
-    { displayName: 'Riley', message: 'Here’s to thoughtful tools and a better web.', kind: 'once', date: '2026-10-29' },
-    { displayName: 'Casey', message: 'Love seeing this idea take shape, one update at a time.', kind: 'once', date: '2026-10-28' },
-    { displayName: 'Jordan', message: 'A little encouragement from someone cheering you on.', kind: 'monthly', monthlyStatus: 'active', date: '2026-10-27' },
-    { displayName: 'Robin', message: 'It’s good to have a choice about how we spend our time.', kind: 'once', date: '2026-10-26' },
+    { displayName: 'Alex', message: 'A calmer way to spend time online. I came for a little more control over my feed, and stayed because the small details make it feel like someone is on my side. Thank you.', kind: 'monthly', monthlyStatus: 'active', amount: 5000 },
+    { displayName: 'Sam', message: 'Small projects with big ideas deserve room to grow. Keep going!', kind: 'once', amount: 25000 },
+    { displayName: 'Taylor', message: 'Thanks for putting people first. Looking forward to what comes next.', kind: 'monthly', monthlyStatus: 'active' },
+    { displayName: 'Jamie', message: 'The internet can feel different. I love having somewhere that helps me choose what to watch, then gives me room to get on with the rest of my day. Thanks for taking the time to build this with care. Happy to support the small joys that make it feel human.', kind: 'once', amount: 2500 },
+    { displayName: 'Morgan', message: 'More room for the things I actually care about. Thank you.', kind: 'once', amount: 10000 },
+    { displayName: 'Riley', message: 'Here’s to thoughtful tools and a better web.', kind: 'monthly', monthlyStatus: 'active', amount: 1000 },
+    { displayName: 'Casey', message: 'Love seeing this idea take shape, one update at a time.', kind: 'once', amount: 2500 },
+    { displayName: 'Jordan', message: 'A little encouragement from someone cheering you on.', kind: 'monthly', monthlyStatus: 'active', amount: 2000 },
+    { displayName: 'Robin', message: 'It’s good to have a choice about how we spend our time.', kind: 'once', amount: 10000 },
   ];
   examples.forEach((entry, index) => {
-    entry.amount = [500, 1000, 2000, 1234][index % 4];entry.currency = 'aud';
+    if (entry.amount) entry.currency = 'aud';
     entry.date = new Date(Date.now() - (index + 1) * 86400000).toISOString().slice(0, 10);
   });
   const failure = 'Something went wrong. Please try again in a moment.';
@@ -78,95 +105,170 @@ if (root) {
     if (!response.ok) { const error = new Error(data.error || failure); error.status = response.status; throw error; }
     return data;
   }
+  if (sandboxCheckout) sandboxSetup.addEventListener('submit', async event => {
+    event.preventDefault();
+    const input = sandboxSetup.elements.key;
+    const key = input.value;
+    input.value = '';
+    const button = sandboxSetup.querySelector('button');
+    const feedback = get('[data-stripe-setup-status]');
+    button.disabled = true;
+    feedback.textContent = 'Checking the sandbox key…';
+    try {
+      await request('setup', { key });
+      await configureCheckout();
+      feedback.textContent = '';
+      currencySelect.focus();
+    } catch (error) {
+      feedback.textContent = error.message || failure;
+      input.focus();
+    } finally { button.disabled = false; }
+  });
+  function opensSandbox(kind, currency) {
+    return kind === 'once' && isLoopback && !sandboxCheckout && !preview && !Object.hasOwn(payableCurrencies, currency);
+  }
+  function currencyForKind(kind) {
+    return kind === 'monthly' || Object.hasOwn(oneTimeCurrencies, preferredCurrency) ? preferredCurrency : 'AUD';
+  }
+  function updateCurrencyOptions() {
+    const kind = checkout.elements.kind.value;
+    const once = kind === 'once';
+    const names = new Intl.DisplayNames(['en'], { type: 'currency' });
+    const codes = Object.keys(once ? oneTimeCurrencies : { ...oneTimeCurrencies, ...rates }).sort();
+    currencySelect.replaceChildren(...codes.map(code => new Option(`${code} — ${names.of(code)}`, code)));
+    currencySelect.value = currencyForKind(kind);
+    currencySelect.disabled = codes.length === 1;
+    get('[data-currency-purpose]').textContent = once ? 'Payment currency' : 'Display currency';
+  }
   function updateAmount() {
-    let data = new FormData(checkout);
-    const once = data.get('kind') === 'once';
-    if (!once && data.get('amount') === 'custom') {
-      get('input[name="amount"][value="10"]').checked = true;
-      data = new FormData(checkout);
+    const kind = checkout.elements.kind.value;
+    const once = kind === 'once';
+    const currency = currencyForKind(kind);
+    const contribution = once ? oneTimeCurrencies[currency] : audContribution;
+    const estimate = !once && currency !== 'AUD';
+    const rate = estimate ? rates[currency] : undefined;
+    const displayCurrency = estimate && !rate ? 'AUD' : currency;
+    const displayAmount = amount => rate ? roundedEstimate(amount, rate, currency) : amount;
+    const sandboxTest = opensSandbox(kind, currency);
+    let presetIndex = 0;
+    for (const choice of presetChoices) {
+      const radio = choice.querySelector('input');
+      choice.hidden = !choice.dataset.amountKinds.split(' ').includes(kind);
+      const label = choice.querySelector('[data-preset-amount]');
+      const aud = Number(label.dataset.presetAmount);
+      const value = once && !choice.hidden ? contribution.presets[presetIndex++] : aud;
+      radio.value = String(value);
+      radio.disabled = choice.hidden || (!once && !monthlyAmounts.includes(Number(radio.value)));
+      label.textContent = displayCurrency === 'AUD' ? `$${value}` : money(displayAmount(value), displayCurrency);
+      label.classList.toggle('help-price-long', label.textContent.length > 8);
+      label.classList.toggle('help-price-very-long', label.textContent.length > 12);
     }
-    const isCustom = once && data.get('amount') === 'custom';
-    get('[data-custom-option]').hidden = !once;
+    customChoice.hidden = !once;
+    customChoice.querySelector('[type="radio"]').disabled = !once;
+    const selected = checkout.querySelector('[name="amount"]:enabled:checked') || checkout.querySelector('[name="amount"]:enabled');
+    if (selected) selected.checked = true;
+    const selectedAmount = selected?.value || '';
+    const isCustom = once && selectedAmount === 'custom';
     get('[data-custom-label]').hidden = isCustom;
     get('[data-custom-input]').hidden = !isCustom;
     custom.disabled = !isCustom;
     custom.required = isCustom;
+    custom.inputMode = contribution.decimals === 0 ? 'numeric' : 'decimal';
+    custom.maxLength = String(contribution.maximum).length + (contribution.decimals ? 3 : 0);
+    get('[data-custom-currency]').textContent = currency === 'AUD' ? 'A$' : currency;
+    get('[data-custom-currency]').classList.toggle('help-custom-code', currency !== 'AUD');
+    get('[data-custom-amount-label]').textContent = `Your amount in ${currency}`;
     root.querySelectorAll('[data-per-month]').forEach(el => { el.hidden = once; });
-    const amount = isCustom ? custom.value : data.get('amount');
-    const issue = amountIssue(amount);
+    get('[data-renewal-note]').hidden = once;
+    const amount = isCustom ? custom.value.trim().replace(',', '.') : selectedAmount;
+    const issue = amountIssue(amount, once ? currency : 'AUD', contribution);
     const valid = !issue;
-    const foreign = currency !== 'AUD';
-    const displayable = /^\d+(\.\d{1,2})?$/.test(amount) && Number(amount) <= 10000;
-    const formatted = displayable ? money(foreign ? roundedEstimate(Number(amount), rates[currency], currency) : Number(amount), currency) : '';
-    get('[data-pay-label]').textContent = `Support${formatted ? ` with ${formatted}` : ''}${once ? '' : ' / month'}`;
-    pay.disabled = !enabled || !configured || !valid || checkoutBusy;
+    const value = Number(amount);
+    const formatted = valid ? money(displayAmount(value), displayCurrency,
+      once ? 'symbol' : 'narrowSymbol', once ? contribution.decimals : undefined) : '';
+    const action = sandboxTest ? `Test${formatted ? ` ${formatted}` : ''} in Stripe sandbox` : `Support${formatted ? ` with ${formatted}` : ''}${once ? '' : ' / month'}`;
+    get('[data-pay-label]').textContent = checkoutBusy ? 'Opening checkout…' : action;
+    pay.disabled = !valid || checkoutBusy || (!sandboxTest && (!enabled || !configured));
     pay.setAttribute('aria-busy', String(checkoutBusy));
+    status.classList.toggle('sr-only', checkoutBusy);
     const wrap = get('[data-pay-wrap]');
     const tip = get('[data-amount-tip]'); tip.textContent = issue; tip.hidden = valid;
     wrap.classList.toggle('has-amount-issue', !valid);
     if (valid) { wrap.removeAttribute('tabindex'); wrap.removeAttribute('aria-describedby'); }
     else { wrap.tabIndex = 0; wrap.setAttribute('aria-describedby', 'help-amount-tip'); }
     custom.setAttribute('aria-invalid', String(isCustom && !valid && !!amount));
-    root.querySelectorAll('[data-preset-amount]').forEach(el => {
-      const aud = Number(el.dataset.presetAmount);
-      el.textContent = foreign ? money(roundedEstimate(aud, rates[currency], currency), currency) : `$${aud}`;
-      el.classList.toggle('help-price-long', el.textContent.length > 8);
-      el.classList.toggle('help-price-very-long', el.textContent.length > 12);
-    });
     get('[data-currency-label]').textContent = currency;
-    get('[data-exchange-note]').hidden = !foreign;
-    get('[data-exchange-note]').textContent = foreign
-      ? `${displayable ? `Charged ${money(Number(amount))}${once ? '' : ' per month'}. ` : ''}Conversion is an estimate; your bank’s rate may differ.`
-      : '';
+    const exchangeNote = get('[data-exchange-note]');
+    exchangeNote.hidden = !estimate;
+    if (estimate) {
+      const charge = valid ? `Charged ${money(value)} per month. ` : '';
+      const exchange = rate ? 'Conversion is an estimate; your bank’s rate may differ.' : `The ${currency} estimate is temporarily unavailable.`;
+      exchangeNote.textContent = charge + exchange;
+    } else exchangeNote.textContent = '';
   }
-  checkout.addEventListener('input', updateAmount);
+  custom.addEventListener('input', () => { keepSelectedCurrency = true; updateAmount(); });
   checkout.addEventListener('change', event => {
+    if (event.target === currencySelect) {
+      const previousPaymentCurrency = currencyForKind('once');
+      preferredCurrency = currencySelect.value;
+      keepSelectedCurrency = true;
+      if (previousPaymentCurrency !== currencyForKind('once')) custom.value = '';
+    }
+    if (event.target.name === 'kind') updateCurrencyOptions();
+    if (event.target.name === 'amount' && checkout.elements.kind.value === 'once') keepSelectedCurrency = true;
     updateAmount();
     if (event.target.value === 'custom') custom.focus();
   });
-  get('[data-currency]').addEventListener('change', event => {
-    currency = Object.hasOwn(rates, event.target.value) ? event.target.value : 'AUD';
-    updateAmount();
-  });
+  updateCurrencyOptions();
   const ratesReady = (async () => {
     try {
       const result = await request('exchange-rates');
       if (result.base !== 'AUD') return;
-      const names = new Intl.DisplayNames(['en'], { type: 'currency' });
       const currencies = new Set(Intl.supportedValuesOf('currency').filter(code => !['XAU', 'XAG', 'XPD', 'XPT', 'XDR', 'XXX', 'XTS'].includes(code)));
       for (const [code, rate] of Object.entries(result.rates)) {
         if (code === 'AUD' || !currencies.has(code) || !Number.isFinite(rate) || rate <= 0) continue;
         rates[code] = rate;
-        const option = document.createElement('option'); option.value = code;
-        option.textContent = `${code} — ${names.of(code)}`;
-        get('[data-currency]').append(option);
       }
+      if (checkout.elements.kind.value === 'monthly') { updateCurrencyOptions(); updateAmount(); }
     } catch {
-      get('[data-currency]').disabled = true;
-      get('[data-currency]').title = 'Currency estimates are temporarily unavailable.';
+      // AUD checkout and exact one-time currency choices do not require rates.
     }
   })();
   checkout.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!enabled || !configured || checkoutBusy) return;
+    if (pay.disabled) return;
     const data = new FormData(checkout);
-    const amount = data.get('amount') === 'custom' ? custom.value : String(data.get('amount'));
-    if (amountIssue(amount)) { updateAmount(); custom.focus(); return; }
+    const kind = data.get('kind');
+    const currency = kind === 'once' ? currencyForKind('once') : 'AUD';
+    const amount = data.get('amount') === 'custom' ? custom.value.trim().replace(',', '.') : String(data.get('amount'));
+    if (amountIssue(amount, currency, oneTimeCurrencies[currency])) { updateAmount(); custom.focus(); return; }
+    if (opensSandbox(kind, currency)) {
+      const sandboxPage = new URL('/support', 'http://127.0.0.1:4412');
+      sandboxPage.search = new URLSearchParams({ 'stripe-sandbox': '1', currency, amount });
+      sandboxPage.hash = 'financial-support';
+      location.assign(sandboxPage.href);
+      return;
+    }
     checkoutBusy = true; updateAmount(); status.textContent = 'Opening checkout…';
     try {
-      const result = await request('checkout', { kind: data.get('kind'), amount });
+      const result = await request('checkout', { kind, amount, ...(currency === 'AUD' ? {} : { currency }) });
       if (preview) { previewNavigate('payment-complete'); return; }
       const target = new URL(result.url);
       if (!['https://checkout.stripe.com', 'https://buy.stripe.com'].includes(target.origin)) throw new Error(failure);
+      const isTestSession = target.origin === 'https://checkout.stripe.com' && target.pathname.split('/').at(-1).startsWith('cs_test_');
+      if (sandboxCheckout && !isTestSession) throw new Error(failure);
       location.assign(target.href);
     } catch (error) { status.textContent = error.message || failure; checkoutBusy = false; updateAmount(); }
   });
-  const feed = mountSupporterFeed(root, { request, examples: () => exampleMode ? examples : null, previewSamples: () => preview ? [] : examples, readable:true });
+  // The explicit comparison shows all five amounts in order, then a private-amount note.
+  const comparisonExamples = examples.slice(0, 6).sort((a, b) => (a.amount ?? Infinity) - (b.amount ?? Infinity));
+  const feed = mountSupporterFeed(root, { request, examples: () => exampleMode ? comparisonExamples : null, previewSamples: () => preview ? [] : examples, readable:true });
   const loadFeed = () => feed.load();
-  root.querySelectorAll('[data-open-removal]').forEach(button => button.addEventListener('click', () => {
+  const sharingLink = get('[data-open-removal]');
+  sharingLink.addEventListener('click', () => {
     openDialog(get('#help-manage-message'));
-    get(button.hasAttribute('data-removal-focus') ? '#help-removal-email' : '#help-privacy-title').focus();
-  }));
+    get('#help-privacy-title').focus();
+  });
   get('[data-open-discord]').addEventListener('click', () => {
     openDialog(get(discordToken ? '[data-discord-confirm]' : '[data-discord-details]'));
   });
@@ -221,7 +323,7 @@ if (root) {
     editButton.addEventListener('click', edit);
     return { update, edit };
   }
-  const removalEmail = bindEmailFlow('removal', get('[data-removal-title]'), () => configured);
+  const removalEmail = bindEmailFlow('removal', get('[data-removal-title]'), () => configured && !sandboxCheckout);
   const discordStart = get('[data-discord-start]');
   const discordEmail = bindEmailFlow('discord', get('#help-discord-title'), () => discordEnabled);
   function showDiscordForm() {
@@ -361,7 +463,7 @@ if (root) {
     try {
       await request('removal-confirm', { token });
       token = null; button.hidden = true;
-      get('#help-confirm-title').textContent = 'Public details removed.';
+      get('#help-confirm-title').textContent = 'Note removed.';
       get('[data-confirm-copy]').textContent = 'Thanks for supporting Villow. Your benefits stay with you.';
       get('[data-keep]').textContent = 'Done';
       get('[data-keep]').disabled = false;
@@ -374,7 +476,7 @@ if (root) {
         get('[data-confirm-copy]').hidden = true; button.hidden = true;
         get('[data-keep]').hidden = true; get('[data-removal-retry]').hidden = false;
         confirmStatus.textContent = 'Request a fresh email to continue.';
-      } else { confirmStatus.textContent = 'We couldn’t remove your details. Please try again.'; button.disabled = false; button.textContent = 'Try again'; }
+      } else { confirmStatus.textContent = 'We couldn’t remove your note. Please try again.'; button.disabled = false; button.textContent = 'Try again'; }
     }
   });
   get('[data-removal-retry]').addEventListener('click', () => {
@@ -382,20 +484,36 @@ if (root) {
     openDialog(get('#help-manage-message')); removalEmail.edit();
   });
   get('[data-keep]').addEventListener('click', () => {
-    token = null; get('[data-confirm-panel]').close(); get('[data-open-removal]').focus();
+    token = null; get('[data-confirm-panel]').close(); sharingLink.focus();
   });
   updateAmount();
+  if (sandboxAmount && !amountIssue(sandboxAmount, preferredCurrency, oneTimeCurrencies[preferredCurrency])) {
+    const choice = [...checkout.querySelectorAll('[name="amount"]:enabled')].find(input => input.value === sandboxAmount);
+    if (choice) choice.checked = true;
+    else { customChoice.querySelector('[type="radio"]').checked = true; custom.value = sandboxAmount; }
+    updateAmount();
+  }
   const returned = preview ? preview.state.payment : new URLSearchParams(location.search).get('payment');
   const checkoutReturn = mountCheckoutReturn(root, { payment: returned, token: checkoutToken, request, reloadFeed: loadFeed });
   if (['returned', 'cancelled'].includes(returned) && !token && !fragment.has('discord') && !discordToken) get('[data-checkout-return]').scrollIntoView({ block: 'start' });
   let connectionReady = Promise.resolve();
-  const configReady = (async () => {
+  async function configureCheckout() {
     try {
       const config = await request('config');
-      configured = config.mode === 'live' && config.currency === 'aud';
-      if (!configured) throw new Error('This page requires the live AUD configuration.');
-      checkoutReturn.configure(config);
+      const modeMatches = sandboxCheckout ? config.mode === 'test' : config.mode === 'live';
+      configured = modeMatches && config.currency === 'aud';
+      if (!configured) throw new Error('Unexpected checkout configuration.');
+      checkoutReturn.start();
+      if (Array.isArray(config.monthlyAmounts)) monthlyAmounts = config.monthlyAmounts;
+      if (config.oneTimeCurrencies?.AUD) payableCurrencies = config.oneTimeCurrencies;
+      oneTimeCurrencies = isLoopback || sandboxCheckout ? { ...currencyCatalog, ...payableCurrencies } : payableCurrencies;
+      if (!keepSelectedCurrency) {
+        preferredCurrency = Object.hasOwn(payableCurrencies, config.suggestedCurrency) ? config.suggestedCurrency
+          : currencyForLocales(payableCurrencies, navigator.languages);
+      }
+      updateCurrencyOptions();
       enabled = config.enabled === true; updateAmount();
+      if (sandboxCheckout) sandboxSetup.hidden = enabled;
       discordEnabled = config.discord?.enabled === true;
       discordEmail.update(); removalEmail.update();
       if (discordToken) connectionReady = loadDiscordConnection();
@@ -403,10 +521,9 @@ if (root) {
         const unavailable = get('[data-email-flow="discord"] [data-email-error]');
         unavailable.classList.add('help-flow-notice'); unavailable.setAttribute('role', 'status');
         unavailable.hidden = false; unavailable.querySelector('strong').textContent = 'Discord linking is paused.';
-        unavailable.querySelector('p').textContent = 'This preview isn’t connecting accounts right now.';
+        unavailable.querySelector('p').textContent = 'Discord linking is paused right now. Please check back soon.';
       }
-      status.textContent = enabled ? '' : 'Checkout is temporarily unavailable.';
-      removal.querySelector('button').disabled = false;
+      status.textContent = enabled ? '' : sandboxCheckout ? 'Connect the sandbox above to start the test.' : 'Checkout is temporarily unavailable.';
       get('[data-confirm]').disabled = !token;
       const portal = new URL(config.portal);
       if (portal.origin === 'https://billing.stripe.com' && portal.pathname.startsWith('/p/login/') && !portal.pathname.includes('test_')) {
@@ -415,7 +532,7 @@ if (root) {
       }
     } catch {
       checkoutReturn.unavailable();
-      enabled = false; configured = false; pay.disabled = true;
+      enabled = false; configured = false; updateAmount();
       discordEnabled = false; discordEmail.update(); removalEmail.update();
       const unavailable = get('[data-email-flow="discord"] [data-email-error]');
       unavailable.classList.remove('help-flow-notice'); unavailable.setAttribute('role', 'alert');
@@ -428,7 +545,8 @@ if (root) {
       get('[data-portal-unavailable]').textContent = 'Payment management is temporarily unavailable.';
       if (token) get('[data-confirm-status]').textContent = 'We couldn’t connect. Please reopen the link in your email to try again.';
     }
-  })();
+  }
+  const configReady = configureCheckout();
   const feedReady = loadFeed();
   // The requested note anchor starts hidden while the shared feed is loading.
   // Restore it once, so comparing presets does not jump back to the page hero.
@@ -437,6 +555,6 @@ if (root) {
   });
   if (preview) void applySupportPreview(preview, { root, configReady, ratesReady, feedReady, connectionReady: () => connectionReady });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) { checkoutBusy = false; updateAmount(); status.textContent = enabled ? '' : 'Checkout is temporarily unavailable.'; void loadFeed(); }
+    if (event.persisted) { checkoutBusy = false; void configureCheckout(); void loadFeed(); }
   });
 }

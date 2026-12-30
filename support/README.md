@@ -39,6 +39,7 @@ Live Stripe account: `acct_1SyvUsKrVuH4uUXY` (separate from the sandbox account)
 | A$5/month | `plink_1UXPDWKrVuH4uUXYGnL6gNLV` |
 | A$10/month | `plink_1UXPU5KrVuH4uUXYs6DJOXjM` |
 | A$20/month | `plink_1UXPV2KrVuH4uUXYVdsaF44O` |
+| A$50/month (added 26 November) | `plink_1UfvHmKrVuH4uUXY2HwRx0Cz` |
 
 A temporary, read-only Cloudflare remote preview used the existing secret to call `verifiedLink` for all four options, without printing the secret, modifying Stripe, creating Checkout Sessions, or changing the deployed production handler. Every link was active, matched the originally supplied public URL, used AUD, and passed the custom-field and consent checks. The one-time minimum was 500 cents; monthly amounts were 500/1000/2000 cents with the expected monthly interval. The preview was stopped after validation. This verifies authentication and the link-read API paths, not live Checkout creation, subscription retrieval, webhook delivery, or email delivery.
 
@@ -146,9 +147,29 @@ For hosted staging, pass its HTTPS origin instead. This is read-only: it matches
 
 Use actual `plink_` IDs returned by discovery. The short URL suffixes are not Payment Link IDs.
 
+The local Get involved page offers A$10, A$25, A$50, A$100 and A$250 through the existing one-time checkout. Its monthly menu offers A$10, A$20 and A$50. On 26 November 2026 the owner's new `monthly50` URL was matched to its active live Stripe link and verified for AUD 5,000 cents per month, quantity one and the three optional sharing fields. Support Worker version `4b8cce55-6911-4e77-8f99-f639654c42fe` enables that tier with the existing portal and webhook. The A$5 monthly mapping continues to serve the existing public site and earlier payments. The website redesign is local.
+
 **Stripe key permissions:** use a restricted key from the start. The runtime/discovery paths require Payment Links read (including list/line items), Prices and Products read as required for their expanded prices, Checkout Sessions write (includes read), and Subscriptions read. Leave other permissions at None. Do not grant refunds, payouts, balances, customer writes, or webhook-endpoint management. The backend receives invoice snapshot data and does not fetch invoices or create subscriptions directly. Permission labels can vary in Stripe; verify each exercised endpoint using the restricted key before switching live.
 
 ## 3. Local testing
+
+### One-time currency checkout
+
+Use the existing **Villow Support Testing** sandbox and its variable-amount
+Payment Link from the verification record above. Use a test key with the
+Checkout and Payment Link permissions listed above.
+
+Start the dedicated local page with `node --use-system-ca node_modules/astro/bin/astro.mjs dev
+--host 127.0.0.1 --port 4412` from the repository root. Open
+`http://127.0.0.1:4412/support?stripe-sandbox=1`, enter the key in the local setup
+form, then choose **One-time**, USD and $10 and pay with a Stripe test card. The
+local server keeps the form key in memory until it restarts. To configure the
+key from a file instead, save `STRIPE_SECRET_KEY=...` in
+`.villow/stripe-sandbox.env` in your user home directory. Check the sandbox Dashboard for a succeeded
+US$10.00 payment. The page verifies payment status from Stripe on return, using
+an isolated in-memory database. Keep the process running until the return.
+
+### Worker and webhook testing
 
 Copy `.dev.vars.example` to `.dev.vars` and fill in the following values:
 
@@ -292,6 +313,45 @@ Hiding keeps a private moderation record; supporter removal clears original and 
 6. Confirm live configuration is correct without making a payment automatically. Monitor the first real contribution's delivery and moderation manually. Configure Stripe failed-webhook email notifications and Cloudflare availability monitoring.
 
 You can immediately disable new website checkouts with `PAYMENTS_ENABLED=false` while leaving webhook, removal and public-feed processing running. This does not deactivate separately shared Stripe Payment Links or cancel subscriptions; control those in Stripe.
+
+### Multicurrency checkout release note (4 December 2026)
+
+**Verified.** The owner completed a US$10 one-time payment in **Villow Support
+Testing** (`acct_1UXQtn3AH36bMHbI`) using the existing variable-amount Payment
+Link as the template. The owner found the payment in Stripe’s All activity and
+saw “Your contribution is confirmed” after returning to Villow. The local return
+handler checked Stripe’s paid status and matched the amount and currency before
+recording the payment in its isolated database.
+
+The local build passed. Automated tests checked preset amounts and Stripe units
+across all 132 offered currencies, including whole-unit JPY and Stripe’s UGX
+encoding. Browser tests exercised the USD and AED handoffs with simulated
+Stripe responses.
+
+**At release**
+
+- [ ] Check the latest [Stripe currency list for Australian accounts](https://docs.stripe.com/currencies#presentment-currencies)
+  against the picker and review payment-method restrictions. Run a ¥500 JPY
+  sandbox payment and verify that Stripe and Villow both record exactly ¥500.
+- [ ] After the owner approves publication, coordinate the website and production
+  support Worker releases. Verify that `/support` and `/get-involved` use the
+  live Worker and its production D1 database. Check the selected amount and
+  currency in one-time Checkout and the AUD charge in monthly Checkout.
+- [ ] Verify the live restricted key can read the existing variable-amount and
+  monthly links and create and retrieve Checkout Sessions. Check the live portal,
+  return URL, and three optional sharing fields. One-time Checkout reuses the
+  existing live link’s product and fields for every supported currency.
+- [ ] Confirm the live Stripe webhook destination uses the production Worker URL,
+  its own signing secret, and the configured snapshot event types and API version.
+  Check delivery and deduplication separately from the browser return.
+  [Stripe go-live checklist](https://docs.stripe.com/get-started/checklist/go-live)
+- [ ] Reconcile the first genuine live contribution across Stripe, the Villow
+  return page, and D1. Compare the charged amount and currency, the recorded
+  payment, and Stripe’s fees and payout currency. Verify consent for public
+  sharing and eligibility for the expected Discord supporter role.
+
+If checkout needs pausing, use the existing `PAYMENTS_ENABLED=false` procedure
+above and keep webhook processing available for payments already made.
 
 ## Maintenance, scope and future projects
 

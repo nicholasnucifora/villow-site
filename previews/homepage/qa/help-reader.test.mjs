@@ -24,7 +24,9 @@ test('clipped cards open complete plain text, pause both rows and return focus o
   assert.equal(f.dialog.children[2].children.length, 0, 'Donor markup is never interpreted');
   const upper = f.list.style.transform, lower = f.get('[data-supporters-secondary]').style.transform;
   f.advance(3000);assert.equal(f.list.style.transform, upper);assert.equal(f.get('[data-supporters-secondary]').style.transform, lower);
-  f.dialog.children[3].emit('click');assert(!f.dialog.open);assert.equal(f.doc.activeElement, f.row);
+  assert.equal(f.dialog.querySelector('button'), null);
+  f.dialog.emit('click', {target:f.dialog, clientX:350, clientY:20});
+  assert(!f.dialog.open);assert.equal(f.doc.activeElement, f.row);
   f.advance(1000);assert.notEqual(f.list.style.transform, upper);assert.notEqual(f.get('[data-supporters-secondary]').style.transform, lower);
 });
 
@@ -55,6 +57,22 @@ test('anywhere on the card opens the note; Enter opens the selected note', async
     f.row.emit('click', { target });assert(f.dialog.open);f.dialog.close();
   }
   f.row.emit('keydown', { key:'Enter', preventDefault() {} });assert(f.dialog.open);
+});
+
+test('the reader follows the selected card’s paper and clears it for private or small gifts', async t => {
+  const donors = [5000, undefined, 10000, 2500, 25000].map((amount, index) => ({
+    displayName: String(index), message: 'A little note.', currency: 'aud', amount,
+  }));
+  const f = await setup(t, donors);
+  for (const [name, band] of [['0','50'], ['1',undefined], ['2','100'], ['3',undefined], ['4','250']]) {
+    const suffix = Number(name) % 2 ? '-secondary' : '';
+    const list = f.get(`[data-supporters${suffix}]`);
+    const card = list.children.find(item => item.querySelector('strong').textContent === name);
+    f.get(`[data-message-viewport${suffix}]`).emit('click', { target: card });
+    assert(f.dialog.open);
+    assert.equal(f.dialog.dataset.artBand, band);
+    f.dialog.close();
+  }
 });
 
 test('short and single notes remain readable, with no visible reading caption', async t => {

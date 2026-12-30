@@ -1,0 +1,40 @@
+/* Shared reading pass for the alternative homepage presets. */
+[data-home-study] {
+  --home-accent: #237c70;
+  --home-copy: #38594d;
+  --home-size: clamp(16px, 1.33vw, 18px);
+}
+[data-home-study] :is(.wf-copy, .v-watching-header) h2 span {color: var(--home-accent)}
+[data-home-study] .wf-copy {max-width: 425px}
+[data-home-study] .wf-copy > p.q-feed-intro,
+[data-home-study] .v-watching-header > p,
+[data-home-study] .v-watching-copy .v-watching-description,
+[data-home-study] .watch-pattern-copy p {
+  font: 500 var(--home-size)/1.62 'Navigation Nunito', sans-serif;
+  color: var(--home-copy);
+  text-wrap: pretty;
+}
+[data-home-study] .v-watching-header > p {text-wrap: balance}
+[data-home-study] .v-watching-copy .v-watching-context {
+  color: #386952;
+  font: 750 13px/1.45 'Navigation Nunito', sans-serif;
+}
+[data-home-study] .v-watching-copy .v-watching-choices {
+  font: 550 clamp(14px, 1.2vw, 16px)/1.55 'Navigation Nunito', sans-serif;
+}
+[data-home-study] .v-watching {margin-top: clamp(40px, 5vw, 74px)}
+[data-home-study] .watch-pattern-copy p {max-width: 430px}
+
+/* 53 shares the selected homepage's turtle. 56 uses the base pond. */
+[data-home-study="54"] .n-closing-stack {--water:url("assets/home-turtle-peek.webp")}
+[data-home-study="55"] .n-closing-stack {--water:url("assets/home-turtle-bask.webp")}
+[data-home-study="57"] .n-closing-stack {--water:url("assets/home-turtle-petal.webp")}
+[data-home-study="58"] .n-closing-stack {--water:url("assets/home-turtle-follow.webp")}
+[data-home-study="59"] .n-closing-stack {--water:url("assets/home-turtle-dive.webp")}
+[data-home-study="60"] .n-closing-stack {--water:url("assets/home-cel-skimmer.webp")}
+[data-home-study="61"] .n-closing-stack {--water:url("assets/home-turtle-visitor.webp")}
+/* The sleeping hatchling stays on the foreground pad, even in the phone crop. */
+[data-home-study="62"] .n-closing-stack .fs-closing::after {
+  --water:url("assets/home-turtle-snooze.webp");
+  --water-frame:left bottom / var(--frame-width) var(--landscape);
+}

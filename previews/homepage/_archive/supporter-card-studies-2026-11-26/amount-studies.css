@@ -1,0 +1,67 @@
+/* The five comparisons share C's geometry. Only a disclosed AUD amount gets a level. */
+.help-notes-study li[data-donation-level="1"] { --level: 1; --paper: #f2f4ed; --label-bg: #e4eade; }
+.help-notes-study li[data-donation-level="2"] { --level: 2; --paper: #e4ecdf; --label-bg: #cdddc7; }
+.help-notes-study li[data-donation-level="3"] { --level: 3; --paper: #d3e2cd; --label-bg: #a9c2a5; }
+.help-notes-study li[data-donation-level="4"] { --level: 4; --paper: #bed4b9; --label-bg: #507357; --label-ink: #fff; }
+.help-notes-study li[data-donation-level="5"] { --level: 5; --paper: #a7c5a4; --label-bg: #355b42; --label-ink: #fff; }
+
+.help-notes-study li[data-donation-level] > p { -webkit-line-clamp: 3; }
+.help-notes-study li[data-donation-level] .help-supporter-amount {
+  position: absolute;
+  inset: auto 16px 13px auto;
+  color: #345740;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+/* D · A single sage palette, from near-paper to deep sage. */
+.help-notes-sage .help-supporters li[data-donation-level] { background: var(--paper); }
+.help-notes-sage li[data-donation-level] .help-supporter-meta { color: #445c47; }
+
+/* E · A marginal rule starts at the amount and extends upwards with each step. */
+.help-notes-margin .help-supporters li[data-donation-level] { padding-inline-start: 26px; }
+.help-notes-margin li[data-donation-level]::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  bottom: 16px;
+  width: 3px;
+  height: calc(21px * var(--level));
+  border-radius: 3px;
+  background: #688c71;
+}
+.help-notes-margin li[data-donation-level] .help-supporter-amount { left: 26px; right: auto; }
+
+/* F · Ink builds on the amount label, leaving the rest of the card quiet. */
+.help-notes-label li[data-donation-level] .help-supporter-amount {
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--label-bg);
+  color: var(--label-ink, #2e4b36);
+}
+
+/* G · Five equal marks next to the figure give every amount the same reference. */
+.help-notes-marks li[data-donation-level] .help-supporter-amount {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.help-notes-marks li[data-donation-level] .help-supporter-amount::before {
+  content: "";
+  width: 33px;
+  height: 8px;
+  background: linear-gradient(to right, #557960 calc(var(--level) * 7px - 2px), #c8d5c5 0);
+  mask: repeating-linear-gradient(to right, #000 0 5px, transparent 5px 7px);
+}
+
+/* H · A typographic footer gives the amount a little more space at each step. */
+.help-notes-type li[data-donation-level] .help-supporter-amount {
+  inset: auto 16px 12px;
+  padding-top: 5px;
+  border-top: 1px solid #cfdbca;
+  font-size: calc(13px + var(--level) * 2px);
+  line-height: 1;
+  letter-spacing: -.025em;
+}

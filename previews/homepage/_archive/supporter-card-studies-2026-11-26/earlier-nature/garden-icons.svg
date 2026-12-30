@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="144" viewBox="0 0 48 144">
+  <!-- The sprout uses the silhouette on Villow's Design concepts page. -->
+  <svg width="48" height="48">
+    <path d="M24 41V21" fill="none" stroke="#557e5e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M24 28C12 30 7 23 7 14c12-1 18 3 17 14Z" fill="#a0ba8e"/>
+    <path d="M24 22C23 11 30 6 40 7c0 11-5 17-16 15Z" fill="#648e70"/>
+  </svg>
+  <svg y="48" width="48" height="48">
+    <path d="M21 42q7-12 6-25" stroke="#608566" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M23 35C13 36 7 29 7 23c9 0 16 4 16 12Z" fill="#8eac83"/>
+    <path d="M28 25c-5-1-10-7-10-15l5 2 4-7 4 5 6-2c2 9-2 16-9 17Z" fill="#c68f7d"/>
+    <path d="M27 26c-5 0-8-4-9-8l6 2 4-3 3 3 5-3c-1 6-4 9-9 9Z" fill="#709376"/>
+  </svg>
+  <svg y="96" width="48" height="48">
+    <path d="M21 42q6-8 4-18" stroke="#608566" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M24 36c5-10 11-11 16-10-2 7-8 11-16 10Z" fill="#8eac83"/>
+    <g fill="#d4ac70">
+      <ellipse cx="24" cy="11" rx="5" ry="8"/>
+      <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(72 24 19)"/>
+      <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(144 24 19)"/>
+      <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(216 24 19)"/>
+      <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(288 24 19)"/>
+    </g>
+    <circle cx="24" cy="19" r="4.3" fill="#856d47"/>
+  </svg>
+</svg>

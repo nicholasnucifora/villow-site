@@ -39,12 +39,12 @@ function stationary() {
   };
 }
 const anchor = { x: 24, y: 10, unit: 100 };
-function rig({ cursor = true } = {}) {
+function rig({ cursor = true, useDarkOutline } = {}) {
   const root = new FakeElement();
   const position = stationary();
   const animations = createAnimations(position, () => false, { listen: false, pinned: true });
   const face = neutralFace();
-  const spider = createSpider(root, position, animations.state, face, blankLook(), { pinned: true, fixedLegs: true, showFavicon: false, cursor });
+  const spider = createSpider(root, position, animations.state, face, blankLook(), { pinned: true, fixedLegs: true, showFavicon: false, cursor, useDarkOutline });
   return { spider, animations, face, root, position, dispose() { spider.dispose(); animations.dispose(); } };
 }
 function drawing(spider) {
@@ -73,6 +73,24 @@ function closeArrays(actual, expected, tolerance = 0.025) {
     values.forEach((value, j) => assert.ok(Math.abs(value - expected[i][j]) < tolerance, `leg ${i + 1}, coordinate ${j}: ${value} vs ${expected[i][j]}`));
   });
 }
+
+test('a light surface can suppress the automatic outline under a dark OS preference', () => {
+  browser = installFakeBrowser({ dark: true });
+  const defaultSurface = rig({ cursor: false });
+  const lightSurface = rig({ cursor: false, useDarkOutline: false });
+  const hasOutline = ({ spider }) => {
+    spider.update(anchor, 0, 0, 1, 1);
+    const { ctx } = drawing(spider);
+    return ctx.operations.some(op => op.kind === 'stroke' && op.stroke === config.colors.outline);
+  };
+  try {
+    assert.equal(hasOutline(defaultSurface), true);
+    assert.equal(hasOutline(lightSurface), false);
+  } finally {
+    defaultSurface.dispose();
+    lightSurface.dispose();
+  }
+});
 
 for (const reducedMotion of [false, true]) {
 const motion = reducedMotion ? 'reduced motion' : 'normal motion';

@@ -73,7 +73,8 @@ export async function supporterEntitlements(db, emailHash, now = nowSeconds()) {
     COUNT(*) AS payments FROM contributions c JOIN payments p
     ON p.session_id = c.session_id OR p.subscription_id = c.subscription_id
     LEFT JOIN subscriptions s ON s.subscription_id = c.subscription_id
-    WHERE c.email_hash = ? AND p.amount >= 500 AND p.currency = 'aud'`).bind(now, emailHash).first();
+    WHERE c.email_hash = ? AND ((p.currency = 'aud' AND p.amount >= 500)
+      OR (c.kind = 'once' AND p.currency <> 'aud' AND p.amount > 0))`).bind(now, emailHash).first();
   return { supporter: paid.payments > 0, ongoing: !!paid.ongoing_until, ongoingUntil: paid.ongoing_until };
 }
 async function discordFetch(env, fetcher, path, init = {}) {

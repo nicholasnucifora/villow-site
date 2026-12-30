@@ -7,7 +7,7 @@ import {previewHeader,applyPreviewHeader} from '../preview-header.mjs';
 
 assert.equal(previewPageURL('home'),'http://127.0.0.1:4411/34.html');
 assert.throws(()=>previewPageURL('home','x'),/Unknown home preset/);
-assert.deepEqual(homeStudies,[['34','Soft Nunito'],['42','Landscape screens'],['43','Same feed']]);
+assert.deepEqual(homeStudies,[['34','Soft Nunito']]);
 assert.equal(await readFile(new URL('../index.html',import.meta.url),'utf8'),await readFile(new URL('../34.html',import.meta.url),'utf8'));
 for(const preset of retiredHomeStudies){
  assert.throws(()=>previewPageURL('home',preset),/Unknown home preset/);
@@ -19,25 +19,31 @@ assert.equal(latestPreviewURL('setup-a.html?choice=no'),`${previewPageURL('setup
 assert.equal(latestPreviewURL('https://example.com/r.html'),'https://example.com/r.html');
 assert.equal(latestPreviewURL('#your-control'),'#your-control');
 // New comparisons remain accessible without replacing an explicitly selected design.
-homeStudies.push(['aa','Future preview']); previewPages.setup.presets.push(['c','Future setup']);
+homeStudies.push(['aa','Future preview']); previewPages.setup.presets.push(['zz','Future setup']);
 assert.equal(previewPageURL('home'),'http://127.0.0.1:4411/34.html');
 assert.equal(previewPageURL('home','aa'),'http://127.0.0.1:4411/aa.html');
-assert.equal(previewPageURL('setup'),'http://127.0.0.1:4411/setup-c.html');
+assert.equal(previewPageURL('setup'),'http://127.0.0.1:4411/setup-x.html');
+assert.equal(previewPageURL('setup','zz'),'http://127.0.0.1:4411/setup-zz.html');
 assert.equal(latestPreviewURL('setup-instructions-b.html?path=web#join'),'http://127.0.0.1:4411/setup-instructions-b.html?path=web#join');
 assert.ok(previewHeader().includes('http://127.0.0.1:4411/34.html'));
-assert.ok(previewHeader().includes('http://127.0.0.1:4411/setup-c.html'));
+assert.ok(previewHeader().includes('http://127.0.0.1:4411/setup-x.html'));
 homeStudies.pop(); previewPages.setup.presets.pop();
 
-const pageKeys=['home','setup','setup-instructions','setup-hosting','concepts','help','contact','partners'];
+const pageKeys=['home','setup','setup-instructions','setup-hosting','time','concepts','help','contact','partners'];
 assert.deepEqual(secondaryStudyRoutes,[
- 'setup-b.html','setup-instructions-b.html','setup-hosting-b.html','setup-hosting-c.html','setup-hosting-d.html',
- 'concepts-g.html',
- 'help-c.html','help-d.html','help-e.html','help-f.html','contact-a.html','partners-a.html',
+ 'setup-x.html','setup-aa.html','setup-ab.html','setup-ac.html',
+ 'setup-instructions-b.html','manual-setup.html','setup-hosting-b.html','setup-hosting-c.html','setup-hosting-d.html',
+ 'time-u.html',
+ 'concepts-g.html','concepts-i.html','concepts-j.html',
+ 'help-j.html','contact-a.html','partners-a.html',
 ]);
-assert.equal(previewPageURL('help'), 'http://127.0.0.1:4411/help-c.html', 'C is the owner-selected default even after adding new comparisons');
-assert.deepEqual(previewPages.help.presets,[['c','Compact cards'],['d','Quotations'],['e','Folded notes'],['f','Conversation']]);
-assert.ok(pageStudyNavigation('help','c').includes(`${previewPageURL('help','c')}#supporter-notes`));
-for (const preset of ['a','b','g','h']) assert.throws(() => previewPageURL('help',preset), /Unknown help preset/);
+assert.equal(previewPageURL('help'), 'http://127.0.0.1:4411/help-j.html');
+assert.deepEqual(previewPages.help.presets,[['j','Honey light']]);
+assert.ok(pageStudyNavigation('help','j').includes(`${previewPageURL('help','j')}#supporter-notes`));
+for (const preset of ['a','b','c','d','e','f','g','h','i','k','l']) {
+ assert.throws(() => previewPageURL('help',preset), /Unknown help preset/);
+ assert.equal(latestPreviewURL(`help-${preset}.html#supporter-notes`), `${previewPageURL('help')}#supporter-notes`);
+}
 for(const page of pageKeys){
  const rail=page==='home'?studyNavigation('r'):pageStudyNavigation(page);
  assert.match(rail,/<details class="study-page-picker"><summary>[^<]+previews<\/summary>/);
@@ -55,7 +61,7 @@ for(const page of pageKeys){
  }else{
   assert.equal((presets.match(/<a /g)||[]).length,previewPages[page].presets.length,'Each page advertises its current designs');
   if(page==='concepts')assert.ok(presets.includes('G</span><span class="preview-tab-name">&nbsp;· Content-fit box'));
-  if(page==='setup')assert.ok(presets.includes('B</span><span class="preview-tab-name">&nbsp;· Guided choice'));
+  if(page==='setup')assert.deepEqual([...presets.matchAll(/aria-label="Version ([^"]+)"/g)].map(m=>m[1]),['X: Still deciding','AA: Short','AB: Hands-on','AC: No setup']);
   assert.ok(!rail.includes('study-navigation-scroll.js'),'Secondary pages do not use homepage landmarks');
  }
  // Removing the enhancement scripts leaves a native picker and ordinary links.
@@ -63,16 +69,22 @@ for(const page of pageKeys){
  assert.ok(noJS.includes('<details')&&noJS.includes(previewPageURL('setup')));
 }
 assert.throws(()=>pageStudyNavigation('home'),/Use studyNavigation/);
-assert.throws(()=>pageStudyNavigation('setup','c'),/Unknown setup preset/);
+assert.throws(()=>pageStudyNavigation('setup','zz'),/Unknown setup preset/);
 assert.throws(()=>previewPageURL('invented'),/Unknown preview page/);
-const setupB=pageStudyNavigation('setup','b');
-assert.ok(setupB.includes(`href="${previewPageURL('setup','b')}" aria-label="Version B: Guided choice" aria-current="page"`));
-assert.equal((setupB.match(/<nav class="preview-tabs"[\s\S]*?<\/nav>/)[0].match(/aria-current="page"/g)||[]).length,1);
+const setupX=pageStudyNavigation('setup','x');
+assert.ok(setupX.includes(`href="${previewPageURL('setup','x')}" aria-label="Version X: Still deciding" aria-current="page"`));
+assert.equal((setupX.match(/<nav class="preview-tabs"[\s\S]*?<\/nav>/)[0].match(/aria-current="page"/g)||[]).length,1);
 const conceptsG=pageStudyNavigation('concepts','g');
 assert.equal(previewPageURL('concepts'),previewPageURL('concepts','g'),'G is the Design Concepts landing page');
 assert.ok(conceptsG.includes(`href="${previewPageURL('concepts','g')}" aria-label="Version G: Content-fit box" aria-current="page"`));
 assert.equal((conceptsG.match(/<nav class="preview-tabs"[\s\S]*?<\/nav>/)[0].match(/aria-current="page"/g)||[]).length,1);
-assert.deepEqual(previewPages.concepts.presets,[['g','Content-fit box']]);
+assert.deepEqual(previewPages.concepts.presets,[['g','Content-fit box'],['i','Notebook'],['j','By theme']]);
+assert.deepEqual(previewPages.time.presets,[['u','By product']]);
+assert.equal(previewPageURL('time'),previewPageURL('time','u'));
+for (const preset of 'abcdefghijklmqrstv') {
+ assert.throws(()=>previewPageURL('time',preset),/Unknown time preset/);
+ assert.equal(latestPreviewURL(`time-${preset}.html#trends`),previewPageURL('time')+'#trends');
+}
 for (const preset of ['a','b','c','d','e','f','h']) {
  assert.throws(() => previewPageURL('concepts',preset), /Unknown concepts preset/);
  assert.equal(latestPreviewURL(`concepts-${preset}.html?example=1#ai`), `${previewPageURL('concepts')}?example=1#ai`);
@@ -80,7 +92,7 @@ for (const preset of ['a','b','c','d','e','f','h']) {
 
 const source='<a class="i-primary" href="https://villow.app/download" target="_blank" rel="noopener">Get started</a><a class="rd-concepts-link" role="link" aria-disabled="true" tabindex="0" data-a-concepts-placeholder>Explore the design concepts</a><a href="https://villow.app/roadmap#ideas">Ideas</a><a href="https://fixtheweb.org" target="_blank">Project</a><li><span>Get started</span></li>';
 const localized=localizePreviewLinks(source);
-assert.equal((localized.match(/setup-b\.html/g)||[]).length,2);
+assert.equal((localized.match(/setup-x\.html/g)||[]).length,2);
 assert.equal((localized.match(/concepts-g\.html/g)||[]).length,2);
 assert.ok(!localized.includes('aria-disabled')&&!localized.includes('data-a-concepts-placeholder'));
 assert.ok(localized.includes('<a href="https://fixtheweb.org" target="_blank">Project</a>'),'Unrelated links stay external');
@@ -115,7 +127,10 @@ for(const name of ['index',...homeStudies.map(([key])=>key),...secondaryStudyRou
   assert.ok(!region.includes('about-a.html')&&!region.includes('Contribute your skills'),`${name} retires the separate contribution page`);
   assert.ok(region.includes(`<a href="${previewPageURL('help')}"><span>Get involved</span></a>`),`${name} links to the broad involvement page`);
 
-  assert.ok(region.includes(`<a href="${previewPageURL('concepts')}"><span>Design concepts</span></a>`),`${name} links to design concepts`);
+  assert.ok(region.includes(`<h2>Project</h2><ul><li><a href="${previewPageURL('concepts')}"><span>Design concepts</span></a></li><li><a href="/releases">`),`${name} puts Design concepts first under Project`);
+  assert.ok(region.includes(`<a href="${previewPageURL('time')}"><span>Viewing habits</span></a>`));
+  assert.equal((region.match(/href="https:\/\/fixtheweb\.org"/g)||[]).length,1);
+  assert.match(region, /A Fix the Web project<\/span><svg aria-hidden="true"/);
   assert.ok(!region.includes('<li><span>Preview</span></li>'),`${name} removes the Preview placeholder`);
   assert.ok(region.includes(`<a href="${previewPageURL('contact')}"><span>Contact</span></a>`),`${name} opens the on-site contact form`);
   assert.ok(region.includes(`<a href="${previewPageURL('partners')}"><span>Partners</span></a>`),`${name} links to the partnerships page`);
@@ -128,7 +143,7 @@ for(const name of ['index',...homeStudies.map(([key])=>key),...secondaryStudyRou
 for(const name of ['index',...'bcdefghijklmnopqr']){
  const html=await readFile(new URL(`../${name}.html`,import.meta.url),'utf8');
  assert.ok(html.includes('study-page-picker'),`${name} has a picker`);
- assert.ok(/setup-[ab]\.html/.test(html),`${name} has a local setup entry point`);
+ assert.ok(/setup-[abghnx]\.html/.test(html),`${name} has a local setup entry point`);
  assert.ok(!/<a[^>]+href="https:\/\/villow\.app\/(?:download|roadmap#ideas)"/.test(html),`${name} has no live setup/concepts entry points`);
  assert.ok(!/<a[^>]+(?:rd-concepts-link|xl-concept-link|xl-concepts-link)[^>]+aria-disabled/.test(html));
 }

@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
-import { API_VERSION, HttpError, LinkConfigError, amountCents, assertSecrets, checkoutFields, projectConfig, projectOrigin, projects, verifiedLink } from './lib/config.mjs';
+import { API_VERSION, HttpError, LinkConfigError, oneTimeAmount, oneTimeCurrencies, assertSecrets, checkoutFields, configuredMonthlyAmounts, projectConfig, projectOrigin, projects, verifiedLink } from './lib/config.mjs';
+import { currencyForRegion } from '../previews/homepage/help-currency.js';
 import { confirmRemoval, privateHash, rateLimit, requestRemoval, nowSeconds, randomToken, digest } from './lib/privacy.mjs';
 import { adminPath, moderationRoute } from './lib/moderation.mjs';
 import { checkoutStatus } from './lib/checkout-return.mjs';
@@ -35,7 +36,7 @@ async function bodyJson(request,limit=4096) {
   try { return JSON.parse(await bodyText(request, limit)); }
   catch (e) { if (e instanceof HttpError) throw e; throw new HttpError(400, 'Invalid JSON.'); }
 }
-function stripeClient(env) {
+export function stripeClient(env) {
   assertSecrets(env);
   return new Stripe(env.STRIPE_SECRET_KEY, { apiVersion: API_VERSION, httpClient: Stripe.createFetchHttpClient(), maxNetworkRetries: 2, timeout: 15000 });
 }
@@ -101,7 +102,9 @@ export function createWorker(dependencies = {}) {
           } else if (request.method === 'GET' && action === 'config') {
             const enabled = env.PAYMENTS_ENABLED === 'true';
             if (enabled) assertSecrets(env);
-            response = json({ enabled, mode: env.STRIPE_MODE, currency: project.currency, portal: project.portal, discord: { enabled: discordReady(env) }, messageReview: env.AUTO_PUBLISH_MESSAGES === 'true' ? 'automatic' : 'manual' });
+            response = json({ enabled, mode: env.STRIPE_MODE, currency: project.currency,
+              oneTimeCurrencies, suggestedCurrency: currencyForRegion(oneTimeCurrencies, request.cf?.country), monthlyAmounts: configuredMonthlyAmounts(project),
+              portal: project.portal, discord: { enabled: discordReady(env) }, messageReview: env.AUTO_PUBLISH_MESSAGES === 'true' ? 'automatic' : 'manual' });
           } else if (request.method === 'GET' && action === 'supporters') {
             if (url.searchParams.has('recent')) {
               if (url.searchParams.get('recent') !== '50') throw new HttpError(400, 'Invalid recent window.');
@@ -138,29 +141,42 @@ export function createWorker(dependencies = {}) {
             } else if (action === 'checkout') {
               if (env.PAYMENTS_ENABLED !== 'true') throw new HttpError(503, 'Support payments are not available yet.');
               const stripe = dependencies.stripe || stripeClient(env);
-              const key = body.kind === 'monthly' && ['5', '10', '20'].includes(body.amount) ? `monthly${body.amount}` : body.kind === 'once' ? 'once' : null;
+              const key = body.kind === 'monthly' && configuredMonthlyAmounts(project).map(String).includes(body.amount) ? `monthly${body.amount}` : body.kind === 'once' ? 'once' : null;
               if (!key) throw new HttpError(400, 'Choose a supported contribution.');
-              const cents = key === 'once' ? amountCents(body.amount) : null;
+              const once = key === 'once';
+              const paymentCurrency = body.currency === undefined ? project.currency.toUpperCase() : body.currency;
+              if (typeof paymentCurrency !== 'string' || (!once && paymentCurrency !== project.currency.toUpperCase())) {
+                throw new HttpError(400, 'Choose a supported payment currency.');
+              }
+              const units = once ? oneTimeAmount(body.amount, paymentCurrency) : null;
+              const currency = paymentCurrency.toLowerCase();
               const { link, price } = await verifiedLink(stripe, env, project, key);
               if (!link.active) throw new HttpError(503, 'This contribution option is currently unavailable.');
-              if (key !== 'once' && origin === project.origin && env.AUTO_PUBLISH_MESSAGES !== 'true') {
+              if (!once && !dependencies.checkoutReturnPath && origin === project.origin && env.AUTO_PUBLISH_MESSAGES !== 'true') {
                 const target = new URL(link.url);
                 target.searchParams.set('client_reference_id', projectId);
                 response = json({ url: target.href });
               } else {
                 const fields = checkoutFields(link.custom_fields);
-                const returnToken = env.AUTO_PUBLISH_MESSAGES === 'true' ? randomToken() : null;
+                const returnToken = env.AUTO_PUBLISH_MESSAGES === 'true' || dependencies.checkoutReturnPath ? randomToken() : null;
+                const returnPage = new URL(dependencies.checkoutReturnPath || '/support', origin);
+                returnPage.searchParams.set('payment', 'returned');
+                if (returnToken) returnPage.hash = `checkout=${returnToken}`;
+                const cancelPage = new URL(returnPage);
+                cancelPage.searchParams.set('payment', 'cancelled');
+                cancelPage.hash = '';
                 // A separate Checkout Session keeps each interface's return URL
                 // without editing the shared Payment Link or creating new prices.
-                const session = await stripe.checkout.sessions.create({ mode: key === 'once' ? 'payment' : 'subscription',
-                  line_items: [key === 'once'
-                    ? { price_data: { currency: 'aud', unit_amount: cents, product: typeof price.product === 'string' ? price.product : price.product.id }, quantity: 1 }
+                const session = await stripe.checkout.sessions.create({ mode: once ? 'payment' : 'subscription',
+                  line_items: [once
+                    ? { price_data: { currency, unit_amount: units, product: typeof price.product === 'string' ? price.product : price.product.id }, quantity: 1 }
                     : { price: price.id, quantity: 1 }],
                   adaptive_pricing: { enabled: false },
                   custom_fields: fields, client_reference_id: projectId,
                   custom_text: { submit: { message: 'Thank you for supporting Villow. If you choose to share, your name and message usually appear after payment. Some wait for review; individual words may be masked.' } },
-                  metadata: { support_integration: 'ftw-support-v1', support_project: projectId, support_link: link.id },
-                  success_url: `${origin}/support?payment=returned${returnToken ? '#checkout=' + returnToken : ''}`, cancel_url: `${origin}/support?payment=cancelled`,
+                  metadata: { support_integration: 'ftw-support-v1', support_project: projectId, support_link: link.id,
+                    ...(once ? { support_currency: currency, support_units: String(units) } : {}) },
+                  success_url: returnPage.href, cancel_url: cancelPage.href,
                 });
                 if (new URL(session.url).origin !== 'https://checkout.stripe.com') throw new Error('Unexpected Checkout URL');
                 if (returnToken) {

@@ -1,0 +1,112 @@
+/* Q · the four limits are illustrations, independent of the app charts. */
+.time-u .hb-page[data-sheet=extension] {min-height:0}
+.vx {padding-inline:var(--gutter)}
+.vx-picker {display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:clamp(16px,2.4vw,36px);row-gap:12px}
+.vx-options {display:grid;gap:6px}
+.vx-choice {display:flex;position:relative;align-items:center;gap:14px;color:#215547;cursor:pointer;padding:14px 16px;border-radius:17px;-webkit-tap-highlight-color:transparent}
+.vx-choice input {position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.vx-choice svg,.vx-connect svg {flex:none}
+.vx-choice strong {display:block;line-height:1.22;font-size:clamp(18px,1.52vw,21px);font-weight:830;letter-spacing:-.025em}
+.vx-choice span span {display:block;margin-top:4px;font-size:16px;line-height:1.38;text-wrap:pretty;color:#436559}
+.vx-choice:hover {background:#f2f7f3}
+.vx-choice:has(:checked) {background:#e0f0e6;color:#133e33}
+.vx-choice:has(:focus-visible) {outline:3px solid #ac651a;outline-offset:1px}
+.vx-cue {margin-left:auto;opacity:.55}
+.vx-choice:has(:checked) .vx-cue {opacity:1}
+.vx-example {display:grid;align-content:center;gap:18px;padding:clamp(18px,2.2vw,28px);background:#f6f3e8;border-radius:22px;min-width:0}
+/* The three extension controls stay put when the page changes to Shorts. */
+.vx-scenes,.vx-example figcaption {display:grid;align-items:center;grid-template-columns:minmax(0,1fr)}
+.vx-example [data-limit] {grid-area:1/1;min-width:0}
+.vx-example [inert] {visibility:hidden}
+.vx-example figcaption {color:#254c43;font-size:17px;line-height:1.45;font-weight:650;text-align:center;text-wrap:balance}
+.vx-context {display:none}
+.vx-window {background:white;padding:0 20px 20px;border-radius:16px;font:500 14px/1.35 Roboto,"Segoe UI",system-ui,sans-serif;color:#0f0f0f;box-shadow:0 5px 20px #372f1012,0 1px 2px #372f1014;min-width:0}
+.vx-top {display:flex;align-items:center;gap:4px;height:66px}
+.vx-top img {width:128px;margin-left:-15px;margin-right:auto}
+.vx-window button {appearance:none;color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.vx-top button {flex:none;display:grid;place-items:center;width:41px;aspect-ratio:1;border-radius:50%}
+.vx-top button:hover {background:#eef4ef}
+.vx-top button[aria-pressed=true] {background:#235b4a;color:#fff}
+.vx-top svg {width:27px;height:27px}
+.vx-feed,.vx-watched,.vx-minutes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.vx-video>div {position:relative;margin-bottom:6px}
+.vx-video img,.vx-shorts img {width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+/* The source artwork already has a duration in the bottom right. Fit the
+   readable label over it at every feed width. Crop it out in the player. */
+.vx-feed img {object-position:right top}
+.vx-feed .vx-video span {right:1.8%;bottom:1.5%;min-width:16%;min-height:14%;text-align:center}
+.vx-scenes [data-limit=time] img {aspect-ratio:2.18;object-position:center top}
+.vx-video span {position:absolute;right:5px;bottom:5px;font-size:12px;font-weight:600;line-height:1.4;background:#161616;border-radius:4px;color:white;padding:1px 4px}
+.vx-scenes [data-limit=time] .vx-video {font-size:17px;font-weight:650}
+.vx-notice {margin-top:21px;border:1px solid #dedede;padding:16px 20px;border-radius:14px;text-align:center;line-height:1.48;font-size:13.5px;color:#484848;text-wrap:balance}
+.vx-notice strong,.vx-shorts strong {display:block;color:#0f0f0f;font-size:16px;font-weight:600;margin-bottom:6px}
+.vx-clock {width:fit-content;max-width:100%;background:#303030;color:white;margin:0 0 10px auto;font-size:13px;padding:6px 10px;border-radius:7px}
+.vx-watched {grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.vx-watched .vx-video {font-size:0}
+.vx-watched img {aspect-ratio:3/4}
+.vx-shorts {text-align:center}
+.vx-shorts strong {font-size:clamp(17px,1.5vw,21px);letter-spacing:-.025em;text-wrap:balance;margin-bottom:16px}
+.vx-shorts .vx-shorts-mark {width:1.2em;height:1.2em;vertical-align:-.22em;margin-right:.3em;color:#ff0033}
+.vx-minutes {gap:8px}
+.vx-minutes :is(button,label) {position:relative;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:13px;border:1px solid #0002;min-height:48px;font-size:14px;font-weight:400}
+.vx-minutes b {font-size:19px;font-weight:600}
+.vx-minutes button:first-child {grid-column:1/-1;border-color:#c4302b55;background:#c4302b0c;min-height:54px}
+.vx-minutes button span {color:white;background:#bf322c;font-size:11px;font-weight:600;padding:3px 8px;border-radius:30px}
+.vx-minutes button:hover {background:#0000000b;border-color:#0004}
+.vx-minutes button[aria-pressed=true] {background:#111;color:white;border-color:#111}
+.vx-minutes button[aria-pressed=true]::before {content:'✓';position:absolute;left:12px;font-weight:800}
+.vx-minutes label {grid-column:1/-1;cursor:text}
+.vx-minutes label:focus-within,.vx-minutes label:has(input:valid:not(:placeholder-shown)) {background:#f4f4f4;border-color:#111}
+.vx-minutes input {width:92px;background:#fff;color:inherit;font:inherit;border:1px solid #bbb;border-radius:7px;padding:5px 2px;text-align:center}
+.vx-minutes input:focus-visible {outline:2px solid #215547}
+.vx-connect {display:flex;gap:16px;align-items:center;margin-top:24px;padding:21px 12px 0;border-top:1px solid #d9e7de}
+.vx-connect p {font-size:17px;line-height:1.5}
+.vx-connect strong {color:var(--pine);font-weight:800}
+.vx-connect button {background:none;border:0;padding:0;color:#235c49;font:inherit;font-weight:770;text-decoration:underline;text-decoration-color:#80a590;text-underline-offset:3px;text-align:inherit;cursor:pointer}
+.vx-connect button:hover {text-decoration-color:currentColor}
+.tt-tour .vx-connect button:focus-visible {outline-offset:3px}
+@media(max-width:1000px){
+  .vx-choice {padding:12px;gap:10px}
+  .vx-choice .vx-cue {display:none}
+  .vx-window {padding-inline:14px}
+}
+@media(max-width:790px){
+  .vx-picker {grid-template-columns:minmax(0,1fr)}
+  .vx-options {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .vx-choice {padding:12px 10px;gap:8px;border:1px solid #d9e7de;border-radius:14px}
+  .vx-choice strong {font-size:clamp(14px,3.8vw,17px)}
+  .vx-choice svg {width:25px;height:25px}
+  .vx-choice span span {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .vx-choice:has(:checked) {border-color:#245d4e}
+  .vx-example {gap:15px}
+  .vx-window {width:min(100%,465px);justify-self:center}
+  .vx-example figcaption {text-align:left;text-wrap:pretty;font-size:16px}
+  .vx-context {display:grid;align-items:center;text-wrap:pretty;color:#355850;line-height:1.4;font-size:16px}
+  .vx-connect {align-items:start;gap:10px;padding:18px 0 0;margin-top:20px}
+  .vx-connect strong {display:block;margin-bottom:3px}
+  .vx-connect p {font-size:16px}
+  .vx-connect svg {width:25px;height:25px}
+}
+@media(max-width:530px){
+  .vx-choice {flex-direction:column;text-align:center;gap:5px;padding:9px 3px}
+  .vx-example {padding:14px;border-radius:16px}
+  .vx-window {font-size:12px;padding:0 11px 12px}
+  .vx-top {height:55px;gap:1px}
+  .vx-top button {width:clamp(31px,9.4vw,40px)}
+  .vx-top svg {width:22px;height:22px}
+  .vx-top img {width:min(42%,106px);margin-left:-10px}
+  .vx-clock {font-size:11px}
+  .vx-minutes {gap:6px}
+  .vx-minutes :is(button,label) {min-height:44px;gap:4px;font-size:13px}
+  .vx-minutes b {font-size:16px}
+  .vx-minutes button[aria-pressed=true]::before {position:static}
+  .vx-minutes button span {font-size:10px;padding-inline:5px}
+  .vx-notice {padding:12px 7px;margin-top:13px;font-size:13px}
+  .vx-notice strong {font-size:14px}
+  .vx-watched {gap:4px}
+  .vx-watched span {font-size:10px;right:0;bottom:0;padding:1px}
+  .vx-watched img {border-radius:5px;aspect-ratio:2/3}
+}
+@media(forced-colors:active){
+  .vx-choice:has(:checked) {outline:2px solid Highlight;outline-offset:-3px}
+}

@@ -1,19 +1,34 @@
 /* Stable illustration; playback and reflection stay inside the projection. */
-.ig-cinema{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100%;width:100%;color:#285e53}
+.ig-cinema{--ig-turn-duration:.72s;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100%;width:100%;color:#285e53}
 .ig-cinema-art{position:relative;flex:none;width:100%;aspect-ratio:2/1;isolation:isolate;transform:translateY(-72px)}
 .ig-cinema-base{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .ig-pose-masks{position:absolute;pointer-events:none}
 .ig-viewer-pose{position:absolute;inset:0;pointer-events:none}
 .ig-pose-layer{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0;user-select:none}
 .ig-pose-watching{opacity:1}
+/* One fade per third of the turn. Keep the icon and cloud together on replay. */
+.ig-thought{--ig-step:calc(var(--ig-turn-duration) / 3);position:absolute;left:18.8%;bottom:69%;width:max(54px,13.25%);height:auto;pointer-events:none;color:#447665}
+.ig-thought>*{opacity:0;transition:opacity var(--ig-step) ease-in-out var(--ig-delay,0s)}
+.ig-cinema[data-ig-pose=thinking] .ig-thought>*{opacity:1}
+.ig-thought-medium{--ig-delay:var(--ig-step)}
+.ig-cinema[data-ig-pose=thinking] .ig-thought-cloud,
+.ig-cinema[data-ig-pose=watching] .ig-thought-small{--ig-delay:calc(2 * var(--ig-step))}
+.ig-thought-question,.ig-thought-up,.ig-thought-down{opacity:0;transition:opacity .2s ease-in-out}
+.ig-cinema[data-ig-pose=watching][data-ig-pose-motion=true] .ig-thought-cloud :is(.ig-thought-question,use){transition:opacity 0s var(--ig-step)!important}
+.ig-thought-question{stroke-width:2.7}
+.ig-thought-up{color:#358467}
+.ig-thought-down{color:#b56352}
+.ig-cinema[data-ig-pose=thinking][data-ig-rated=""] .ig-thought-question,
+.ig-cinema[data-ig-rated=yes] .ig-thought-up,
+.ig-cinema[data-ig-rated=no] .ig-thought-down{opacity:1}
 .ig-cinema[data-ig-pose=thinking] .ig-pose-watching{opacity:0}
 .ig-cinema[data-ig-pose=thinking] .ig-pose-thinking{opacity:1}
-.ig-cinema[data-ig-pose-transition=to-thinking] .ig-pose-watching{animation:ig-watching-out .72s ease-in-out both}
-.ig-cinema[data-ig-pose-transition=to-thinking] .ig-pose-turn{animation:ig-turn-forward .72s ease-in-out both}
-.ig-cinema[data-ig-pose-transition=to-thinking] .ig-pose-thinking{animation:ig-thinking-in .72s ease-in-out both}
-.ig-cinema[data-ig-pose-transition=to-watching] .ig-pose-thinking{animation:ig-thinking-out .72s ease-in-out both}
-.ig-cinema[data-ig-pose-transition=to-watching] .ig-pose-turn{animation:ig-turn-back .72s ease-in-out both}
-.ig-cinema[data-ig-pose-transition=to-watching] .ig-pose-watching{animation:ig-watching-in .72s ease-in-out both}
+.ig-cinema[data-ig-pose-transition=to-thinking] .ig-pose-watching{animation:ig-watching-out var(--ig-turn-duration) ease-in-out both}
+.ig-cinema[data-ig-pose-transition=to-thinking] .ig-pose-turn{animation:ig-turn-forward var(--ig-turn-duration) ease-in-out both}
+.ig-cinema[data-ig-pose-transition=to-thinking] .ig-pose-thinking{animation:ig-thinking-in var(--ig-turn-duration) ease-in-out both}
+.ig-cinema[data-ig-pose-transition=to-watching] .ig-pose-thinking{animation:ig-thinking-out var(--ig-turn-duration) ease-in-out both}
+.ig-cinema[data-ig-pose-transition=to-watching] .ig-pose-turn{animation:ig-turn-back var(--ig-turn-duration) ease-in-out both}
+.ig-cinema[data-ig-pose-transition=to-watching] .ig-pose-watching{animation:ig-watching-in var(--ig-turn-duration) ease-in-out both}
 .ig-cinema-screen{position:absolute;left:var(--ig-screen-left);top:var(--ig-screen-top);width:var(--ig-screen-width);height:var(--ig-screen-height);overflow:clip;border-radius:2px;background:#000;transform:rotate(var(--ig-screen-rotation));isolation:isolate;container-type:inline-size}
 .ig-cinema-clip{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#e1eddf,#f3f5df);opacity:1;transition:opacity .36s ease;pointer-events:none}
 .ig-cinema-clip img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 76%;animation:ig-cat-breath 3.2s ease-in-out infinite;animation-play-state:paused;animation-delay:calc(var(--ig-elapsed,0)*-1s)}
@@ -69,4 +84,5 @@
 @media(max-width:700px){.ip-hero[data-ip-view^=cinema-] .ic-stage{aspect-ratio:1.02;min-height:355px}}
 @media(max-width:360px){.ip-hero[data-ip-view^=cinema-] .ic-stage{min-height:325px}}
 @media(prefers-reduced-motion:reduce){.ig-cinema *, .ig-cinema *:before{animation:none!important;transition:none!important}.ig-cinema[data-ig-manual-motion=true] .ig-cinema-clip img{animation:ig-cat-breath 3.2s ease-in-out infinite!important;animation-play-state:paused!important;animation-delay:calc(var(--ig-elapsed,0)*-1s)!important}}
-@media(prefers-reduced-motion:reduce){.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-thinking] .ig-pose-watching{animation:ig-watching-out .72s ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-thinking] .ig-pose-turn{animation:ig-turn-forward .72s ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-thinking] .ig-pose-thinking{animation:ig-thinking-in .72s ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-watching] .ig-pose-thinking{animation:ig-thinking-out .72s ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-watching] .ig-pose-turn{animation:ig-turn-back .72s ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-watching] .ig-pose-watching{animation:ig-watching-in .72s ease-in-out both!important}}
+@media(prefers-reduced-motion:reduce){.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-thinking] .ig-pose-watching{animation:ig-watching-out var(--ig-turn-duration) ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-thinking] .ig-pose-turn{animation:ig-turn-forward var(--ig-turn-duration) ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-thinking] .ig-pose-thinking{animation:ig-thinking-in var(--ig-turn-duration) ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-watching] .ig-pose-thinking{animation:ig-thinking-out var(--ig-turn-duration) ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-watching] .ig-pose-turn{animation:ig-turn-back var(--ig-turn-duration) ease-in-out both!important}.ig-cinema[data-ig-pose-motion=true][data-ig-pose-transition=to-watching] .ig-pose-watching{animation:ig-watching-in var(--ig-turn-duration) ease-in-out both!important}}
+@media(prefers-reduced-motion:reduce){.ig-cinema[data-ig-pose-motion=true] .ig-thought>*{transition:opacity var(--ig-step) ease-in-out var(--ig-delay,0s)!important}}

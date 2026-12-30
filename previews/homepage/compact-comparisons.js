@@ -7,11 +7,12 @@ for (const comparison of document.querySelectorAll('[data-xc-comparison]')) {
   const shared = comparison.dataset.xcMode === 'switch';
 
   function updateAccess() {
-    const focusedControl = !compact.matches && document.activeElement?.closest('[data-xc-toggle],[data-xc-select]');
+    const single = compact.matches && !comparison.hasAttribute('data-show-both');
+    const focusedControl = !single && document.activeElement?.closest('[data-xc-toggle],[data-xc-select]');
     for (const row of rows) {
       for (const face of row.querySelectorAll('[data-xc-face]')) {
         const side = face.dataset.xcFace;
-        const inactive = compact.matches && side !== row.dataset.xcSelected;
+        const inactive = single && side !== row.dataset.xcSelected;
         if (inactive && face.contains(document.activeElement)) {
           const control = shared
             ? buttons.find(button => button.dataset.xcSelect === row.dataset.xcSelected)
@@ -19,7 +20,7 @@ for (const comparison of document.querySelectorAll('[data-xc-comparison]')) {
           control?.focus({preventScroll:true});
         }
         face.inert = inactive;
-        if (compact.matches) {
+        if (single) {
           face.setAttribute('aria-hidden', String(inactive));
           face.setAttribute('aria-labelledby', `xc-${row.dataset.xlTopic}-${side}-label xl-topic-${row.dataset.xlTopic}`);
         } else {

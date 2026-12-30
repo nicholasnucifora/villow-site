@@ -1,0 +1,72 @@
+/* The homepage examples keep their shared switch. A separate destination
+   sits with the illustration, outside the switch's hit area. */
+.watch-pattern-example > .habit-action {grid-area:2/1;display:flex;justify-content:flex-end;padding-top:12px}
+[data-home-study] .habit-link,.habit-preview header a {
+  font:800 16px/1.3 'Navigation Nunito',system-ui,sans-serif;text-decoration:none;color:#255746;
+  display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:44px;
+}
+.habit-link svg,.habit-preview svg {flex:none}
+[data-home-study] .habit-link:is(:hover,:focus-visible),.habit-preview header a:hover {text-decoration:underline;text-underline-offset:4px}
+[data-home-study] .habit-link:focus-visible,.habit-preview :is(button,a):focus-visible {outline:3px solid #aa6227;outline-offset:4px;border-radius:6px}
+[data-home-study="63"] .habit-link {padding:6px 0;border-bottom:2px solid #8caf8d;min-height:40px}
+[data-home-study="63"] .habit-link:is(:hover,:focus-visible) {text-decoration:none;border-color:#255746}
+[data-home-study="64"] .watch-pattern-section:not(:has(details[open])) .habit-action {visibility:hidden}
+[data-home-study="64"] .habit-link {justify-content:flex-start;width:100%;padding:10px 16px;border-radius:14px;background:#e4eee3}
+[data-home-study="64"] .habit-link svg:last-child {margin-left:auto}
+[data-home-study="64"] .habit-link:hover {background:#dcead9;text-decoration:none}
+[data-home-study="65"] .habit-link {padding:8px 17px;border-radius:24px;background:#dfebdc}
+[data-home-study="65"] .habit-link:hover {background:#cfdfcc;text-decoration:none}
+
+/* A native dialog keeps the reader's position while the real explorer runs. */
+html:has(.habit-preview[open]) {overflow:hidden}
+.habit-preview {
+  box-sizing:border-box;width:min(1190px,95vw,max(940px,180dvh - 578px));height:min(1040px,95dvh);max-width:none;max-height:none;
+  padding:0;margin:auto;border:0;border-radius:28px;overflow:hidden;background:#fbfaf3;color:#244d43;
+  box-shadow:0 18px 74px #082c2566;overscroll-behavior:contain;
+}
+.habit-preview[open] {display:flex;flex-direction:column}
+.habit-preview::backdrop {background:rgb(9 38 34 / 48%);backdrop-filter:blur(5px)}
+.habit-preview header {display:flex;align-items:center;gap:22px;padding:12px 22px}
+.habit-preview header h2 {font:800 24px/1.1 'Navigation Nunito',system-ui;letter-spacing:-.04em;margin:0 auto 0 0}
+.habit-preview header a {font-size:15px;gap:5px}
+.habit-preview header button {display:grid;place-items:center;color:inherit;border:0;border-radius:50%;background:#e2ecdf;width:40px;height:40px;flex:none;cursor:pointer}
+.habit-preview header button:hover {background:#cbdcc9}
+.habit-preview iframe {border:none;width:100%;flex:1;min-height:0;display:block}
+[data-home-study="66"] .comparison-detail .habit-link {display:inline-flex;vertical-align:middle;min-height:0;gap:4px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+[data-home-study="66"] .comparison-detail .habit-link svg {height:17px;width:17px}
+[data-home-study="66"] .comparison-detail .habit-link:hover {text-decoration-thickness:2px}
+
+/* An invitation after the last comparison, leaving the closing action alone. */
+[data-home-study="67"] main {background:#fbfaf3}
+.habit-postscript {
+  position:relative;display:flex;align-items:center;gap:clamp(24px,3.2vw,54px);color:#244d43;
+  max-width:1020px;margin:clamp(44px,5vw,76px) auto 10px;padding:14px 0 32px;
+  scroll-margin-top:110px;
+}
+.habit-postscript h2 {color:inherit;font:400 clamp(24px,2.4vw,33px)/1.18 'Varela Round',system-ui;letter-spacing:-.035em;margin:0}
+.habit-postscript p {color:#466752;font:550 17px/1.55 'Navigation Nunito',system-ui;margin:10px 0 0;max-width:47ch;text-wrap:pretty}
+.habit-postscript .habit-link {background:#e2ecda;padding:13px 20px;border-radius:32px;flex:none;margin-left:auto}
+.habit-postscript .habit-link::after {content:'';position:absolute;inset:0}
+.habit-postscript:has(a:hover) .habit-link {text-decoration:none;background:#d3e4cb}
+.habit-prints {position:relative;width:206px;height:130px;flex:none;pointer-events:none}
+.habit-prints img {box-sizing:border-box;position:absolute;width:140px;height:auto;background:#fffef8;border:6px solid #fffef8;box-shadow:0 4px 15px #35574420;border-radius:11px;transform:rotate(-9deg);left:5px;top:7px}
+.habit-prints img+img {transform:rotate(8deg);left:54px;top:37px}
+[data-home-study] .habit-prints svg {position:absolute;width:54px;height:54px;bottom:-2px;left:22px;transform:rotate(-8deg)}
+@media(max-width:930px){
+  .habit-postscript {display:grid;grid-template-columns:auto 1fr;gap:14px 32px}
+  .habit-prints {grid-row:1/3}
+  .habit-postscript .habit-link {justify-self:start;margin:0}
+}
+@media(max-width:760px){
+  .watch-pattern-example > .habit-action {justify-content:center}
+  [data-home-study="64"] .watch-pattern-section:not(:has(details[open])) .habit-action {display:none}
+  .habit-preview {width:100vw;height:100dvh;border-radius:0}
+  .habit-preview header {padding:10px 12px;gap:10px}
+  .habit-preview header h2 {font-size:19px}
+  .habit-preview header a {font-size:13px}
+  .habit-preview header a svg {display:none}
+}
+@media(max-width:650px){
+  .habit-postscript {display:flex;flex-direction:column;text-align:center;gap:20px;max-width:calc(100% - 42px);padding-block:0 12px}
+  .habit-postscript p {text-wrap:balance}
+}

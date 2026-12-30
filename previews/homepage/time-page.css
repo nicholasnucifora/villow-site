@@ -1,0 +1,90 @@
+.time-preview {
+  --time-font: 'Navigation Nunito', system-ui, sans-serif;
+  --time-accent: #29584d;
+}
+.time-chapter {
+  --wash: #ebefdf;
+  overflow-x:clip;
+  padding-block: clamp(54px, 6.5vw, 94px);
+  scroll-margin-top: 86px;
+}
+.time-chapter:first-child {padding-top:clamp(34px,5vw,74px)}
+.time-chapter:is(#daily-use,#group-usage) {background:#edf1e6;--wash:#dce9d9}
+.time-chapter#activity-mix {background:#f8ede3;--wash:#f4dcc6}
+.time-chapter#rate-recent {--wash:#fae9d7}
+.time-layout {display:grid;gap:20px}
+.time-layout p {font:500 17px/1.65 var(--time-font);color:#436459;margin:0}
+.time-layout strong {font-weight:800;color:var(--sp-ink)}
+.time-layout h1 {font-size:clamp(46px,5vw,68px);letter-spacing:-.05em;line-height:1.08}
+.time-layout h2 {font-size:clamp(32px,3.5vw,44px)}
+.time-layout h1 + p {font-size:clamp(18px,1.5vw,20px)}
+.time-copy p + p {margin-top:14px}
+.time-choices:not([hidden]) {
+  margin:23px -6px -2px;display:flex;align-items:center;gap:3px;flex-wrap:wrap;
+}
+.time-choices button {
+  background:transparent;border:0;color:var(--time-accent);border-radius:26px;
+  padding:9px clamp(12px,1.3vw,18px);min-height:44px;font:750 16px/1.25 var(--time-font);
+}
+.time-choices button:hover {background:#28574910}
+.time-choices button[aria-pressed=true] {background:var(--time-accent);color:var(--sp-paper)}
+.time-layout:not(.is-ready) .time-view {display:grid;gap:18px}
+.time-layout.is-ready .time-view {display:contents}
+.time-layout.is-ready .time-copy {grid-area:copy}
+.time-layout.is-ready .time-intro {grid-area:intro}
+.time-layout.is-ready .time-shot {grid-area:shot}
+.time-view[aria-hidden=true] > * {visibility:hidden}
+.time-shot {
+  margin:0;min-width:0;align-self:center;justify-self:center;
+  width:min(100%,540px);position:relative;
+}
+.time-shot::before {
+  content:"";display:block;position:absolute;inset:-4% -4% 4%;
+  background:var(--wash);border-radius:56% 44% 60% 40% / 55% 64% 36% 45%;
+  transform:rotate(-6deg);pointer-events:none;
+}
+.time-chapter:nth-child(even) .time-shot::before {transform:scaleX(-1) rotate(-6deg)}
+.time-pictures {position:relative;display:grid;gap:16px}
+.time-pictures img {
+  display:block;width:100%;height:auto;border-radius:18px;
+  box-shadow:0 2px 6px #203e3210,0 14px 35px -12px #28432930;
+}
+.time-chapter #view-timeline .time-shot {max-width:472px}
+.time-chapter#rate-recent .time-shot {max-width:408px}
+.time-shot figcaption {
+  position:relative;display:flex;align-items:center;justify-content:center;gap:14px;
+  font:600 14px/1.5 var(--time-font);color:#50695e;margin-top:12px;min-height:44px;
+}
+.time-start {text-align:center;padding:clamp(52px,6vw,82px) 0 36px}
+.time-start .sp-button {font:800 18px/1.35 var(--time-font);padding:15px 34px}
+@media(min-width:841px) {
+  .time-layout.is-ready {
+    grid-template-columns:minmax(0, .91fr) minmax(0, 1.09fr);
+    column-gap:clamp(60px,8vw,112px);grid-template-areas:"intro shot" "copy shot";
+    grid-template-rows:auto auto;align-content:center;
+  }
+  .time-chapter:nth-child(even) .time-layout.is-ready {
+    grid-template-columns:minmax(0, 1.09fr) minmax(0, .91fr);
+    grid-template-areas:"shot intro" "shot copy";
+  }
+  .time-intro {align-self:end}
+  .time-copy {align-self:start}
+}
+@media(max-width:840px) {
+  .time-layout {max-width:565px}
+  .time-layout.is-ready {grid-template-areas:"intro" "copy" "shot";grid-template-columns:100%}
+  .time-layout.is-ready .time-view[aria-hidden=true] {display:none}
+  .time-chapter .time-shot {margin:26px 0 0}
+  .time-shot::before {inset:-3% -3% 8%}
+}
+@media(max-width:540px) {
+  .time-layout {gap:15px}
+  .time-layout h1 {font-size:clamp(37px,10vw,48px);margin-bottom:16px}
+  .time-layout h2 {font-size:32px}
+  .time-layout p,.time-layout h1 + p {font-size:16px}
+  .time-choices:not([hidden]) {margin:15px -5px 0;gap:0}
+  .time-choices button {font-size:clamp(14px,3.9vw,16px);padding-inline:clamp(8px,2.9vw,15px)}
+  .time-shot figcaption {font-size:13px;gap:9px;margin-top:6px}
+  .time-pictures img {border-radius:12px}
+  .time-chapter {padding-block:41px 31px}
+}

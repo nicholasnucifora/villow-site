@@ -1,0 +1,173 @@
+/* Local design study: how quiet can the hero "Get started" action be and still
+   feel finished. Two earlier rounds were reviewed and rejected — the first
+   changed the button's shape, colour and size, the second added movement to the
+   arrow and the disc. Both are in _archive/cta-2026-11-20/ and must not come
+   back. The owner's position is that the button is right and less is more, so
+   nothing here travels, loops or sweeps, and the arrow never moves. What is left
+   is the timing and depth of the colour change the button already has, where
+   that change lands, the press, the focus ring, and two static refinements.
+
+   A third review found the first attempt at this round impossible to see at all,
+   so the amounts below are calibrated to be noticeable side by side while still
+   being quiet. The gallery shows each preset beside the current button and can
+   hold the hover state open, because several of these cannot be judged by
+   hovering one button on its own — and cannot be seen at all on a touch screen.
+
+   Preset A is the current button and has no rules of its own. A preset is chosen
+   in the private preview rail, applies to every .i-primary on the page (the hero
+   and the closing invitation) and is remembered for the tab only. Nothing is
+   published, and no copy, destination, shape, size or palette changes.
+
+   .is-demo is the gallery's held-open state. It is only ever added to samples
+   inside the private gallery, never to the real button. */
+
+[data-cta] .i-primary{position:relative;isolation:isolate}
+/* Held-open hover for gallery samples, including the unstyled "now" reference.
+   Deliberately low specificity so a preset's own rules still override it. */
+.i-primary.is-demo{background:#295d59}
+
+/* The button has no transition today, so its existing hover darkening snaps.
+   B and C only give that one change a duration — which is the one thing a still
+   picture cannot show, and a touch screen never shows at all. */
+
+/* B · Ease — the hover darkening it already does, over 180ms. */
+[data-cta="b"] .i-primary{transition:background .18s ease}
+
+/* C · Slow ease — the same change, over 340ms, to compare the timing. */
+[data-cta="c"] .i-primary{transition:background .34s cubic-bezier(.33,1,.68,1)}
+
+/* D · Disc warms — the pill darkens as now and the disc lifts clearly with it.
+   A second surface answering, with nothing moving. */
+[data-cta="d"] .i-primary{transition:background .22s ease}
+[data-cta="d"] .i-primary>span{transition:background .22s ease}
+[data-cta="d"] .i-primary:is(:hover,:focus-visible,.is-demo)>span{background:#e8faf0}
+
+/* E · Disc only — the opposite: the pill holds its colour completely and only
+   the disc responds. The quietest hover in the set. */
+[data-cta="e"] .i-primary{transition:background .22s ease}
+[data-cta="e"] .i-primary>span{transition:background .22s ease}
+[data-cta="e"] .i-primary:is(:hover,:focus-visible,.is-demo){background:#193e43}
+[data-cta="e"] .i-primary:is(:hover,:focus-visible,.is-demo)>span{background:#e8faf0}
+
+/* J · Stronger hover — no new behaviour whatsoever, just a bigger step in the
+   darkening that already happens, so the hover actually reads. */
+[data-cta="j"] .i-primary{transition:background .2s ease}
+[data-cta="j"] .i-primary:is(:hover,:focus-visible,.is-demo){background:#30706a}
+
+/* F · Press — hover stays exactly as it is today, instant and unchanged. The
+   only addition is give under a press, over 70ms, where feedback is expected. */
+[data-cta="f"] .i-primary{transition:transform .07s ease,box-shadow .07s ease}
+[data-cta="f"] .i-primary:is(:active,.is-demo){transform:scale(.97);box-shadow:0 1px 0 #173e3c14}
+
+/* G · Inner light — a permanent hairline along the pill's top edge, the way a
+   lit surface catches, with the base shadow kept. Nothing animates. */
+[data-cta="g"] .i-primary{box-shadow:0 3px 0 #173e3c14,inset 0 1px 0 #ffffff38}
+
+/* H · Grounded — the flat 3px shadow replaced by a soft one at rest, so the
+   button sits on the page instead of beside it. Nothing animates. */
+[data-cta="h"] .i-primary{box-shadow:0 2px 5px #16413c24,0 10px 20px -10px #16413c73}
+
+/* I · Own focus ring — the generic amber outline replaced by the button's own
+   green at a tighter offset. Keyboard only; the pointer sees no change. */
+[data-cta="i"] .i-primary:is(:focus-visible,.is-demo){outline:2px solid #277e70;outline-offset:4px}
+
+/* The base page stops every transition with !important for reduced motion, so
+   on such a device the colour changes snap and B, C and the timing of D, E and J
+   cannot show at all. The preview rail's existing opt-in restores the durations.
+   The chosen preset sits on the body element and a gallery sample on its own
+   card, so one descendant form covers both. */
+/* K · Disc fills — the mint disc grows out to cover the pill and the label turns
+   to ink. Real movement, and the arrow still does not go anywhere. */
+[data-cta="k"] .i-primary{overflow:hidden;transition:color .3s ease .05s,background .3s ease}
+[data-cta="k"] .i-primary::before{content:"";position:absolute;z-index:-1;top:50%;right:9px;width:39px;height:39px;margin-top:-19.5px;border-radius:50%;background:#c8e8d9;transform:scale(1);transition:transform .5s cubic-bezier(.4,0,.2,1)}
+[data-cta="k"] .i-primary>span{transition:background .3s ease}
+[data-cta="k"] .i-primary:is(:hover,:focus-visible,.is-demo){color:#14403a}
+[data-cta="k"] .i-primary:is(:hover,:focus-visible,.is-demo)::before{transform:scale(18)}
+[data-cta="k"] .i-primary:is(:hover,:focus-visible,.is-demo)>span{background:#0000}
+
+/* L · Lift and settle — the whole pill rises and grows by a fortieth, on a
+   curve that overshoots very slightly. Movement, with nothing redrawn. */
+[data-cta="l"] .i-primary{transition:transform .3s cubic-bezier(.33,1.3,.68,1),box-shadow .3s ease,background .22s ease}
+[data-cta="l"] .i-primary:is(:hover,:focus-visible,.is-demo){transform:translateY(-2px) scale(1.025);box-shadow:0 8px 15px -6px #16413c5c}
+
+@media(prefers-reduced-motion:reduce){
+ /* The real button keeps the device preference, and the rail's existing opt-in
+    releases it for the whole page. */
+ :root:has(body[data-r-preview-motion]) .i-primary{transition:background .22s ease,transform .3s cubic-bezier(.33,1.3,.68,1),box-shadow .3s ease,color .3s ease .05s!important}
+ :root:has(body[data-r-preview-motion]) .i-primary>span{transition:background .22s ease!important}
+ :root:has(body[data-r-preview-motion]) [data-cta="k"] .i-primary::before{transition:transform .5s cubic-bezier(.4,0,.2,1)!important}
+ /* Gallery samples are a motion inspector, so they animate on a reduced-motion
+    device too: judging the timing is the entire point of looking at them. Each
+    preset keeps its own duration, because for B and C that is the difference. */
+ .cta-swatch[data-cta="b"] .i-primary{transition:background .18s ease!important}
+ .cta-swatch[data-cta="c"] .i-primary{transition:background .34s cubic-bezier(.33,1,.68,1)!important}
+ .cta-swatch:is([data-cta="d"],[data-cta="e"],[data-cta="j"]) .i-primary,
+ .cta-swatch:is([data-cta="d"],[data-cta="e"]) .i-primary>span{transition:background .22s ease!important}
+ .cta-swatch[data-cta="f"] .i-primary{transition:transform .07s ease,box-shadow .07s ease!important}
+ .cta-swatch[data-cta="k"] .i-primary{transition:color .3s ease .05s,background .3s ease!important}
+ .cta-swatch[data-cta="k"] .i-primary::before{transition:transform .5s cubic-bezier(.4,0,.2,1)!important}
+ .cta-swatch[data-cta="k"] .i-primary>span{transition:background .3s ease!important}
+ .cta-swatch[data-cta="l"] .i-primary{transition:transform .3s cubic-bezier(.33,1.3,.68,1),box-shadow .3s ease,background .22s ease!important}
+}
+
+/* ---- Private comparison chrome. Never part of the product interface. ---- */
+.cta-rail{display:flex;align-items:center;gap:4px;flex:none;font:11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#42594f}
+.cta-rail-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#6b7f6f;padding-right:3px}
+.cta-rail-current{display:inline-flex;align-items:center;justify-content:center;min-width:116px;min-height:30px;padding:4px 9px;border:1px solid #cbdccb;border-radius:5px;background:#fafdf7;color:#20412d;font-weight:600;white-space:nowrap}
+.cta-rail button{min-width:30px;min-height:30px;padding:4px 7px;border:1px solid transparent;border-radius:5px;background:transparent;color:#53675c;font:inherit;line-height:1;cursor:pointer}
+.cta-rail button:hover{background:#eaf3e8;color:#153f32}
+.cta-rail-all{padding-inline:11px!important;border-color:#cbdccb!important}
+.cta-rail button:focus-visible{outline:2px solid #936826;outline-offset:1px}
+@media(max-width:1200px){.cta-rail-label{display:none}.cta-rail-current{min-width:34px;padding-inline:6px}.cta-rail-current .cta-rail-current-name{display:none}}
+@media(max-width:900px){.cta-rail{grid-column:2;grid-row:1;justify-self:end}.cta-rail-step{display:none!important}}
+@media(max-width:560px){.cta-rail-current{display:none}}
+
+.cta-gallery{width:min(1180px,calc(100vw - 32px));max-height:88svh;padding:0;border:1px solid #b7cdbb;border-radius:14px;background:#f8fbf6;color:#2c4a3b;overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 60px #1d3f3140;font:13px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.cta-gallery::backdrop{background:#15332c8c}
+.cta-gallery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:18px 20px 14px;border-bottom:1px solid #dde7dc;position:sticky;top:0;background:#f8fbf6;z-index:2}
+.cta-gallery-kicker{margin:0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#6f8374}
+.cta-gallery h2{margin:3px 0 0;font:400 23px/1.2 'Varela Round',system-ui,sans-serif;letter-spacing:-.02em;color:#1d4435}
+.cta-gallery-note{margin:7px 0 0;max-width:62ch;color:#4d6557}
+.cta-gallery-dismiss{flex:none;min-height:36px;padding:7px 15px;border:1px solid #c3d5c4;border-radius:6px;background:#fff;color:#2f5340;font:inherit;cursor:pointer}
+.cta-gallery-dismiss:hover{background:#eef5ec}
+.cta-gallery-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:11px 20px;border-bottom:1px solid #e4ece2;background:#f2f7f0}
+.cta-gallery-bar>span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6f8374}
+.cta-bg-chips{display:flex;gap:4px}
+.cta-bg-chips button{min-height:32px;padding:6px 12px;border:1px solid #cbdccb;border-radius:5px;background:#fafdf7;color:#53675c;font:inherit;font-size:11px;cursor:pointer}
+.cta-bg-chips button[aria-pressed="true"]{background:#dfeedd;border-color:#a9c8ab;color:#1b4231;font-weight:600}
+.cta-motion-note{margin:0;flex:1 1 220px;min-width:0;font-size:11px;color:#6b7f6f}
+.cta-gallery-section{margin:0;padding:16px 20px 4px}
+.cta-gallery-section h3{margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6f8374}
+.cta-gallery-section p{margin:4px 0 0;font-size:11.5px;color:#5b7265}
+.cta-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:12px;padding:12px 20px 20px}
+.cta-gallery-grid[data-bg="sky"]{--cta-stage:#f2f9fa}
+.cta-gallery-grid[data-bg="sage"]{--cta-stage:#eaf1e5}
+.cta-gallery-grid[data-bg="paper"]{--cta-stage:#fbfaf3}
+.cta-card{display:grid;grid-template-rows:auto 1fr auto;border:1px solid #dbe5d9;border-radius:11px;background:#fff;overflow:hidden}
+.cta-card.is-current{border-color:#7eaa8c;box-shadow:0 0 0 1px #7eaa8c}
+.cta-card-head{display:flex;align-items:baseline;gap:9px;margin:0;padding:11px 14px 9px;font-size:12.5px;color:#2f5340}
+.cta-letter{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:4px;background:#e3eee1;color:#255340;font-size:10px;font-weight:700;flex:none}
+.cta-card.is-current .cta-letter{background:#255340;color:#f1f8ee}
+.cta-card-badge{margin-left:auto;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#7b8d80}
+.cta-card-stage{display:grid;gap:13px;justify-items:center;align-content:center;min-height:132px;padding:20px 16px;background:var(--cta-stage,#f2f9fa);border-block:1px solid #e6ece3}
+.cta-card-stage .i-primary{cursor:pointer}
+/* Each sample sits under the current button so the two can be read together. */
+.cta-swatch{display:grid;gap:6px;justify-items:center}
+.cta-swatch-tag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#80917f}
+.cta-swatch-now .i-primary{cursor:default}
+.cta-demo-toggle{min-height:32px;padding:6px 12px;border:1px solid #cbdccb;border-radius:5px;background:#fafdf7;color:#53675c;font:inherit;font-size:11px;cursor:pointer}
+.cta-demo-toggle[aria-pressed="true"]{background:#dfeedd;border-color:#a9c8ab;color:#1b4231;font-weight:600}
+/* A device preference that silences every preset deserves more than a footnote. */
+.cta-motion-banner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:0;padding:11px 20px;background:#fdf4e3;border-bottom:1px solid #ecdcbb;color:#6a5126;font-size:12px}
+.cta-motion-banner b{color:#4e3a16}
+.cta-motion-banner button{min-height:34px;padding:7px 13px;border:1px solid #d8bc84;border-radius:5px;background:#fffaf0;color:#5c4519;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.cta-motion-banner button:hover{background:#fdf0d8}
+.cta-motion-banner button[aria-pressed="true"]{background:#e7efdd;border-color:#aac7a4;color:#2c4a2a}
+.cta-card-note{margin:0;padding:10px 14px 12px;font-size:11.5px;line-height:1.5;color:#5b7265}
+.cta-gallery-foot{margin:0;padding:0 20px 20px;font-size:11px;color:#6b7f6f}
+@media(max-width:700px){
+ .cta-gallery{width:calc(100vw - 16px);max-height:92svh}
+ .cta-gallery-head{flex-direction:column;gap:12px;padding:14px}
+ .cta-gallery-bar,.cta-gallery-section,.cta-gallery-grid,.cta-gallery-foot{padding-inline:14px}
+ .cta-gallery-grid{grid-template-columns:minmax(0,1fr)}
+}

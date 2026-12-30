@@ -140,7 +140,7 @@ assert.equal(contentController.calls.length, fullTransitions, 'App to combined n
 assert.equal(connectionController.calls.at(-1).outgoing, pathSections[1], 'Only the connection section fades out');
 assert.equal(pathLead.textContent, previousLead, 'The shared app heading stays the same');
 assert.deepEqual(pathSections.map(section=>section.hidden),[false,true,true]);
-assert.equal(returnLink.href,`${previewPageURL('setup')}?choice=no`);
+assert.equal(returnLink.href,previewPageURL('setup'));
 assert.equal(pathChoices.filter(choice=>choice.current==='page').length,1);
 pathLocation.search='?path=extension';onBack();
 assert.deepEqual(pathSections.map(section=>section.hidden),[true,true,false]);

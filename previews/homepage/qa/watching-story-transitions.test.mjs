@@ -101,16 +101,28 @@ test('stories track both neighbouring slides and reserve fades for idle rotation
     pointer('pointerup',70);
     assert.equal(carousel.dataset.currentStory,'browser');
     assert.equal(activeSlideAnimations().length,0);
-    // Only the unattended timer explicitly selects the fade mode.
+    // Play starts a fresh timer even while the playback button retains focus.
     motion.matches=false;motion.dispatchEvent(new Event('change'));
-    intersection([{isIntersecting:true}]);dispatch(pause,'click',{detail:1});
+    intersection([{isIntersecting:true}]);
+    dispatch(carousel,'focusin');dispatch(markers[4],'click',{detail:1});
+    assert.equal(carousel.dataset.currentStory,'allrounder');
+    assert.equal(pause.getAttribute('aria-label'),'Resume stories');
+    assert(![...timers.values()].some(timer=>timer.delay===9000));
+    dispatch(carousel,'focusin');dispatch(pause,'click',{detail:1});
+    assert.equal(pause.getAttribute('aria-label'),'Pause stories');
+    await finish();
+    assert.equal(carousel.dataset.rotation,'playing');
+    // Only the unattended timer explicitly selects the fade mode.
     const idle=[...timers.values()].find(timer=>timer.delay===9000);
     assert(idle);idle.callback();
-    assert.equal(carousel.dataset.currentStory,'gardener');
+    assert.equal(carousel.dataset.currentStory,'shorts');
     assert.equal(carousel.dataset.storyMotion,'fade');
     assert.equal(activeSlideAnimations().length,0);
     [...timers.values()].find(timer=>timer.delay===650).callback();
     assert.equal(carousel.dataset.storyMotion,undefined);
+    dispatch(carousel,'focusin');
+    assert.equal(carousel.dataset.rotation,'paused');
+    assert(![...timers.values()].some(timer=>timer.delay===9000));
   }finally{
     for(const [key,descriptor] of original){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
   }

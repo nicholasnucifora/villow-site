@@ -1,0 +1,316 @@
+/* The comparison and recommendation use the very same three articles. */
+.ways {padding-top:clamp(26px,4vh,52px)}
+.ways-intro {text-align:center}
+.ways h1 {font-size:clamp(40px,4.6vw,58px);margin:0 auto 20px}
+.ways-question {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px;scroll-margin-top:24px}
+.ways-question h2 {font-size:clamp(21px,2.1vw,25px);margin:0;letter-spacing:-.03em}
+.ways-answers {display:flex;gap:8px}
+.ways-answers button {
+  padding:6px 20px;min-height:44px;min-width:82px;border:1.5px solid #94ae97;border-radius:32px;
+  background:transparent;color:#254e42;font-size:16px;font-weight:650;
+}
+.ways-answers button:hover {background:#e5efdf}
+.ways-answers button[aria-pressed=true] {background:#244d43;color:white;border-color:#244d43}
+.ways-reset {border:0;padding:6px;background:none;color:#305e4b;text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:600}
+.ways-reset:hover {color:#0c342f}
+
+.ways-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin:38px auto 0;scroll-margin-top:32px}
+.ways-card {
+  --sky:#e1efda;--far:#cbdcbe;--trees:#83a68a;--near:#b6cdaf;--paper:#eff4e8;--accent:#37664d;
+  min-width:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;
+  position:relative;border-radius:23px;background:var(--paper);
+}
+.ways-card[data-path=extension] {
+  --sky:#f9e9cf;--far:#f1d7ad;--trees:#bc9061;--near:#e7c595;--paper:#fbf1e1;--accent:#875b33;
+}
+.ways-card[data-path=both] {
+  --sky:#dfeeed;--far:#c7dfdc;--trees:#729e99;--near:#accfcb;--paper:#ecf4f2;--accent:#2b6562;
+}
+.ways-card header {
+  position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:11px;
+  border-radius:23px 23px 0 0;background:var(--sky);padding:23px 10px 43px;
+}
+.ways-hills {position:absolute;inset:auto 0 0;width:100%;height:48px}
+.ways-icon {color:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.ways-icon svg {width:40px;height:40px}
+.ways-icon .setup-compare-plus {width:17px;height:17px}
+.ways-card h2 {position:relative;font-size:clamp(22px,2.15vw,26px);margin:0;color:var(--sp-ink);-webkit-text-stroke:.35px}
+.ways-description {padding:20px clamp(18px,2vw,26px) 0;color:#3c594e;font-size:15px;line-height:1.55}
+.ways-description p {margin:0;color:inherit}
+.ways-description p:first-child {font-size:17px;font-weight:650;line-height:1.45;color:var(--sp-ink);text-wrap:pretty}
+.ways-description ul {list-style:none;padding:0;margin:14px 0 0}
+.ways-description li {position:relative;padding-left:16px;text-wrap:pretty}
+.ways-description li::before {content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);position:absolute;top:.6em;left:0}
+.ways-description li+li {margin-top:11px}
+.ways-card footer {padding:22px 16px 25px;text-align:center}
+.ways-card .sp-button {font-size:15px;line-height:1.35;min-height:48px;padding:11px 22px}
+
+.ways-card[data-match] {box-shadow:0 0 0 2px #266654,0 6px 16px #345f4614}
+.ways-match {
+  display:inline-flex;align-items:center;gap:5px;position:absolute;inset:0 auto auto 50%;transform:translate(-50%,-50%);
+  white-space:nowrap;border-radius:99px;background:#266654;color:white;padding:5px 13px;font-size:13px;line-height:1.4;font-weight:650;
+}
+.ways-card[data-match][data-path=extension] {box-shadow:0 0 0 2px #946232}
+[data-path=extension] .ways-match {background:#946232}
+.ways[data-answered] [data-path]:not([data-match]) .sp-button {background:#dde0db;color:#505950;box-shadow:none}
+.ways[data-answered] [data-path]:not([data-match]) .sp-button:is(:hover,:focus-visible) {background:#cdd4cc;color:#2d453a}
+@media (prefers-reduced-motion:no-preference) {
+  .ways-card {transition:box-shadow .16s ease-out}
+  .ways-match {animation:ways-appear .16s ease-out}
+}
+@keyframes ways-appear {from {opacity:0;translate:0 4px}}
+
+/* Keep the hands-on examples distinct from the decision above. */
+.setup-habits {
+  display:flex;align-items:center;justify-content:center;width:min(924px,calc(100% - 48px));
+  margin:46px auto 32px;gap:24px;
+}
+.ways-chart {flex:none}
+.setup-habits h2 {font-size:30px;margin:0 0 6px}
+.setup-habits p {max-width:420px;font-size:16px;line-height:1.5;color:#405f52;margin:0}
+.setup-habits a {
+  display:inline-flex;align-items:center;justify-content:center;gap:13px;flex:none;
+  padding:12px 22px;min-height:50px;background:#e2eddd;color:#214c40;font-weight:700;
+  font-size:16px;line-height:1.45;border-radius:50px;text-decoration:none;
+}
+.setup-habits a:hover {background:#cfe3cc}
+
+/* C filters the comparison. D starts with the question and an explicit skip. */
+.ways-c .ways-answers {background:#e6eddf;padding:4px;border-radius:30px;gap:2px}
+.ways-c .ways-answers button {padding-inline:16px;min-width:66px;border:0}
+.ways-c .ways-answers button[aria-pressed=false]:hover {background:#f7faf2}
+:is(.ways-c,.ways-d)[data-answered] .ways-options {grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));max-width:824px}
+:is(.ways-c,.ways-d) .ways-options:has([data-path=web][data-match]) {max-width:520px}
+.ways-d .ways-question {flex-direction:column;gap:18px}
+.ways-d .ways-question h2 {font-size:clamp(23px,2.3vw,28px)}
+.ways-d .ways-answers {gap:16px;width:min(570px,100%)}
+.ways-d .ways-answers button {border:0;border-radius:20px;background:#e4efdf;font:24px/1.3 'Varela Round',sans-serif;letter-spacing:-.03em;padding:20px 24px;flex:1;min-width:0}
+.ways-d .ways-answers button:first-child {background:#dfeeed}
+.ways-d .ways-answers span {display:block;margin-top:5px;font:15px/1.45 system-ui,sans-serif;letter-spacing:0;text-wrap:balance}
+.ways-d .ways-answers button:hover {box-shadow:inset 0 0 0 2px #54816b}
+.ways-d .ways-answers button[aria-pressed=true] {background:#244d43;color:white}
+.ways-d:has(.ways-options[hidden]) {padding-bottom:20px}
+.ways-d:has(.ways-options[hidden]) + .setup-habits {padding-top:36px;border-top:1px solid #d5ded0}
+
+/* E keeps all three actions within reach, in reading order. */
+.ways-e .ways-options {grid-template-columns:1fr;gap:26px}
+.ways-e .ways-card {grid-row:auto;grid-template-columns:25% 1fr minmax(212px,26%);grid-template-rows:auto;align-items:center}
+.ways-e .ways-card header {align-self:stretch;padding:22px 10px;border-radius:23px 0 0 23px;text-align:center}
+.ways-e h2 {font-size:23px}
+.ways-e .ways-icon svg {height:33px;width:33px}
+.ways-e .ways-icon .setup-compare-plus {height:14px;width:14px}
+.ways-e .ways-description {padding:21px 0 21px 24px}
+.ways-e .ways-description p+p {margin-top:5px}
+.ways-e footer {padding:18px}
+
+.ways-prompt {line-height:1.4;text-wrap:balance}
+.ways-prompt h2 {display:inline}
+.ways-help {display:inline-block;position:relative;vertical-align:middle;bottom:4px;font:600 15px/1.2 system-ui,sans-serif}
+.ways-help button {display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;background:none;color:#476b58}
+.ways-help button::before {content:'';position:absolute;width:21px;height:21px;border-radius:50%;border:1.5px solid currentColor}
+.ways-help button:is(:hover,[aria-expanded=true]) {color:#143e30}
+.ways-help [role=tooltip] {
+  position:absolute;z-index:4;top:100%;width:min(335px,calc(100vw - 28px));
+  padding:16px 19px;background:#244d43;color:white;border-radius:14px;text-align:left;
+  font:400 15px/1.55 system-ui,sans-serif;text-wrap:pretty;box-shadow:0 6px 22px #233b3326;
+}
+.ways-help [data-above] {bottom:100%;top:auto}
+
+/* Keep the card tops and actions aligned. Each description flows independently. */
+.ways-plain .ways-card {
+  --paper:#edf3e7;--accent:#417259;
+  border-radius:18px;
+}
+.ways-plain .ways-card header {padding:25px 10px 0;background:none;gap:11px}
+.ways-plain .ways-icon svg:not(.setup-compare-plus) {height:34px;width:34px}
+.ways-plain .ways-match {background:#266654}
+.ways-plain .ways-card[data-match] {--paper:#e3f0de;box-shadow:0 0 0 2px #35755e}
+.ways-plain .ways-description {line-height:1.55;font-size:16px}
+.ways-plain + .setup-habits {gap:46px;margin-block:40px 28px}
+.ways-b .ways-answers {padding:4px;gap:0;background:#e4ecde;border-radius:40px}
+.ways-b .ways-answers button {border:none;min-width:84px;min-height:42px;padding:5px 16px}
+.ways-b .ways-answers button[aria-pressed=false]:hover {background:#f7faf2}
+.ways-b .ways-description {margin:19px clamp(18px,2vw,26px) 0;padding:17px 0 0;border-top:1px solid #cadac7}
+.ways-b .ways-description ul {margin-top:10px}
+.ways-b .ways-description li+li {margin-top:9px}
+.ways-b .ways-description li {padding-left:15px}
+.ways-b .ways-description li::before {width:5px;height:5px;top:.62em}
+.ways-b .ways-card footer {padding-top:24px}
+
+@media (min-width:821px) and (max-width:1010px) {
+  .ways {width:calc(100% - 40px)}
+  .ways-options {column-gap:14px}
+  .ways-card .sp-button {font-size:14px;padding-inline:14px}
+  .ways-card h2 {font-size:21px}
+  .ways-card footer {padding-inline:10px}
+  .ways-description p:first-child {font-size:16px}
+  .ways-description {padding-inline:17px}
+  .ways-e .ways-description {padding-right:6px}
+}
+@media (max-width:820px) {
+  .ways {max-width:540px}
+  .ways h1 {font-size:clamp(34px,7.6vw,45px);margin-bottom:18px}
+  .ways-question,.ways-d .ways-question {flex-direction:column;gap:12px}
+  .ways-question h2 {line-height:1.32}
+  .ways-options,.ways-e .ways-options,.ways[data-answered] .ways-options {grid-template-columns:1fr;gap:30px;margin-top:30px}
+  .ways-card {grid-row:auto;grid-template-rows:auto}
+  .ways-card header {padding:21px 10px 38px;gap:9px}
+  .ways-card h2 {font-size:24px}
+  .ways-icon svg {width:35px;height:35px}
+  .ways-description {padding:18px 23px 0}
+  .ways-card footer {padding:20px 16px 24px}
+  .ways-d .ways-answers {gap:10px;width:100%}
+  .ways-d .ways-answers button {font-size:22px;padding:16px 10px}
+  .ways-d .ways-answers span {font-size:14px}
+  .ways-e .ways-card {display:block}
+  .ways-e .ways-card header {border-radius:23px 23px 0 0;padding:20px 12px 16px;gap:12px;flex-direction:row}
+  .ways-e h2 {font-size:21px}
+  .ways-e .ways-icon {gap:3px}
+  .ways-e .ways-icon svg {height:25px;width:25px}
+  .ways-e .ways-description {padding:18px 22px 0}
+  .ways-e .ways-description p+p {margin-top:8px}
+  .setup-habits {flex-direction:column;text-align:center;gap:14px;margin-block:36px 24px}
+  .setup-habits p {text-wrap:balance}
+  .setup-habits a {margin-top:4px}
+  .ways-plain + .setup-habits {gap:14px}
+}
+@media (max-width:520px) {
+  .ways h1 {max-width:10em;text-wrap:balance}
+  .ways-question h2 {font-size:20px}
+  .ways-hills {height:42px}
+  .ways-description {padding-inline:20px}
+}
+@media (max-width:360px) {
+  .ways-card h2 {font-size:22px}
+  .ways-e .ways-card header {flex-direction:column}
+  .ways-d .ways-answers {flex-direction:column}
+  .setup-habits a {font-size:15px;padding-inline:15px}
+}
+@media (forced-colors:active) {
+  .ways-card,.ways-answers button,.ways-card .sp-button,.setup-habits a {border:1px solid ButtonText}
+  .ways-answers [aria-pressed=true],.ways-card[data-match] {outline:3px solid Highlight}
+}
+
+/* F asks where to watch only if the visitor wants YouTube suggestions. */
+.ways-f .ways-question {row-gap:8px}
+.ways-f .ways-answers {gap:14px}
+.ways-f .ways-answers button {
+  display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;
+  background:none;color:var(--sp-ink);border:0;padding:6px 8px;border-radius:9px;
+}
+.ways-f .ways-answers button:hover {background:#edf3e7}
+.ways-f .ways-answers button::before {content:'';width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #88a08c}
+.ways-f .ways-answers [aria-pressed=true]::before {background:#24624d;box-shadow:inset 0 0 0 2px #24624d,inset 0 0 0 5px var(--sp-paper)}
+.ways-follow {display:flex;flex-wrap:wrap;flex-basis:100%;gap:6px 15px;justify-content:center;align-items:center}
+.ways-follow h3 {margin:0;font-size:21px;letter-spacing:-.025em}
+.ways-f .ways-options {grid-template-columns:1fr;gap:26px;margin-top:30px}
+.ways-f .ways-card {
+  grid-row:auto;grid-template-rows:auto;grid-template-columns:25% 1fr 25%;align-items:center;
+  padding:24px 18px;column-gap:14px;--paper:transparent;border:1px solid #ceddce;
+}
+.ways-f .ways-card[data-match] {border-color:transparent}
+.ways-f .ways-card header {padding:0;text-align:center;position:static}
+.ways-f .ways-card h2 {font-size:clamp(20px,1.9vw,23px)}
+.ways-f .ways-icon svg:not(.setup-compare-plus) {width:29px;height:29px}
+.ways-f .ways-match {left:14%}
+.ways-f .ways-description {padding:0}
+.ways-f .ways-description p+p {margin-top:5px}
+.ways-f .ways-card footer {padding:0}
+.ways-f .ways-card .sp-button {padding-inline:16px}
+
+/* G puts the comparison itself first. Keep the three headings in view
+   while the rows scroll past on small screens. */
+.ways-table {
+  width:100%;table-layout:fixed;margin:24px auto 0;text-align:center;border-spacing:0;
+  font-size:16px;line-height:1.4;color:#375749;font-variant-numeric:tabular-nums;
+}
+/* Account for the preview rail and the site header shown on upward scroll. */
+.study-navigation ~ main .ways-table {--rail-height:42px}
+@media (max-width:900px) {.study-navigation ~ main .ways-table {--rail-height:85px}}
+.n-header-slot:has(.n-header-floating:not(.n-header-hidden)) ~ main .ways-table {--header-height:78px}
+@media (max-width:700px) {
+  .n-header-slot:has(.n-header-floating:not(.n-header-hidden)) ~ main .ways-table {--header-height:66px}
+}
+@media (min-height:500px) {
+  .ways-table thead {
+    position:sticky;top:calc(var(--rail-height,0px) + var(--header-height,0px));
+    background:var(--sp-paper);z-index:1;transition:top .24s ease;
+  }
+}
+.ways-table thead td {width:23%}
+.ways-table [scope=col] {position:relative;color:var(--sp-ink);font:400 clamp(20px,1.9vw,24px)/1.24 'Varela Round',sans-serif;letter-spacing:-.035em;padding:21px 8px 18px;border-radius:16px 16px 0 0}
+.ways-table .ways-icon {display:flex;gap:7px;margin:auto auto 10px;color:#42765d}
+.ways-table .ways-icon svg:not(.setup-compare-plus) {height:30px;width:30px}
+.ways-table tbody :is(th,td) {padding:11px 14px;border-top:1px solid #d9e1d5;text-wrap:balance;overflow-wrap:break-word}
+.ways-table tbody th {text-align:left;color:var(--sp-ink);font-weight:650;padding-right:6px}
+.ways-table tbody svg {width:21px;height:21px;vertical-align:middle;stroke:#25634e}
+.ways-table tbody .ways-cross {stroke:#866053}
+.ways-table tfoot td {padding:12px 8px 16px}
+.ways-table .sp-button {font-size:15px;padding:10px 16px}
+.ways-table .short-label {display:none}
+.ways-g + .setup-habits {
+  position:relative;width:min(1090px,calc(100% - 64px));gap:22px;
+  padding:22px 34px 22px 24px;margin-block:28px 34px;
+  border-radius:24px;background:#eaf1e4;
+}
+.ways-g + .setup-habits h2 {font-size:27px;margin-bottom:4px}
+.ways-g + .setup-habits p {max-width:none;text-wrap:balance}
+.ways-g + .setup-habits a {
+  margin-left:auto;padding:8px 0;gap:10px;background:none;text-underline-offset:4px;
+}
+.ways-g + .setup-habits a::after {content:'';position:absolute;inset:0;border-radius:24px}
+.ways-g + .setup-habits:has(a:is(:hover,:focus-visible)) {background:#e1ecda}
+.ways-g + .setup-habits a:is(:hover,:focus-visible) {text-decoration:underline}
+@media (min-width:821px) and (max-width:920px) {
+  .ways-table thead .wide-label,.ways-table tfoot .wide-label {display:none}
+  .ways-table thead .short-label,.ways-table tfoot .short-label {display:inline}
+}
+
+@media (min-width:821px) and (max-width:1010px) {
+  .ways-g + .setup-habits {width:calc(100% - 40px);gap:16px;padding-inline:16px 26px}
+  .ways-plain .ways-description,.ways-table {font-size:15px}
+  .ways-f .ways-card {padding-inline:10px}
+  .ways-f .ways-card .sp-button,.ways-table .sp-button {font-size:14px;padding-inline:10px}
+  .ways-table tbody :is(th,td) {padding:12px 8px}
+}
+@media (max-width:820px) {
+  .ways-plain .ways-card {gap:0}
+  .ways-f .ways-card {grid-template-columns:1fr;padding:23px 20px}
+  .ways-f .ways-description {margin:16px 0;text-align:center;text-wrap:balance}
+  .ways-f .ways-description p {text-wrap:balance}
+  .ways-f .ways-match {left:50%}
+  .ways-follow {padding-top:10px}
+  .ways-g {max-width:680px}
+  .ways-table {font-size:14px}
+  .ways-table .wide-label,.ways-table thead td,.ways-table tfoot td:first-child {display:none}
+  .ways-table .short-label {display:inline}
+  .ways-table,.ways-table :is(thead,tbody,tfoot) {display:block}
+  .ways-table tr {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ways-table [scope=col] {font-size:18px;padding:17px 2px 12px}
+  .ways-table tbody th {text-align:center;grid-column:1/-1;padding:9px 0 4px}
+  .ways-table tbody td {padding:6px 6px 12px;border:none}
+  .ways-table .ways-icon svg:not(.setup-compare-plus) {height:26px;width:26px}
+  .ways-table tfoot td {padding:5px 3px 12px}
+  .ways-table .sp-button {padding:7px 10px;font-size:14px;min-height:44px}
+  .ways-g + .setup-habits {max-width:680px;gap:8px;padding:20px 18px 14px}
+  .ways-g + .setup-habits .ways-chart {width:90px;height:auto}
+  .ways-g + .setup-habits p {max-width:350px;font-size:15px}
+  .ways-g + .setup-habits a {margin:0}
+}
+@media (max-width:650px) {
+  .ways-g + .setup-habits {width:calc(100% - 40px)}
+}
+@media (max-width:470px) {
+  .ways-g,.ways-g + .setup-habits {width:calc(100% - 24px)}
+  .ways-table .sp-button {font-size:13px;padding-inline:4px;width:100%;height:100%}
+  .ways-table tbody td {padding-inline:3px}
+  .ways-table [scope=col] {font-size:16px}
+  .ways-table .ways-icon {gap:3px}
+}
+@media (max-width:355px) {
+  .ways-table tbody {font-size:13px}
+}
+@media (forced-colors:active) {
+  .ways-f .ways-answers button::before {border:2px solid ButtonText}
+  .ways-answers [aria-pressed=true] {outline:2px solid Highlight}
+}

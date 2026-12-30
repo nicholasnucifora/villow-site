@@ -1,0 +1,53 @@
+.time-u .hb-intro {align-items:center;padding-block:36px 40px}
+.time-u .hb-intro h1 {grid-row:auto}
+.time-u .hb-intro > p {align-self:center;margin:0}
+.time-u .hb-desk :is(#trends,#history,#daily-use,#rate-recent,#extension) {
+  scroll-margin-top:calc(var(--tt-rail,42px) + 150px);
+}
+
+.time-u .hb-page:has([data-view-panel="3"]:not([hidden])) {min-height:0}
+.time-u .hb-plots {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,36px);
+  text-align:center;color:#305a4c;font:560 clamp(16px,1.36vw,18px)/1.5 var(--time-font);
+}
+.time-u .hb-plots figure {margin:0}
+.hb-plots img {display:block;width:100%;height:auto;border-radius:18px}
+.hb-plots figcaption {margin:15px auto 0;max-width:42ch;text-wrap:balance}
+.hb-plots strong {color:#1a493d;font-weight:800}
+
+/* U lets the visitor switch product before exploring app screens. */
+.time-u .hb-products {
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;
+  padding:5px;background:#c4ddce;border-radius:23px;
+}
+.hb-products a {
+  display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+  font:800 clamp(16px,1.7vw,21px)/1.2 var(--time-font);letter-spacing:-.025em;
+  padding:14px;color:#2b5448;text-decoration:none;border-radius:19px;
+}
+.hb-products a:hover {background:#e3f1e8}
+.hb-products a[aria-current] {background:#fff;color:#154d3d}
+.hb-products :is(svg,img) {flex:none;width:22px;height:23px}
+.time-u .hb-tabs {grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+.time-u .hb-tabs[hidden] {display:none}
+.time-u .hb-tabs a {padding-block:13px}
+.time-u .hb-page[data-sheet=extension] {margin-top:8px}
+.time-u .vh .tj-index {grid-template-columns:1fr 1fr 1.35fr 1fr}
+.time-u .vh [data-view-panel="3"] {min-height:0;padding:0 var(--gutter) 16px}
+.time-u .hb-desk #trends {scroll-margin-top:calc(var(--tt-rail,42px) + 204px)}
+
+@media (max-width:850px) {
+  .time-u .hb-intro {padding:22px 4px 26px}
+  .time-u .hb-intro > p {margin-top:12px}
+  .time-u .hb-products {padding:4px;gap:2px;border-radius:19px}
+  .hb-products a {font-size:clamp(14px,3.7vw,17px);padding:12px 4px;gap:6px;border-radius:15px}
+  .hb-products :is(svg,img) {width:17px;height:18px}
+}
+@media (max-width:700px) {
+  .time-u .hb-plots {grid-template-columns:minmax(0,1fr);gap:24px;font-size:15px}
+  .hb-plots figcaption {margin-top:9px}
+  .time-u .hb-tabs a {justify-content:center;font-size:clamp(12px,3.25vw,15px)}
+  .time-u .vh .tj-index button {min-width:0;font-size:clamp(11px,3vw,14px)}
+  .time-u .vh [data-view-panel="3"] {padding-inline:8px}
+  .time-u .hb-desk #trends {scroll-margin-top:calc(var(--tt-rail,42px) + 188px)}
+}

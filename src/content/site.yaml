@@ -29,6 +29,8 @@ footer:
       links:
         - label: Get started
           href: /download
+        - label: Release notes
+          href: /releases
         - label: Guided tour
           href: /demo
         - label: How it works

@@ -1,0 +1,34 @@
+/* Keep the original screen contents. Give the laptop a shallow base and the phone a speaker. */
+.x-life .p-usage-villow {
+  --rim:#8fab99; --edge:#749783;
+  padding-left:9px; gap:25px;
+}
+.x-life .p-usage-villow .rd-ui-desktop {
+  position:relative; overflow:visible; border:5px solid var(--rim);
+  border-radius:12px 12px 4px 4px; box-shadow:0 1px 0 1px var(--edge);
+}
+.x-life .p-usage-villow .rd-ui-side {border-top-left-radius:7px}
+.x-life .p-usage-villow .rd-ui-desktop::after {
+  content:""; position:absolute; inset:auto -14px -9px; height:7px;
+  border-radius:2px 2px 9px 9px; background:#aac2ae;
+  box-shadow:0 2px 0 var(--edge),0 5px 6px -3px #43614a45;
+}
+.x-life .p-usage-villow .rd-ui-desktop::before {
+  content:""; position:absolute; inset:auto 41% -5px; height:3px; z-index:1;
+  border-radius:0 0 5px 5px; background:var(--edge);
+}
+.x-life .p-usage-villow .rd-ui-mobile {
+  border:4px solid var(--rim); border-radius:18px;
+  box-shadow:0 1px 0 1px var(--edge),0 5px 6px -3px #43614a45;
+}
+.x-life .p-usage-villow .rd-ui-mobile::before {
+  content:"";position:absolute;inset:0 35% auto;height:4px;
+  border-radius:0 0 6px 6px;background:var(--rim);
+}
+@media(max-width:740px) {
+  .x-life .p-usage-villow {gap:16px}
+}
+
+@media(max-width:420px), (min-width:601px) and (max-width:740px) {
+  [data-home-layout] .x-life [data-xl-topic="usage"] .xl-compare-cell {padding-inline:12px}
+}

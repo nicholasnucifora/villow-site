@@ -1,0 +1,109 @@
+/* Panorama and Explorer retain the original guest captures around the shared samples. */
+.time-study {
+  --gutter:clamp(20px,4.6vw,72px);
+  --paper:#fbfaf3;
+  --ink:#214f46;
+  color:var(--ink);
+  font:500 17px/1.6 var(--time-font);
+}
+.time-study :is(h1,h2) {letter-spacing:-.045em;line-height:1.13;margin:0;text-wrap:balance}
+.time-study h1 {font-size:clamp(39px,5vw,68px)}
+.time-study h2 {font-size:clamp(32px,3.6vw,48px)}
+.time-study p {color:#47675e;margin:0}
+.time-study strong {color:var(--ink);font-weight:800}
+.time-study section {scroll-margin-top:132px}
+.time-spread {width:min(1180px,100% - 2 * var(--gutter));margin-inline:auto}
+.time-spread header p {font-size:clamp(17px,1.45vw,20px);line-height:1.55;max-width:710px;margin:14px auto 0;text-wrap:balance}
+.time-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,46px);margin-top:clamp(26px,3vw,43px)}
+.time-pair p {margin:16px auto 0;font-size:16px;max-width:430px;line-height:1.55;text-wrap:balance}
+.time-study .time-credit {font-size:13px;margin-top:25px;color:#5a7365}
+.time-study .time-shot {width:100%;max-width:none}
+.time-study .time-shot::before {content:none}
+.time-study .time-pictures img {border-radius:18px;box-shadow:none}
+.time-study .time-shot figcaption {display:none}
+.time-study .time-view[aria-hidden=true] {display:none}
+.time-study .time-choices:not([hidden]) {
+  width:fit-content;max-width:100%;margin:24px auto 0;gap:0;padding:4px;
+  background:#2c614514;border-radius:32px;justify-content:center;
+}
+.time-study .time-choices button {padding-inline:23px;min-height:40px}
+.time-study .time-view {max-width:1090px;margin:28px auto 0}
+.time-explanation {max-width:760px;margin:20px auto 0;text-wrap:balance}
+.time-explanation p + p {margin-top:8px}
+.time-study #rate-recent .time-view {max-width:870px;display:grid;grid-template-columns: minmax(0,365px) 1fr;gap:clamp(25px,5vw,80px);align-items:center;text-align:left}
+.time-study #rate-recent .time-explanation {margin:0}
+.time-study #rate-recent .time-pictures img {box-shadow:0 12px 40px -24px #34594277}
+.time-index {display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.time-index a {display:flex;align-items:center;gap:10px;min-height:46px;text-decoration:none;padding:11px 16px;font:750 16px/1.4 var(--time-font);border-radius:14px}
+.time-index a:hover {background:#e9f0e3}
+.time-index svg {flex:none}
+
+/* Panorama */
+.time-b .time-study {text-align:center}
+.time-b .time-overview {
+  background:url('assets/home-coast.webp') center bottom / max(100%,1050px) auto no-repeat;
+  padding:clamp(35px,4vw,64px) 0 clamp(128px,11vw,235px);
+}
+.time-b .time-overview header p {max-width:670px}
+.time-b .time-pair .time-shot {border-radius:18px;box-shadow:0 14px 32px -20px #28554842}
+.time-b .time-index {padding:24px 20px;border-bottom:1px solid #244d4319}
+.time-b .time-section {padding:clamp(55px,6.7vw,98px) 0}
+.time-b .time-section:nth-of-type(odd) {background:#f0f4e9}
+.time-b #rate-recent {background:#f7eddf}
+.time-b .time-section .time-pictures picture {background:#f6faf8;border-radius:24px;padding:clamp(10px,1.35vw,20px);box-shadow:0 12px 42px -25px #23493565}
+.time-b .time-start {padding-top:0}
+
+/* Explorer */
+.time-c .time-explorer {width:min(1410px,100% - 2 * var(--gutter));margin:0 auto 28px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px clamp(24px,3.6vw,60px)}
+.time-mast {grid-column:1/-1;display:flex;align-items:center;gap:22px;justify-content:space-between;border-bottom:1px solid #cfddce;padding:8px 0 0}
+.time-mast h1 {font-size:clamp(36px,4vw,58px);padding:15px 0}
+.time-mast img {width:154px;height:116px;object-fit:contain;align-self:end}
+.time-c .time-index {flex-direction:column;align-items:stretch;align-self:start;position:sticky;top:142px}
+.time-c .time-index a {padding:13px 15px;gap:13px}
+.time-c .time-index a[aria-current] {color:#fffdf6;background:#27564c}
+.time-c .time-spread {width:100%}
+.time-c .time-spread h2 {font-size:clamp(30px,2.6vw,39px)}
+.time-c .time-spread header p {margin:10px 0 0;font-size:17px;text-wrap:pretty;max-width:780px}
+.time-c .time-pair {gap:24px;margin-top:26px}
+.time-c .time-pair p {margin-inline:0;text-wrap:pretty}
+.time-c .time-credit {text-align:left}
+.time-c .time-choices:not([hidden]) {margin:20px 0 0}
+.time-c .time-view {margin:20px 0 0}
+.time-c .time-explanation {margin:17px 0 0}
+.time-c #rate-recent .time-view {grid-template-columns:minmax(0,320px) 1fr}
+.time-c .time-pages {min-width:0}
+.time-c .time-start {padding:36px 0}
+.time-c .time-pages section + section:not([hidden]) {margin-top:48px}
+.time-c .time-pages:has(> section[hidden]) section:not([hidden]) {margin-top:0}
+@media(max-width:1120px) {
+  .time-c .time-explorer {display:block}
+  .time-c .time-index {position:static;flex-direction:row;justify-content:flex-start;gap:2px;margin:18px 0 30px}
+  .time-c .time-index a {padding:9px 10px;font-size:14px;gap:7px}
+}
+@media(max-width:879px) {
+  .time-study .time-index {display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .time-index a,.time-c .time-index a {padding:8px;gap:7px;font-size:14px}
+  .time-pair {grid-template-columns:minmax(0,1fr)}
+  .time-study .time-spread {max-width:625px}
+  .time-study .time-pair p {margin-top:9px}
+  .time-study .time-pictures img {border-radius:12px}
+  .time-study .time-explanation,.time-spread header p {font-size:16px}
+  .time-study .time-choices button {font-size:15px;padding-inline:16px}
+  .time-study #rate-recent .time-view,.time-c #rate-recent .time-view {grid-template-columns:1fr}
+  .time-study #rate-recent .time-shot {max-width:360px}
+  .time-b .time-section .time-pictures picture {padding:0;border-radius:12px}
+  .time-c .time-explorer {max-width:625px}
+}
+@media(max-width:560px) {
+  .time-c .time-overview header {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .time-study .time-index {grid-template-columns:1fr 1fr}
+  .time-mast {padding-top:0;gap:6px}
+  .time-mast img {width:29%;height:auto}
+  .time-study .time-choices button {padding-inline:clamp(8px,3vw,14px);font-size:14px;min-height:44px}
+  .time-study .time-index a {font-size:clamp(12px,3.6vw,15px);padding-inline:6px}
+  .time-index svg {width:18px}
+  .time-study .time-pair p {font-size:15px}
+  .time-study .time-credit {font-size:12px}
+  .time-b .time-overview {padding-bottom:100px;background-size:780px auto}
+  .time-c .time-index {margin:10px 0 25px}
+}

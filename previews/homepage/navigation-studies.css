@@ -14,14 +14,16 @@
 [data-directory-variant] .n-footer-nav ul{gap:3px}
 [data-directory-variant] .n-footer-nav a>span{text-wrap:balance}
 [data-directory-variant] .n-footer-project p{text-wrap:pretty}
-[data-directory-variant] .n-footer-brand{padding:3px 8px;margin:-3px -8px}
+[data-directory-variant] .n-footer-brand{padding:4px 9px;margin:-4px -9px;border-radius:8px;transition:var(--nav-feedback);min-height:44px}
+[data-directory-variant] .n-footer-brand svg{flex:none}
 [data-directory-variant] .n-footer-brand:focus-visible{outline-offset:5px}
 /* The approved 33 hover stays identical across all three typography studies. */
-[data-directory-variant] :is(.n-footer-nav a,.n-footer-nav li>span):is(:hover,:focus-visible){color:var(--nav-hover);background-color:#d4e6d8}
+[data-directory-variant] :is(.n-footer-nav a,.n-footer-nav li>span,.n-footer-brand):is(:hover,:focus-visible){color:var(--nav-hover);background-color:#d4e6d8}
 
 /* 33: familiar Varela Round, at its original unemboldened weight. */
 /* 34 uses the approved Nunito typography. */
 [data-directory-variant="34"]{--nav-font:'Navigation Nunito',sans-serif;--nav-weight:450;--nav-size:15px;--nav-heading-weight:650;--nav-heading-size:15.5px}
+body:has([data-study-page="home"][data-preview="34"]) footer.shared-preview-footer{--nav-heading-weight:500}
 @media(max-width:1100px) and (min-width:851px){
  [data-directory-variant] .site-directory-content{grid-template-columns:240px minmax(0,1fr);gap:28px}
  [data-directory-variant] .n-footer-nav{column-gap:16px}

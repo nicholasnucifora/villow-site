@@ -1,9 +1,16 @@
+import { amountShape, oneTimeCurrencies, paymentDigits } from '../../previews/homepage/help-currency.js';
+
+export { oneTimeCurrencies };
 export const API_VERSION = '2026-10-28.endive';
 export const CONSENT_VERSION = 'public-name-message-v1';
 export const AMOUNT_CONSENT_VERSION = 'public-name-message-amount-v2';
 // Stripe limits custom field labels to 50 characters.
 export const AMOUNT_CONSENT_LABEL = 'Share my name, message and amount publicly?';
 export const LABELS = ['Display name', 'Supporter message', 'Can we publicly display your name and message?'];
+export const monthlyTiers = [5, 10, 20, 50];
+export function configuredMonthlyAmounts(project) {
+  return monthlyTiers.filter(amount => project.links[`monthly${amount}`]);
+}
 export class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
@@ -29,8 +36,10 @@ export function projectConfig(env, id) {
     const extra = new URL(value);
     if (extra.origin !== value || (extra.protocol !== 'https:' && !(extra.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(extra.hostname)))) throw new Error('Invalid additional origin');
   }
-  if (p.currency !== 'aud') throw new Error('This integration currently supports AUD only');
-  for (const key of ['once', 'monthly5', 'monthly10', 'monthly20']) {
+  if (p.currency !== 'aud') throw new Error('The project’s Stripe Payment Links must be in AUD');
+  const keys = ['once', 'monthly5', 'monthly10', 'monthly20'];
+  if (Object.hasOwn(p.links || {}, 'monthly50')) keys.push('monthly50');
+  for (const key of keys) {
     if (!/^plink_[A-Za-z0-9]+$/.test(p.links?.[key] || '')) throw new Error('Missing Payment Link ID');
   }
   const portal = new URL(p.portal);
@@ -79,12 +88,18 @@ export function checkoutFields(fields) {
     ...(f.type === 'text' ? { text: { maximum_length: f.key === mapping.name ? 80 : 255 } } : { dropdown: { options: f.dropdown.options } }),
   }));
 }
-export function amountCents(value) {
-  if (typeof value !== 'string' || !/^\d{1,5}(\.\d{1,2})?$/.test(value)) throw new HttpError(400, 'Enter an AUD amount with at most two decimal places.');
+export function oneTimeAmount(value, currency = 'AUD') {
+  if (!Object.hasOwn(oneTimeCurrencies, currency)) throw new HttpError(400, 'Choose a supported payment currency.');
+  const { minimum, maximum, decimals } = oneTimeCurrencies[currency];
+  if (!amountShape(value, decimals)) {
+    throw new HttpError(400, decimals === 0 ? `Enter a whole ${currency} amount.` : `Enter a ${currency} amount with up to two decimal places.`);
+  }
   const [whole, fraction = ''] = value.split('.');
-  const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
-  if (cents < 500 || cents > 1000000) throw new HttpError(400, 'Choose an amount from A$5 to A$10,000.');
-  return cents;
+  if (Number(value) < minimum || Number(value) > maximum) {
+    throw new HttpError(400, `Choose an amount from ${minimum.toLocaleString('en-AU')} to ${maximum.toLocaleString('en-AU')} ${currency}.`);
+  }
+  const digits = paymentDigits(currency);
+  return Number(whole) * 10 ** digits + Number(fraction.padEnd(digits, '0'));
 }
 export function sessionSource(session, env) {
   for (const [id, raw] of Object.entries(projects(env))) {

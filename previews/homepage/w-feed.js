@@ -32,7 +32,8 @@ for(const demo of typeof document==='undefined'?[]:document.querySelectorAll('[d
  if(!stack||!complete||!status)continue;
  const thumbnailFeed = demo.hasAttribute('data-thumbnail-feed');
  if (thumbnailFeed) setupThumbnailFeed(demo);
- const model=createWFeedState(),media=matchMedia('(prefers-reduced-motion:reduce)'),active=new Set(),settling=new Map(),returning=new Map();
+ const media=matchMedia('(prefers-reduced-motion:reduce)'),active=new Set(),settling=new Map(),returning=new Map();
+ const model=createWFeedState();
  let busy=false,celebrated=false,gesture;
  const reduced=()=>media.matches;
  const announce=message=>{status.textContent=message;};
@@ -43,7 +44,12 @@ for(const demo of typeof document==='undefined'?[]:document.querySelectorAll('[d
   if(reduced()&&!allowReduced||typeof node?.animate!=='function')return;
   let animation;try{animation=node.animate(frames,options);active.add(animation);if(channel)channel.set(node,animation);await animation.finished.catch(()=>{});}catch{}finally{if(animation)active.delete(animation);if(channel?.get(node)===animation)channel.delete(node);}
  }
- function sync(){const done=!model.remaining.length;stack.hidden=done;complete.hidden=!done;demo.dataset.wfCount=String(model.remaining.length);demo.dataset.wfSaved=String(model.saved.size);if(done&&!celebrated){celebrated=true;complete.classList.add('is-celebrating');}}
+ function sync(){
+  const count=model.remaining.length,done=!count;
+  stack.hidden=done;complete.hidden=!done;
+  demo.dataset.wfCount=String(count);demo.dataset.wfSaved=String(model.saved.size);
+  if(done&&!celebrated){celebrated=true;complete.classList.add('is-celebrating');}
+ }
  function setBusy(value){if(value)cancelDrag();busy=value;stack.setAttribute('aria-busy',String(value));demo.querySelectorAll('button').forEach(button=>button.disabled=value);}
  function promote(){
   const cards=model.remaining.map(id=>stack.querySelector(`[data-ifs-card="${id}"]`)).filter(Boolean),before=cards.map(card=>getComputedStyle(card).transform);
@@ -70,7 +76,15 @@ for(const demo of typeof document==='undefined'?[]:document.querySelectorAll('[d
  }
  async function choose(id,action,keyboard){
   if(busy||id!==model.current)return;const card=stack.querySelector(`[data-ifs-card="${id}"]`);if(!card)return;setBusy(true);
-  try{await exitCard(card,action);}finally{try{card.remove();model.choose(id,action);promote();}finally{setBusy(false);announce(`${videos[id].title}. ${action==='save'?'Saved to Watch Later.':'Removed from the feed.'}${model.remaining.length?'':' All caught up.'}`);if(keyboard)(stack.querySelector(`.ifs-front button[data-ifs-action="${action}"]`)||complete.querySelector('h3')).focus({preventScroll:true});}}
+  try{await exitCard(card,action);}finally{try{card.remove();model.choose(id,action);promote();}finally{
+   setBusy(false);
+   const ending=model.remaining.length?'':' '+(complete.querySelector('h3')?.textContent || 'All caught up.');
+   announce(`${videos[id].title}. ${action==='save'?'Saved to Watch Later.':'Removed from the feed.'}${ending}`);
+   if(keyboard){
+    const next=stack.querySelector(`.ifs-front button[data-ifs-action="${action}"]`);
+    (next||complete.querySelector('h3')).focus({preventScroll:true});
+   }
+  }}
  }
  demo.addEventListener('click',event=>{const button=event.target.closest('button[data-ifs-action]');if(!button||button.disabled)return;const action=button.dataset.ifsAction;if(action==='save'||action==='remove')void choose(button.dataset.ifsId,action,event.detail===0);});
  gesture=horizontalSwipe(stack,{
@@ -109,6 +123,3 @@ for(const demo of typeof document==='undefined'?[]:document.querySelectorAll('[d
  document.addEventListener('visibilitychange',()=>{if(document.hidden)finishMotion();});
  window.addEventListener('pagehide',finishMotion);sync();
 }
-
-
-

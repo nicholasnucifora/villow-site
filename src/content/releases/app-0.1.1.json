@@ -1,0 +1,8 @@
+{
+  "product": "app",
+  "version": "0.1.1",
+  "priority": "routine",
+  "date": "2026-09-22",
+  "prerelease": true,
+  "notes": "Corrects database permissions during a fresh installation and lets Setup retry a compatible, unfinished installation."
+}

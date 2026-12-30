@@ -1,5 +1,215 @@
 # Homepage preview - current series
 
+## Closing button — settled on Wildflower III (2 December 2026)
+
+- **The study is closed.** After fifteen rounds the owner said: "lets just go
+  forward with wildflower III and remove all the other presets of butons".
+  Wildflower III is now the button's own style in `closing-button.css`, not a
+  preset. The preset picker under the button, `closing-button-study.js`, the
+  study stylesheet and every other design are removed from the page, and
+  `assets/closing-button/` went with them.
+- **The button:** `<a class="closing-button">` around a
+  `.closing-button-label` span, "Set up your feed", linking to the setup
+  guide as before. An apricot pill, `min(100%, 258px)` x 64 with corners
+  `34px 30px 30px 35px` and padding `13px 30px`; the app's Tree Sunset
+  apricot (`#ffb37f`, `#ffcda0`, `#ffb47f`) on a 3px `#eb9d69` lip; Navigation
+  Nunito 800 at `clamp(18px, 2.05vw, 20px)` in `#4a2b1b`. A four-petal flower
+  drawn in CSS gradients (pale yellow `#ffe19b` round a raspberry `#a44559`
+  middle) sits over the top-right corner, turned -16 degrees.
+- **Hover** glows a little warmer and turns the flower a little bigger, with
+  a 2px lift where motion is allowed; a press sinks 2px. These are the eased
+  timings the owner reviewed (160ms, and 260ms for the flower). On a
+  reduced-motion device they change at once, and the rail's Preview motion
+  hands the timing back, as it does for the rest of the page.
+- The actions row keeps the 150px height it had through the study, so the
+  button sits where the owner chose it; only the presets link below it is
+  gone.
+- Fifteen rounds of alternatives, with the owner's reason for turning each
+  down, are private source in `_archive/closing-button-2026-12-02/` (round 15
+  and the picker are in `made-of/`). **Do not reintroduce them, add presets
+  back, or add anything to the flower or the button without being asked.**
+- Local only; this does not release the redesign.
+
+## Community notes introduction (26 November 2026)
+
+- Unselected In your feed / While watching / On their channel tabs have a quiet
+  hover fill on pointer devices. The selected tab keeps its distinct paper fill.
+- Centre the right-hand notes preview vertically against the left introduction
+  on desktop. Explain notes as a tool available while choosing and watching
+  videos and when visiting a channel, rather than narrating the feed example.
+  Keep the research citation. End the safeguards paragraph with a simple point
+  about maintaining trust in notes.
+
+## Generative AI ideas refinement (26 November 2026)
+
+- The chapters concern links the Reddit example of automatic chapters on a
+  death announcement and notes the possible pressure on creators who lack time
+  to write or fix chapters. AI chapter drafts require evidence that they work
+  well and creator opt-in; retain editing, approval and disclosure.
+- The Talk with AI take stays tentative and calls for measuring whether chat
+  affects human commenting. Its link to AI for community notes switches the
+  selected panel without anchor scrolling.
+- The AI notes concern names hallucinations, claim errors and training-data
+  bias. A request flags work for review, not a finding against the video.
+  Reviewers with different perspectives still verify the evidence and decide
+  whether a proposed note helps.
+
+## Channel and algorithm polish (26 November 2026)
+
+- Explore recommendation transparency before and during any proposed changes,
+  so their effects can be compared against a starting point. In the algorithm
+  illustration, shrink the right-side lens and shorten the dotted connector to
+  balance the left text block. Link Villow's worth-watching rating to YouTube's
+  explicit feedback as part of the viewing experience, then return to the
+  question of whether that input changes recommendations.
+
+- The latest wording makes the uncertainty explicit in the YouTube column:
+  outsiders cannot readily see how much its explicit feedback shapes the feed.
+  The Villow column connects its integrated worth-watching rating to the same
+  verification question if YouTube adopted it. Do not turn this into another
+  explanation of why rating is worthwhile.
+
+- Latest copy refinement: keep the left feedback column solely about YouTube's
+  current signals and controls. Put Villow's existing worth-watching question in
+  the right column, then ask how YouTube's adoption of that feedback and the
+  other ideas would actually alter recommendations. Focus on enough usage data,
+  trends, satisfaction and independent verification; do not re-explain why the
+  rating itself is useful or repeat the watch-time argument here.
+
+- Remove the rule between the On their channel header and its explanation.
+  ClockwiseTV's card uses warm paper against the warm Designing for kids band.
+- In Open up the algorithm, keep YouTube's cited signals and explicit controls,
+  then connect Villow's existing worth-watching feedback to the question of
+  whether recommendations actually change. Do not repeat the two choice chips.
+  Use plain, brief wording about watch time as context, observing recommendation
+  and satisfaction trends as more people use the feature, and independent access
+  to test how much influence feedback has. Avoid claims about current weights.
+
+## Winding channel history and feedback verification (25 November 2026)
+
+- The channel record is a winding calendar-year track, with the last three years
+  initially available (the visible track scrolls on short screens). Everyday Orbit
+  is fictional, created 25 November 2011: one correction in 2017, six in 2026.
+  Keep upload dates accurate along the track. The latest request removes the
+  offset stems: every dot sits directly on the line, and Now is removed.
+- The owner's next refinement makes the bends and rows tighter. The track and
+  year labels are not clickable, and the line never changes on hover. Hovering
+  a row or focusing a dot emphasises its year; dot previews include upload dates.
+- The latest refinement compresses each year to 24px. The curved continuation
+  fades out halfway around its bend, before returning toward another year.
+  Keep the compact track readable and dot controls 24px. Full history has a sticky vertical lifetime
+  overview to the left of the note cards: every year, marks for corrected videos,
+  and an emphasis that follows the period being read. The year labels/marks are
+  now buttons that instantly jump to that year, keeping keyboard focus in the
+  index. Retain it on mobile. Every year has its own section, with No corrections
+  on record where appropriate; the previous grouped quiet periods are superseded.
+- The latest expand action is an upward arrow connected to the track's unfinished
+  end, labelled Earlier years. It replaces the separate Since 2011 / right-chevron
+  row. It reveals older years once, with no collapse control. Expand the popup
+  vertically while keeping its existing width and bottom/right edge anchored;
+  do not recenter it like a replacement popup. Older rows unfold above the recent
+  rows, which stay in place unless a viewport boundary requires movement. Animate
+  only the older row container. There is no internal map scrollbar. Only the outer
+  popup may scroll if the whole history exceeds a short viewport. Respect reduced
+  motion and the Preview motion override.
+  Every reopening resets to the compact history. The bottom View entire timeline
+  button opens full history; retain each actual note below its video, plus the
+  channel creation event.
+  Dots still enlarge and preview notes on hover/focus. Clicking one opens the full
+  channel timeline at that exact video and note, with its year selected in the index.
+  The exact entry gets a soft arrival highlight so it is not confused with a neighbour.
+  The channel control now uses the exact scalloped Community Note badge outline,
+  with the tick replaced by a sad face for this fictional channel. Its frown is
+  24 SVG units thick to match the badge rim, and both eyes have 12-unit radii
+  for the same visual weight. The earlier
+  plain-circle face, exclamation, timeline glyph and plain Notes label were
+  rejected. The Earlier years arrow and both continuation paths use exactly
+  the same colour and stroke weight as the adjacent track.
+  Preserve keyboard focus return and Escape. The compact popup stays clear of
+  its trigger; explicitly expanding it may use the full viewport instead.
+- The watched-video notification now uses the existing Community Notes icon to
+  the left of its heading. Its whole-card action and thumbnail remain intact.
+- The algorithm chapter remains last, with its introductory hedge and Venn
+  diagram. The centre thumbnail is larger, with smaller angled thumbnails beside
+  it on the left and right, not above it. The latest request brings those side
+  cards much closer to the centre card's size (43% vs 52% of the illustration),
+  with about half of each visible. Keep their subjects recognisable and
+  rear corners outside the foreground image. Bridge
+  the introduction to How viewers guide the feed with a link explaining that
+  YouTube already offers controls, but their actual influence is harder to see.
+  Explain YouTube's existing surveys/controls
+  first, then Villow's implemented Worth watching / Not worth watching review.
+  The point is verifying whether feedback meaningfully changes recommendations
+  and satisfaction, not selling the review control again or implying it is unbuilt.
+  The next refinement names YouTube's other stated signals (history, subscriptions,
+  likes/dislikes, clicks, watch time and shares) before explicit surveys/controls.
+  Frame our proposal as viewer judgement leading: watch time can reinforce a
+  worth-watching signal, rather than treating continued watching as the goal.
+  This is a direction to test, not a claim about YouTube's current signal weights.
+  The final “What could opening it up involve?” aside was removed at the owner's
+  request. The later request also removes Less guesswork about what helps and
+  all three evaluation points. These changes remain local only.
+  Recommendations from people now sits directly before the algorithm chapter.
+  The bands repeat green, orange, pink, white from Community notes onward.
+  Remove the small A longer-term question label above the algorithm heading.
+  The three algorithm thumbnails crop away their baked-in duration stamps;
+  the recommendation example retains its original thumbnail.
+
+## An open recommendation algorithm (25 November 2026)
+
+- Ideas beyond Villow ends with `#algorithm`, headed “Open up the algorithm.”
+  Its source is `concepts-algorithm.mjs/css`. The owner's later refinement frames
+  transparency as a longer-term step after the other ideas are in place: test
+  effects, understand remaining limits and investigate where business incentives
+  align or conflict with viewers' interests. Preserve this exploratory framing.
+- The rejected interactive video-rating card is replaced with a static feed and
+  overlapping viewer-interest/platform-priority illustration. No measured overlap
+  or algorithm performance is implied. Worth watching / Not worth watching is
+  discussed below as a simpler, consistently available control to test, not a
+  proven improvement over satisfaction surveys. Do not claim surveys are useless
+  or that users routinely tick all answers without evidence.
+- Earlier copy discussed how built-in feedback could reduce separate Not interested/Don't recommend channel
+  actions; retain an explicit channel-level choice, since a disappointing video
+  does not necessarily reject a whole channel. Code or weights alone cannot verify
+  live behaviour. Preserve official links and the distinction between public
+  explanations and protected researcher access. The later refinement above
+  supersedes this copy with a focus on verifying feedback's actual influence.
+  Everything remains local only.
+
+## "Get started" button — settled 21 November 2026
+
+- **The hero button is finished. Its hover is the disc lift, untimed:**
+  `.i-primary:is(:hover,:focus-visible)>span{background:#e8faf0}` in `i.css`,
+  beside the existing `.i-primary:hover{background:#295d59}`. The pill darkens
+  and the mint disc brightens together, instantly, with no transition. The owner
+  chose it that way deliberately — eased felt laggy to them. Do not time it, and
+  do not add arrow movement.
+- Nine rounds of alternatives were built and rejected, and the study itself has
+  now been removed at the owner's request: `cta-presets.css` and
+  `cta-presets.js` are deleted, the `@import` in `study-navigation.css`, the
+  `import` in `study-page-navigation.js` and the pre-paint script in
+  `src/lib/site-design.mjs` are all gone, and the preview rail is back to the
+  page picker and preset tabs alone. Verified afterwards: the hero has one
+  arrow, no `data-cta`, no animations, and the build ships no `cta-*` assets.
+- **The reason it took nine rounds, worth keeping:** hover is incidental — a
+  pointer brushes across a button on the way somewhere — so any staged sequence
+  reads as the interface performing at you, however well timed. Passes,
+  hand-offs, reels and slot machines all failed for that single reason, and
+  adjusting speed, easing, count or spacing never touched it. The owner's own
+  words: "if you just put your mouse over it, it does that whole thing. It
+  doesn't feel intuitive."
+- If hover polish is ever wanted here again, the only shapes that were not
+  rejected on principle are an instant state change (what the button already
+  does) or a 2–3px transition that follows the pointer and reverses when it
+  leaves. A press is different ground: it is deliberate, so a response there was
+  never the objection. Anything keyframed on hover has been tried.
+- The rejected rounds are kept in `_archive/cta-2026-11-20/`: shape, colour and
+  size alternatives; slow arrow and disc animation; a near-silent round too
+  subtle to see; instant and sub-100ms responses; a single-arrow pass; a
+  two-arrow hand-off; a slot-machine reel; an eased reel; and the final nudges.
+  They are private source only, never referenced by an active page, and they
+  must not be reintroduced as presets.
+
 ## Cross-device comparison (18 November 2026)
 
 - 34 / Soft Nunito remains the selected homepage, with the original laptop, tablet and phone illustration restored. 42 and 43 compare artwork only. Presets 38–41 are retired.

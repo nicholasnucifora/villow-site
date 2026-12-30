@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
 import {applyPreviewFooter} from '../preview-footer.mjs';
+import {setupChoices} from '../setup-choices.mjs';
 import {setupComparisonB} from '../setup-comparison-b.mjs';
-import {homeStudies} from '../preview-pages.js';
+import {homeStudies,previewPages} from '../preview-pages.js';
 import {localizePreviewLinks,secondaryStudyRoutes} from '../study-navigation.mjs';
 import {siteLinks} from '../site-links.mjs';
 
@@ -30,6 +31,7 @@ test('every saved page has exactly one shared page footer with the right scope',
   assert.ok(shared[0].includes(`</p><a class="shared-footer-email" href="${siteLinks.contact}">${siteLinks.contact.slice(7)}</a>`),`${file} shows the contact email below the project description`);
   if(secondaryStudyRoutes.includes(file))assert.ok(html.indexOf(shared[0])>html.indexOf('</main>'),`${file} footer follows main content`);
   assert.equal(applyPreviewFooter(html),html,`${file} stays stable on sync`);
-  if(file==='setup-b.html')assert.ok(html.includes(localizePreviewLinks(setupComparisonB())),'Saved setup keeps all three original cards and setup buttons');
+  const choice=previewPages.setup.presets.find(([key])=>file===`setup-${key}.html`);
+  if(choice)assert.ok(html.includes(localizePreviewLinks(setupChoices(choice[0]))),`${file} keeps the complete table and viewing habits link`);
  }
 });

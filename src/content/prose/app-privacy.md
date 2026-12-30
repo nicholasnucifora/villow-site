@@ -1,4 +1,4 @@
-**Local review revision:** 2026-11-14. **Effective date:** Not set — this revision is unpublished.
+**Draft for review, 30 December 2026.** This revision has no effective date yet.
 
 ## Who this policy covers
 
@@ -6,13 +6,39 @@ This policy describes the standard Villow web app, developed by Nicholas Francis
 
 **Your installation's operator is responsible for its service and stored data.** It may be you, someone who invited you, or the project operator if they expressly offer you an installation. The project does not automatically operate or receive the records from independently hosted installations. Before joining, check the operator identity, contact details and installation-specific privacy information shown there.
 
-This local revision describes implementation under review. In particular, the retention and deletion limitations below must be resolved before public activation; this document is not a claim that every API-data deletion requirement has been met.
+## What your privacy password protects
+
+**Your browser unlocks your personal feed.** The host stores encrypted copies of your private records. Reading the database alone won’t unlock those copies. The host can still see your account, subscriptions, recent activity and information used to run Villow, even when sharing with other members is off.
+
+### What is encrypted
+
+- **Your feed and library.** Personal recommendations, which videos are in your feed, Watch Later, personal playlists, pins, clips and private copies of provider data.
+- **Your detailed activity.** Viewing and opening history, saved video and playlist positions, ratings, personal viewing patterns and the detailed activity timeline. Villow also saves encrypted sequences of Worth it and Not worth it choices by date so it can calculate your graph after individual visits expire. These lists preserve order and counts without video or channel identifiers, titles or watch times.
+- **Personal preferences.** Appearance and display choices, autoplay and reflection preferences, and custom break and bedtime reminder text. Villow excludes these private preferences when you share settings.
+- **Older daily channel totals.** A separate encrypted archive holds older channel identifiers, retained names and daily viewing time, including group viewing time. The browser archives dates before yesterday in UTC. Recent counters can span about three local calendar dates so limits still work across time zones.
+
+**Protection can take time after an upgrade.** Your browser converts earlier records in batches. It checks the saved encrypted copy before removing the corresponding readable data. The personal feed must finish opening before normal use. Some conversions, including older daily channel totals, can continue later. Until verification finishes, earlier records can still be readable, particularly if no unlocked browser is online. See the privacy guide under **Settings → More → Villow** for the separate checks on your feed, earlier activity, preferences and channel totals. Old backups can contain readable copies.
+
+### What the host can still see
+
+A Villow normally runs in its operator’s Vercel, Supabase and Google Cloud accounts. The operator controls the database, server credentials, backups and code your browser loads. A host that changes that code could capture information when you unlock or use the app. Only join a Villow run by someone you trust.
+
+- **Account and operating information.** Your identity, subscriptions, Google connection, access permissions, filters, schedules, limits, streaks, sharing choices and information needed to manage the feed.
+- **Activity summaries and recent records.** Daily, hourly and source totals, Activity mix categories, recent channel counters and records used to count playback once. These can connect a channel with a start time, opening time and watched seconds. They can reveal viewing patterns or help identify a video even when its private history entry is encrypted. Playback accounting records are scheduled for cleanup after about 30 days.
+- **Requests and responses.** The server can see searches, subscriptions and videos it requests from YouTube, as well as details of videos saved through the extension. It encrypts private feed deliveries for your account before storing them. Identifiers used to coordinate updates, dates, sizes, revisions, queue status and request timing can remain visible.
+- **Information you share or send.** Recipients and the host can read messages, recommendations and shared copies of clips and playlists. Other services receive information when you use their features, as explained below.
+
+### Signing in and unlocking
+
+Google sign-in identifies your account. You also need a separate Villow privacy password for ordinary signed-in use. The browser creates a random key and protects a copy with that password. Villow stores the protected copy on the server. The standard app keeps your password and unprotected key in the browser. On a new device, sign in and use the same privacy password. Choose a unique password of at least 15 characters. A weak or reused password can put your records at risk if the protected copy is stolen.
+
+You set the password once. Villow does not offer a password change, email reset or administrator recovery for these records. Save it somewhere safe. An existing passkey from an earlier version can still unlock the original key. A passkey-only account must add a privacy password. If you lose access, read **Start fresh** below before deleting anything.
 
 ## How Villow is run
 
-A Villow normally uses its operator's Vercel, Supabase and Google Cloud accounts. Supabase stores account, viewing, settings and social data. The operator controls the hosting, database, secrets and backups and can access stored data and server credentials. Member sharing settings govern what other members see through the app; they do not remove the operator's access. Only join a Villow run by someone you trust.
-
 Each operator must provide accurate contact details, applicable policies, provider/region information and a workable way to handle privacy requests. Their installation may use a different version or configuration. Ask the operator about differences before using it.
+
+In versions with release notices, your app server requests a public list of releases from villow.app and compares it with its installed version. The website receives the server’s network request. The check sends no account identifiers, hosting credentials or viewing records. Opening the release notes yourself visits the website in your browser.
 
 The app's local policy flow separates terms agreement, privacy agreement and confirmation that the connected user is 16 or older. It records no date of birth. Published-mode acceptance records identify the account, installation/operator, document URLs, revision and acceptance time. A signed browser receipt lasts up to 30 days; server acceptance records remain with the account until its deletion and do not expire just because that cookie expires. Changed policy/operator details require another check. **Local review uses test-only state, not legal acceptance or production acceptance records.**
 
@@ -27,7 +53,7 @@ Google sign-in requests:
 
 Villow does not receive your Google password. Subscribing or unsubscribing in Villow changes your YouTube subscriptions. Supported managed-playlist actions can change YouTube playlists. Villow's “worth your time” ratings stay in Villow; they are not YouTube likes. Saving a video from the extension into Villow is separate from changing a YouTube playlist. Broad policy agreement does not authorise a remote write action you have not chosen.
 
-New server-stored Google credentials are encrypted. Legacy plaintext rows remain readable during transition and are encrypted on later writes. Encryption does not hide credentials from an operator who controls the server and its keys. Browser storage also contains sign-in information, described below.
+**Google credentials use a separate kind of encryption.** The server encrypts new Google access and refresh tokens with a server-controlled key so it can fetch updates when your browser is closed. The operator can use those credentials. Older readable credentials may remain until the server converts or replaces them. Your Villow privacy password does not protect these grants.
 
 You can [revoke Google access in your Google Account](link:googleSecuritySettings). This stops further authorised access. Removal of stored information is a separate responsibility; see the controls and current limitations below.
 
@@ -45,7 +71,7 @@ Subscriptions, followed channels' uploads, playlists, and video/channel details 
 
 ### Viewing and reflection
 
-Villow records watch time by day, hour, channel and source; browsing time by page type; app opens; skips, finishes and optional worthwhile ratings; saved progress; breaks and allowance choices; and a 30-day Viewing Review. These show where time went, support chosen limits and inform transparent, rules-based suggestions. Ratings are optional. Connected extension totals do not provide the same hourly breakdown as app playback.
+Villow records watch time by day, hour, channel and source; browsing time by page type; app opens; skips, finishes and optional worthwhile ratings; saved progress; breaks and allowance choices; and a 30-day Viewing Review. These show where time went, support chosen limits and inform transparent, rules-based suggestions. Ratings are optional. With extension sync on, Villow can distinguish daily YouTube video time from browsing time where supported. These daily website totals do not provide the hourly breakdown available for app playback.
 
 Tracking is turned off for videos designated made for kids. Saving and recommending them can still work. Villow does not measure native YouTube apps, unrelated apps or your device's overall screen time.
 
@@ -59,11 +85,19 @@ These permissions include writing and deletion. A supported move between lists o
 
 Villow stores membership and profile information, recommendations, response/viewing/verdict indicators, shared items and the information you choose to share about activity, subscriptions or settings. Sharing controls are separate from the operator's database access. Sending a recommendation or joining a room shares the information needed for that feature even if unrelated activity-sharing controls are off.
 
-Watch together stores room membership and invitations, shared queues, playback state and chat. Rooms support up to 10 accounts and require acceptance to join. Other members can see the material shared with them and may copy it outside Villow.
+Watch together stores room membership and invitations, shared queues, playback state and chat. Rooms support up to 10 accounts and require acceptance to join. Other members can see the material shared with them and may copy it outside Villow. Activity sharing starts off. Turning it on can show earlier activity in shared graphs. Group usage excludes your personal Activity mix breakdown and connected YouTube website time. A member can still see your name.
+
+When you share a chart, your browser prepares an image for you to preview. You choose whether to save it or send it elsewhere. The image can contain your measurements, dates and visible categories, even with member sharing off. Downloaded images and copies held by recipients are outside later Villow cleanup.
 
 ### Connected browser extension
 
-An authorised extension can send selected saved-video details and identified Watch now progress, and receive subscriptions, queue state and connection responses. Optional activity/settings/Shorts synchronisation has a separate permission choice in the revised extension. The [extension policy](link:extensionPrivacy) explains its fields, identifiers, background requests, local storage and withdrawal. Compatible app and extension releases are needed to enforce the same choice at both ends.
+A connect link gives the extension a pairing credential and, for a private feed, a separate key limited to the video queue. Keep the full link private. The extension does not need your privacy password or the key that opens the rest of your personal feed.
+
+**Both connection options** allow video saving, subscription and saved-status checks and Watch now progress. The server can read the original video details when you save. It stores an encrypted delivery for your feed and an encrypted copy of queue details for linked browsers. For a private feed, the extension encrypts the Watch now playback position before sending it. The server can still see the time of the update, a code for the queued video, its status, save time, duration and connection information. The position lets you resume playback and is separate from optional daily time reports.
+
+**Connect with sync** also sends activity totals, settings, Shorts choices and feedback, and browser information. The server can read these to combine daily limits and show YouTube time in Villow. **Connect without sync** keeps those reports off. A save can still count toward a queue limit. You can change sync in extension settings without reconnecting. Enabling it can include earlier activity from today. Turning it off stops future optional reports and leaves earlier server records in place.
+
+The [extension policy](link:extensionPrivacy) explains the fields, local copies, background retries and how to disconnect. Older versions and the limited reviewer site have different capabilities.
 
 ### Diagnostics
 
@@ -87,9 +121,13 @@ Providers may process information outside the operator's country. Your installat
 
 ## Storage on your device
 
-The app uses cookies and local browser storage, including localStorage, sessionStorage and IndexedDB, for authentication, profile details, settings, pending changes and cached content. These stores include Google credentials and an app-session credential. The app-session cookie normally has a 30-day browser lifetime; temporary OAuth/exchange records have shorter lifetimes.
+The app uses a signed session cookie that expires after at most 30 days unless renewed. Your browser sends it over HTTPS. Page scripts cannot read the cookie. A session reference helps Villow recognise stale tabs. The standard app keeps Google tokens on the server and removes old browser token copies during the upgrade. The session cookie authenticates the browser. It cannot unlock your private records by itself.
 
-Ordinary logout removes local sign-in credentials and profile information, including their IndexedDB copies. Cached settings, content and activity can remain. Logout does not by itself revoke Google's authorisation or delete the installation's database records. Account deletion and Google disconnection also attempt a full local reset and report incomplete clearing if browser storage blocks it. Use your browser's site-data controls for remaining device data. Logging out is particularly important on a shared device.
+**Remember this browser** is on by default. It stores key material and a protected copy of the unlock key in the browser’s IndexedDB so a signed-in browser can reopen your data. Anyone with access to that unlocked session may be able to read it. Use this option only on a trusted device. With it off, expect to enter your privacy password again when you reopen Villow.
+
+The browser keeps encrypted feed and channel archive copies for faster loading and can queue encrypted playback changes while offline. It also uses localStorage, sessionStorage and IndexedDB for profile details, settings, pending edits and caches. Some of these local copies can be readable, including preferences and activity summaries. The app uses readable data in memory while unlocked. Browser extensions and downloaded files have their own storage.
+
+**Log out** ends the app session and clears remembered unlock for this browser. Cached settings, content and activity may remain. Logging out does not revoke Google access or delete server records. Account deletion and Google disconnection attempt a local reset and report incomplete clearing. Use the browser’s site-data controls for remaining device data.
 
 Cached API-bearing browser snapshots have a 30-day lifetime checked when accessed. Ordinary local edits do not restart that clock. A closed or suspended browser cannot run cleanup, and a local cache timestamp is not proof that its server source was freshly retrieved from YouTube.
 
@@ -98,6 +136,7 @@ Cached API-bearing browser snapshots have a 30-day lifetime checked when accesse
 The following are configured cleanup behaviors, not proof that a particular deployment has run them successfully. The operator must apply the migrations, run maintenance, resolve backlogs and account for provider backups.
 
 - Viewing Review and several detailed viewing, break-response and operational-log source records use approximately 30-day cleanup windows. Measurements preserved in the separate archive below can remain longer.
+- Detailed visits and the separate encrypted rating sequences have different lifetimes. The sequences and older daily channel archive can outlast the 30-day review window. Saved positions can also remain available after detailed visits expire. Encryption does not by itself set a deletion date.
 - Country recommendation history uses a 14-day window. Recommendation deliveries and notes use a 365-day cleanup window in their original tables; authored notes preserved in the separate archive below can remain longer.
 - Watch together rooms normally expire after six hours. Daily cleanup removes rooms more than 24 hours past expiry, subject to batch limits; this is not deletion exactly six hours after creation. Chat keeps the latest 100 messages per room, up to 1,000 characters each.
 - Account preferences, authored tasks and some aggregate usage/history do not share one automatic expiry. They remain until their applicable removal/reset/deletion action or an operator retention process removes them. Saved content can lose its YouTube reference through the cleanup described below.
@@ -108,13 +147,19 @@ The following are configured cleanup behaviors, not proof that a particular depl
 
 ## Leaving, revoking and deleting
 
+**Clear my activity** removes tracked history, ratings, usage, older channel history, personal streak history and tracked extension activity. Deleted usage leaves shared graphs. Past group streak breaks remain attributed to you. Your account, settings, subscriptions, saved library, messages and tasks stay. App sessions end and extensions must reconnect. New activity can then be recorded again.
+
+**Start fresh** is a separate, irreversible choice on the unlock screen. Check your password manager and any device that can still open your account first. A wrong password never starts deletion. When you confirm a full reset, Villow removes the old key, encrypted feed and library, progress, ratings, detailed activity, older channel history, protected preferences and custom reminders. It also removes pending originals covered by an interrupted conversion. An older timeline-only account has a narrower reset, shown before confirmation.
+
+A full reset keeps account membership, usage totals, limits and recent allowance counters, streak history, sharing permissions and shared copies such as messages and recommendations. Extension connections can remain, but an old private queue key cannot open a new feed. Create a new connect link if prompted. All app sessions end. Sign in again and set a new privacy password to continue.
+
 **Delete my account** is provided in the revised local app's account settings, paused-access and policy-review flows. You do not need to accept new terms to request deletion. After verifying the account and confirming, it deletes the member's profile, settings, activity, saved library, local task records and account-owned shared content through the database deletion lifecycle, and invalidates its app sessions and extension connections. A retry receipt helps determine the result if a response is lost. The installation owner cannot be deleted while still responsible for that installation; ownership transfer or a controlled shutdown is required first.
 
 Deletion attempts Google grant revocation immediately. If that cannot be confirmed, the result distinguishes pending or manual provider action. Encrypted revocation retries are bounded as described above; legacy credentials and Todoist authorisation may require manual removal at the provider. It does not delete your Google/YouTube account, videos, YouTube playlists or tasks stored by Google or Todoist.
 
-**Disconnect Google** is separate from deleting the Villow account. The current local action removes credentials and the imported data covered by its confirmation, revokes companion connections and retains the Villow account, owner role, settings, manual/Todoist tasks and covered authored records and measurements. Covered saved video and clip references are removed; retained authored content can therefore lose its link to a YouTube item. A protected identity fingerprint can be retained to recognise a later authorised reconnection to the same account; it remains personal data. **The audit has not yet established removal of every API-origin reference or shared copy. Public activation is blocked until that gap is resolved.**
+**Disconnect Google** is separate from deleting the Villow account. The current local action removes credentials and the imported data covered by its confirmation, revokes companion connections and removes the protected feed associated with that Google connection. It retains the Villow account, privacy password protection, owner role, personal preferences, manual/Todoist tasks and covered authored records and measurements. Covered saved video and clip references are removed; retained authored content can therefore lose its link to a YouTube item. A protected identity fingerprint can be retained to recognise a later authorised reconnection to the same account; it remains personal data. **The audit has not yet established removal of every API-origin reference or shared copy. Public activation is blocked until that gap is resolved.**
 
-The confirmed disconnection response offers an authored-data export for download before device clearing. An authenticated export control is also available in Settings and the policy-review flow; after disconnection, access requires reconnecting to the same account. Copies you download remain outside later app cleanup. If the disconnection response is lost, the app reports uncertainty and cannot recover that result using the invalidated session. Contact your operator for help; do not treat a missing response as proof that disconnection failed or that all data was removed.
+You can opt in to downloading a JSON copy of retained notes, clip details and usage records when disconnecting. This export cannot restore your encrypted feed or privacy password. Copies you download remain outside later app cleanup. If the disconnection response is lost, the app reports uncertainty and cannot recover that result using the invalidated session. Contact your operator for help; do not treat a missing response as proof that disconnection failed or that all data was removed.
 
 External revocation in Google is detected by scheduled validity checks. Inactive or owner-paused accounts must be included. Invalid or unverified grants trigger cleanup; a provider outage must not silently extend authorisation indefinitely. The current local implementation checks at about 25 days and targets cleanup at 29 days, with bounded batches and backlog reporting. This is not a guarantee of operation on an independently administered host.
 

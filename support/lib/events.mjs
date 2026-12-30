@@ -1,4 +1,4 @@
-import { CONSENT_VERSION, AMOUNT_CONSENT_VERSION, fieldMapping, publicFields, sessionSource, verifiedLink } from './config.mjs';
+import { CONSENT_VERSION, AMOUNT_CONSENT_VERSION, fieldMapping, oneTimeCurrencies, publicFields, sessionSource, verifiedLink } from './config.mjs';
 import { privateHash, normaliseEmail, nowSeconds, randomToken } from './privacy.mjs';
 import { needsReview } from './message-review.mjs';
 
@@ -12,7 +12,14 @@ async function contributionStatements(db, env, stripe, session, event) {
   if (session.livemode !== (env.STRIPE_MODE === 'live')) throw new Error('Checkout mode mismatch');
   if (session.payment_status !== 'paid') return [];
   const kind = source.key === 'once' ? 'once' : 'monthly';
-  if (session.mode !== (kind === 'once' ? 'payment' : 'subscription') || session.currency !== source.project.currency || !Number.isSafeInteger(session.amount_total) || session.amount_total < 500) throw new Error('Unexpected paid Checkout Session');
+  const exactAmount = kind === 'once' && !session.payment_link && session.metadata?.support_currency !== undefined;
+  const validAmount = exactAmount
+    ? Object.hasOwn(oneTimeCurrencies, String(session.currency).toUpperCase()) && session.currency === session.metadata.support_currency
+      && String(session.amount_total) === session.metadata.support_units && session.amount_total > 0
+    : session.currency === source.project.currency && session.amount_total >= 500;
+  if (session.mode !== (kind === 'once' ? 'payment' : 'subscription') || !Number.isSafeInteger(session.amount_total) || !validAmount) {
+    throw new Error('Unexpected paid Checkout Session');
+  }
   await verifiedLink(stripe, env, source.project, source.key);
   // Keys and options can change when a Payment Link is edited. Consent belongs
   // to the authenticated session snapshot that the supporter actually saw.

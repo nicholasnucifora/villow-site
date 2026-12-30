@@ -1,0 +1,233 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {updateBands} from '../time-hours.js';
+import {days, limits, sessions, sum, periods, ratings, origin, friends, verdicts} from '../time-sample.mjs';
+import {recentDays,names} from '../time-diary.js';
+import {timeTourBody} from '../time-tour.mjs';
+import {setupChoiceIcons} from '../setup-choice-icons.mjs';
+import {socialPath,rateKeyboardAction,RATE_LETTERS} from '../time-app-charts.js';
+import {days as guestDays} from '../time-tour-days.mjs';
+import {timeGuideBody} from '../time-guides.mjs';
+
+test('Day timelines, activity and group charts agree on minutes watched', () => {
+  assert.equal(days.length,14);
+  for (const day of days) {
+    assert.equal(sum(day.sessions.map(s=>s.length)),day.total);
+    assert.ok(day.total<=limits[day.weekday]);
+  }
+  assert.equal(sum(sessions.map(s=>s.length)),friends[0][2].at(-1));
+  for (const [i,total] of friends[0][2].entries()) {
+    assert.ok(Math.abs(sum(ratings[i])*14-total)<1e-6,periods[i]);
+    assert.ok(Math.abs(sum(origin[i])*14-total)<1e-6,periods[i]);
+  }
+  assert.deepEqual(verdicts,['Worth it','Not worth it','Not sure','Unrated']);
+  assert.ok(ratings.every(batch=>batch.length===4));
+  assert.ok(ratings.some(batch=>batch[3]===0));
+  assert.ok(ratings.some(batch=>batch[3]>0));
+});
+
+test('The guest tour separates day details, history and the two rolling trends', () => {
+  assert.equal(guestDays.length,14);
+  for (const key of 'defghijkl') {
+    const html = 'defg'.includes(key) ? timeGuideBody(key) : timeTourBody(key);
+    const avg = html.indexOf('Average time spent per day');
+    const worth = html.indexOf('Percentage of videos rated worth it');
+    assert.ok(avg>=0 && avg<worth && worth<html.indexOf('id="daily-use"'));
+    for (const {date,detail} of guestDays) {
+      assert.ok(html.includes(`tour/day-${date}-side.png`));
+      assert.ok(html.includes(`tour/history-${date}.png`));
+      assert.ok(html.includes(`tour/phone-${date}.png`));
+      assert.doesNotMatch(detail,/couldn’t load|Retry/);
+    }
+    assert.ok(html.includes('id="viewing-history"'));
+    assert.ok(html.includes('data-all-channels'));
+    assert.doesNotMatch(html,/NaN|undefined|usage-worth-summary|time-reader|data-limit|Sample activity/i);
+  }
+});
+
+test('Group total and Members have a screen for every selection', () => {
+  const html = timeTourBody('i');
+  for(const mode of ['group','members']) {
+    for(let mask=0; mask<16; mask++) {
+      for(const suffix of ['', '-side']) assert.ok(html.includes(`tour/${mode}-set-${mask}${suffix}.png`));
+    }
+  }
+});
+
+test('Free explore and Scroll guide use a single board with every view and optional trend charts', () => {
+  for(const key of ['k','l']) {
+    const html=timeTourBody(key);
+    assert.equal(html.match(/class="tt-board"/g).length,1);
+    assert.deepEqual(Array.from(html.matchAll(/data-view="(\w+)"/g),m=>m[1]),
+      ['daily','sources','ratings','hours','week','group','members']);
+    const trends=html.match(/<details class="tj-reading">([\s\S]+?)<\/details>/)?.[1];
+    for(const plot of ['average','worth'])assert.ok(trends?.includes('tour/'+plot+'.png'));
+    assert.ok(html.indexOf('id="history"')>html.indexOf('id="daily-use"'));
+  }
+});
+
+test('Watch-free times overlap only on shared days and can be edited or removed independently', () => {
+  const weekdays={start:540,end:660,days:[1,2,3,4,5]};
+  const late={start:630,end:690,days:[4,6]};
+  const bands=updateBands([weekdays],null,late);
+  assert.deepEqual(bands,[
+    {start:540,end:660,days:[1,2,3,5]},
+    {start:540,end:690,days:[4]},
+    {start:630,end:690,days:[6]},
+  ]);
+  const changed=updateBands(bands,bands[1],{start:540,end:660,days:[4]});
+  assert.deepEqual(changed,[weekdays,bands[2]]);
+  assert.deepEqual(updateBands(changed,changed[1],null),[weekdays]);
+});
+
+test('K is manual and history keeps day, video and source views together', () => {
+  const html=timeTourBody('k');
+  assert.doesNotMatch(html,/Take a tour|data-run|Which channels would you keep/);
+  assert.equal(html.match(/data-view="\w+"[^>]*><svg[^>]* aria-hidden="true"/g)?.length,7);
+  assert.ok(html.match(/data-view="members"[^>]*><svg[^>]*>(.*?)<\/svg>/)?.[1].includes(socialPath));
+  assert.match(html,/data-prev/);
+  assert.match(html,/data-next/);
+  const panel=html.slice(html.indexOf('id="viewing-history"'),html.indexOf('id="rate-recent"'));
+  assert.deepEqual([...panel.matchAll(/data-view-tab="\d"[^>]*>(?:<svg[^>]*>.*?<\/svg>)?([^<]+)</g)].map(m=>m[1]),
+    ['Timeline','Videos','Channels &amp; sources']);
+  const cards=[...panel.matchAll(/<button type="button" data-date="(\d+)" aria-pressed="(\w+)"/g)];
+  assert.deepEqual(cards.map(m=>Number(m[1])),guestDays.map(d=>d.date).reverse());
+  assert.deepEqual(cards.filter(m=>m[2]==='true').map(m=>m[1]),['21']);
+  assert.equal(panel.match(/class="tu-channels"/g).length,2);
+  assert.match(panel,/data-view-panel="1" hidden/);
+  assert.match(panel,/data-view-panel="2" id="channels" hidden/);
+  assert.equal(panel.match(/data-view-tab="\d"><svg/g)?.length,3);
+  assert.match(panel,/data-page-size="4"/);
+  assert.match(html,/Suggested adjustments/);
+  assert.deepEqual([...html.matchAll(/data-choice-index="\d"[^>]*>([^<]+)/g)].map(m=>m[1]),
+    ['Unsubscribe','Schedule','Length','Daily limit']);
+  assert.match(html,/data-pause-examples/);
+  assert.match(html,/at least 10 minutes/);
+  assert.doesNotMatch(html,/per active day/i);
+});
+
+test('Each new layout reuses one live explorer, timeline, rating deck and suggestion carousel',()=>{
+  const controls=html=>[
+    ...html.matchAll(/data-(?:view|view-tab|answer|choice-index)="\w+"/g),
+  ].map(match=>match[0]).sort();
+  const expected=controls(timeTourBody('k'));
+  for (const key of 'mqrstuv') {
+    const html=timeTourBody(key);
+    assert.deepEqual(controls(html),key==='u'?[...expected,'data-view-tab="3"'].sort():expected,key);
+    for (const id of ['trends','daily-use','history','viewing-history','rate-recent']){
+      assert.equal(html.split(`id="${id}"`).length,2,`${key} has one ${id}`);
+    }
+    assert.equal(html.match(/class="tt-board"/g)?.length,1);
+    assert.doesNotMatch(html,/data-run|Take a tour|NaN|undefined/);
+    for(const [,id] of html.matchAll(/href="#([^"]+)"/g)){
+      assert.ok(html.includes(`id="${id}"`),`Missing ${id} on ${key}`);
+    }
+  }
+});
+
+test('Q puts the shared table range beside Sources and leaves Timeline and Videos independent',()=>{
+  const history=timeTourBody('q').split('id="viewing-history"')[1].split('<template data-portraits>')[0];
+  const [diary,tables]=history.split('id="channels"');
+  assert.doesNotMatch(diary,/data-history-range|Past fortnight/);
+  assert.match(tables,/<caption><div class="vh-source-line">Sources<select data-history-range aria-label="Channels and sources range">/);
+  assert.equal(tables.match(/data-history-range/g)?.length,1);
+  assert.equal(tables.match(/<table>/g)?.length,2);
+  assert.match(timeTourBody('k'),/data-history-range aria-label="Viewing history range"/);
+});
+
+test('The practice deck shares Villow’s arrow and WASD mappings',()=>{
+  for(const [direction,action] of Object.entries({Left:'dislike',Down:'unsure',Right:'like',Up:'undo'})){
+    const letter=RATE_LETTERS[direction.toLowerCase()];
+    assert.deepEqual(rateKeyboardAction('Arrow'+direction),{action,family:'arrows'});
+    assert.deepEqual(rateKeyboardAction(letter.toLowerCase()),{action,family:'wasd'});
+  }
+  assert.equal(rateKeyboardAction('Enter'),null);
+});
+
+test('Q, U and V place both Panorama charts in one discoverable location',()=>{
+  for(const preset of 'quv'){
+    const html=timeTourBody(preset);
+    assert.equal(html.match(/class="hb-plots"/g)?.length,1);
+    for(const plot of ['average','worth'])assert.ok(html.includes(`assets/time-usage/${plot}.png`));
+    assert.doesNotMatch(html,/See the trends in Villow/);
+    assert.match(html,/average daily watch time.*30 days/);
+    assert.match(html,/Worth it percentage.*30 ratings/);
+    assert.equal((html.match(/data-ring=/g)||[]).length,3);
+    assert.doesNotMatch(html,/data-ring="shorts"/);
+    assert.match(html,/class="hb-invitation"/);
+  }
+  const q=timeTourBody('q');
+  assert.match(q,/role="group" aria-label="Villow app"[\s\S]*?href="#trends"[\s\S]*?role="group" aria-label="Extension"[\s\S]*?href="#extension"/);
+  assert.match(q,/data-sheet="trends"[\s\S]*?class="hb-plots"/);
+  const u=timeTourBody('u');
+  assert.match(u,/data-product="app"[\s\S]*?data-product="extension"/);
+  assert.match(u,/data-sheet="history"[\s\S]*?id="trends"[^>]+data-view-tab="3"[\s\S]*?data-view-panel="3" hidden><div class="hb-plots"/);
+  assert.match(timeTourBody('v'),/class="hb-plots"[\s\S]*?class="hb-desk"/);
+});
+
+test('Q, U and V share Villow’s extension icon and keep YouTube branding separate from the Shorts prompt',()=>{
+  for(const preset of 'quv'){
+    const html=timeTourBody(preset);
+    const link=html.split('href="#extension"')[1].split('</a>')[0];
+    assert.ok(link.includes(setupChoiceIcons.extension));
+    const toolbar=html.split('class="vx-top"')[1].split('</div>')[0];
+    assert.match(toolbar,/<img src="assets\/extension-youtube-logo\.png" alt="YouTube">/);
+    assert.doesNotMatch(toolbar,/vx-shorts|YouTube Shorts/);
+    const prompt=html.split('class="vx-shorts"')[1].split('</strong>')[0];
+    assert.match(prompt,/class="vx-shorts-mark"/);
+  }
+});
+
+test('Q has three YouTube toolbar controls plus a separate Shorts page example',()=>{
+  const q=timeTourBody('q');
+  assert.deepEqual([...q.matchAll(/data-sheet="([^"]+)"/g)].map(m=>m[1]),['daily-use','history','rate-recent','trends','extension']);
+  assert.match(q,/href="#extension"/);
+  const invitation=q.split('class="hb-invitation"')[1].split('</section>')[0];
+  assert.deepEqual([...invitation.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['setup-b.html']);
+  assert.doesNotMatch(q,/data-invitation/);
+  const panel=q.split('data-sheet="extension"')[1].split('</section>')[0];
+  assert.match(panel,/data-youtube-sources/);
+  assert.match(q,/data-view="sources"/);
+  const limits=['seen','time','watched','shorts'];
+  const choices=[...panel.matchAll(/name="youtube-example" value="([^"]+)" aria-describedby="([^"]+)"( checked)?/g)];
+  assert.deepEqual(choices.map(m=>m[1]),limits);
+  assert.equal(choices.filter(m=>m[3]).length,1);
+  for(const [,key,id] of choices)assert.ok(panel.includes('id="'+id+'" data-limit="'+key+'"'));
+  assert.deepEqual([...panel.matchAll(/data-ring="([^"]+)"/g)].map(m=>m[1]),['seen','time','watched']);
+  assert.deepEqual([...panel.matchAll(/data-minutes="(\d+)" aria-pressed="false"/g)].map(m=>Number(m[1])),[5,10,15,20,30]);
+  assert.match(panel,/type="number" min="1" max="1440" step="1"/);
+  assert.doesNotMatch(panel,/<iframe|data-view=|data-sheet=|https?:\/\//);
+  for(const other of ['m','r','s','t'])assert.doesNotMatch(timeTourBody(other),/youtube-example/);
+});
+
+test('Only One path has a sequential control and it has no competing chapter arrows',()=>{
+  for(const key of 'qrst'){
+    const html=timeTourBody(key);
+    assert.doesNotMatch(html,/class="hb-turn"|data-next\b|data-prev\b|data-moment=/);
+    assert.equal(html.match(/data-forward/g)?.length||0,key==='r'?1:0);
+    assert.equal(html.includes('data-sheet='),'qr'.includes(key));
+    assert.equal(html.includes('data-try='),key==='t');
+    assert.ok(html.includes('Which days went over your limit?'));
+  }
+});
+
+test('Every Timeline video has a matching episode, verdict and channel portrait in K',()=>{
+  const html=timeTourBody('k');
+  const episodes=new Map([...html.matchAll(/<article data-visit="([^"]+)" data-channel="([^"]+)"[^>]*data-rating="([^"]+)"[^>]*>\s*<img src="([^"]+)"/g)]
+    .map(([,visit,channel,rating,src])=>[visit,{channel,rating,src}]));
+  const portraits=new Map([...html.matchAll(/<img[^>]*data-channel="([^"]+)" src="([^"]+)"/g)].map(([,channel,src])=>[channel,src]));
+  assert.ok(portraits.size>5);
+  let count=0;
+  for(const {date,events} of recentDays(30)){
+    for(const event of events){
+      if(event.source>=6)continue;
+      const video=episodes.get(date+'/'+event.time);
+      assert.equal(video?.channel,event.channel);
+      assert.equal(video?.rating,names[event.rating]);
+      assert.match(video.src,/^assets\/.+\.webp$/);
+      assert.ok(portraits.get(event.channel));
+      count++;
+    }
+  }
+  assert.equal(episodes.size,count);
+});

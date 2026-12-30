@@ -30,7 +30,7 @@ test('Get involved links to Partners and the Contact page owns the form',()=>{
  assert.match(partners,/href="contact-a.html#contact">Get in touch/);
  assert.doesNotMatch(partners,/data-contact-form/);
  assert.ok(contact.includes(contactForm('contact-page')));
- for(const text of ['MPs, senators','organisations','content creators','codebase','design decisions'])assert.ok(help.includes(text));
+ for(const text of ['MPs, lawmakers','organisations','creators','codebase','design decisions'])assert.ok(help.includes(text));
  assert.doesNotMatch(help,/mailto:|Contribute your skills|about-a.html|about-team|about-message/);
  assert.equal(previewPages.about,undefined);
  assert.equal(latestPreviewURL('about-a.html#contact'),`${previewPageURL('help')}#contact`);

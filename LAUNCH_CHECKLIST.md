@@ -43,8 +43,16 @@ Implementation/review note: updated 14 November 2026. Terms/privacy work is loca
 
 ## Extension policy and stores
 
-- [ ] Review the 14 November extension policy revision at /extension-privacy.
-  The local revision now covers separate essential-link/optional-sync consent, old-connection review, Watch now progress, Shorts choices, current-day carryover, local retention/diagnostics, thumbnail requests to YouTube, private-window exclusion and disconnect/deletion distinctions. Source: `src/content/policies/extension-privacy.html`. The build pins the deliberately reviewed source hash and checks the policy verbatim. `/privacy` is the three-policy directory, retaining old incoming store links.
+- [ ] **Check the private queue and encryption changes before publishing the extension policy.**
+  Review the December drafts against the final packages. Distinguish protected
+  accounts from older servers and the review site. Verify saved video details,
+  Watch now progress, opaque IDs, remaining visible metadata and local storage.
+  Match the new setup choices and the optional sync switch in settings. Compare
+  the app policy and all three store disclosures using the companion checklist
+  in ../villow_extension/store/POLICY_LINKS_RELEASE.md.
+
+- [ ] Review the 30 December extension policy draft at /extension-privacy.
+  The local revision now covers the private queue, encryption boundaries, separate sync choices, old-connection review, Watch now progress, Shorts choices, current-day carryover, local retention/diagnostics, thumbnail requests to YouTube, private-window exclusion and disconnect/deletion distinctions. Source: `src/content/policies/extension-privacy.html`. The build pins the deliberately reviewed source hash and checks the policy verbatim. `/privacy` is the three-policy directory, retaining old incoming store links.
 - [ ] Align the policy, store disclosures and release notes with actual shipped packages.
   Check the exact release package, including native Firefox optional technical-data permissions and the custom disclosure on supported older browsers. Verify the explicit opt-out contract with the app backend. Uploaded Chrome/Edge/Firefox package parity is unverified. A website policy edit alone doesn't complete store disclosure or consent requirements.
   [Chrome privacy requirements](https://developer.chrome.com/docs/webstore/program-policies/privacy).
@@ -57,7 +65,8 @@ Implementation/review note: updated 14 November 2026. Terms/privacy work is loca
 
 ## App privacy and permissions
 
-- [ ] Review the completed factual app policy against the exact release and operator settings.
+- [ ] Review the 30 December app policy draft against the exact release and operator settings.
+  Confirm the privacy password, protected records and remaining readable data, older channel totals, local storage, reset and Google disconnection with the installed migrations.
   The owner has chosen 16+ for the connected app. Set an effective date only at the approved release. Confirm actual retention, deletion, providers/regions, backups and scheduled cleanup; no policy wording can substitute for the required behavior. The page remains a local draft.
 - [ ] Verify Google scopes and actual account writes against the release.
   Local main-oauth.ts requests youtube.force-ssl plus email/profile. It isn't read-only. Subscriptions and managed playlists can be written; worthwhile verdicts stay in Villow rather than writing YouTube likes.

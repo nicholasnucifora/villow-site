@@ -1,0 +1,8 @@
+{
+  "product": "app",
+  "version": "0.1.2",
+  "priority": "routine",
+  "date": "2026-09-22",
+  "prerelease": true,
+  "notes": "Fixes a database setup issue. Owners with an unfinished 0.1.1 alpha installation can use the targeted repair in Setup 0.1.3 after acknowledging the backup step. Completed installations have no general upgrade to this release."
+}

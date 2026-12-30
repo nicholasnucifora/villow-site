@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="504" viewBox="0 0 300 504" preserveAspectRatio="none">
+  <!-- Only the pale silhouettes scale with the reader. CSS paints the coloured paper. -->
+  <defs>
+    <g id="awn" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M0 105Q3 45 0 0" stroke-width="2.1"/>
+      <path d="m1 34-13-20m13 11L14 4M1 15-9-3M1 5l9-20M0 0l-2-18" stroke-width="1.5"/>
+      <path d="M1 34-6 23m7 2 8-13M1 15-5 5M1 5l5-10" stroke-width="4"/>
+    </g>
+    <path id="pinna" d="M0 0C-13-1-23-9-24-18c11 2 21 9 24 18ZM0 0c7-12 19-17 27-16C23-8 13-1 0 0Z"/>
+    <g id="bracken">
+      <path d="M0 94C2 56-2 11 13-33" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <use href="#pinna" transform="translate(1 62) rotate(1) scale(1.1)"/>
+      <use href="#pinna" transform="translate(1 49) rotate(2)"/>
+      <use href="#pinna" transform="translate(2 37) rotate(6) scale(.9)"/>
+      <use href="#pinna" transform="translate(3 25) rotate(9) scale(.82)"/>
+      <use href="#pinna" transform="translate(4 14) rotate(12) scale(.71)"/>
+      <use href="#pinna" transform="translate(6 4) rotate(16) scale(.6)"/>
+      <use href="#pinna" transform="translate(8 -7) rotate(18) scale(.48)"/>
+      <use href="#pinna" transform="translate(10 -17) rotate(20) scale(.34)"/>
+      <path d="M11-23q0-13 9-21 1 12-9 21Z"/>
+    </g>
+    <path id="petal" d="M0 0C-4-3-11-13-8-19q3-5 7-1 6-6 8 1C9-13 4-3 0 0Z"/>
+    <mask id="flower-centre" maskUnits="userSpaceOnUse" x="-25" y="-25" width="50" height="50">
+      <rect x="-25" y="-25" width="50" height="50" fill="white"/>
+      <circle r="3.7" fill="black"/>
+    </mask>
+    <g id="flower" mask="url(#flower-centre)">
+      <use href="#petal"/><use href="#petal" transform="rotate(60)"/>
+      <use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/>
+    </g>
+  </defs>
+  <svg width="300" height="168" color="#f3efe4" fill="currentColor">
+      <use href="#awn" transform="translate(232 113) rotate(-36) scale(.82)"/>
+      <use href="#awn" transform="translate(267 79) rotate(-9)"/>
+      <use href="#awn" transform="translate(307 100) rotate(24) scale(.91)"/>
+      <path d="M230 178q-22-35-58-47 34 2 66 47Zm48 0q-12-49-1-98 0 42 10 98Z"/>
+  </svg>
+  <svg y="168" width="300" height="168" color="#e8eee1" fill="currentColor">
+      <use href="#bracken" transform="translate(246 112) rotate(-35) scale(.98)"/>
+      <use href="#bracken" transform="translate(279 75) rotate(8) scale(1.14)"/>
+  </svg>
+  <svg y="336" width="300" height="168" color="#f0eadb" fill="currentColor">
+      <path d="M288 176q-29-48-31-110m13 75q-29-9-46-37m55 56q12-35 24-59" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M262 105q-22-5-29-24 19 4 29 24Zm5 17q2-24 21-36-2 25-21 36Zm-17 13q-17 4-31-4 18-6 31 4Z"/>
+      <use href="#flower" transform="translate(257 65) rotate(-11)"/>
+      <use href="#flower" transform="translate(223 103) rotate(22) scale(.68)"/>
+      <use href="#flower" transform="translate(304 99) rotate(6) scale(.84)"/>
+  </svg>
+</svg>

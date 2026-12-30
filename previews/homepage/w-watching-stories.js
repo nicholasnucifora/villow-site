@@ -9,7 +9,7 @@ if (carousel) {
   const announcement = carousel.querySelector('.v-watching-announcement');
   const stage = carousel.querySelector('.v-watching-stage');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let current = 0, timer, visible = false, paused = false, hovered = false, focused = false, touching = false;
+  let current = 0, timer, visible = false, paused = false, hovered = false, focusPaused = false, touching = false;
   let gesture, settling = null, fadeTimer, motionSerial = 0;
   const staticMode = () => motion.matches && !document.body.hasAttribute('data-r-preview-motion');
   const markerDots = markers.map(marker => marker.querySelector('span'));
@@ -48,7 +48,7 @@ if (carousel) {
       dot.animate(frames,{duration:620,easing:manual?'cubic-bezier(.3,0,.2,1)':'linear'});
     });
   }
-  const canRotate = () => visible && !document.hidden && !paused && !hovered && !focused && !touching && !settling && !staticMode();
+  const canRotate = () => visible && !document.hidden && !paused && !hovered && !focusPaused && !touching && !settling && !staticMode();
   function schedule() {
     clearTimeout(timer);
     if (canRotate()) timer = setTimeout(() => { showStory((current + 1) % slides.length, false); schedule(); }, 9000);
@@ -144,7 +144,12 @@ if (carousel) {
     if (i) { slide.setAttribute('aria-hidden','true'); slide.inert = true; }
   });
   carousel.dataset.currentStory = slides[0].dataset.watchingStory;
-  pause.addEventListener('click', () => { paused = !paused; update(); });
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    // Explicitly resuming clears the focus pause without moving keyboard focus.
+    if (!paused) focusPaused = false;
+    update();
+  });
   markers.forEach((marker,i) => {
     marker.addEventListener('click', () => { showStory(i,true); update(); });
     marker.addEventListener('keydown', event => {
@@ -207,8 +212,8 @@ if (carousel) {
   // Pause while reading or operating controls. Always restart with a full interval.
   stage.addEventListener('pointerenter', event => { if(event.pointerType==='mouse') { hovered=true; update(); } });
   stage.addEventListener('pointerleave', () => { hovered=false; update(); });
-  carousel.addEventListener('focusin', () => { focused=true; update(); });
-  carousel.addEventListener('focusout', event => { if(!carousel.contains(event.relatedTarget)) { focused=false; update(); } });
+  carousel.addEventListener('focusin', () => { focusPaused=true; update(); });
+  carousel.addEventListener('focusout', event => { if(!carousel.contains(event.relatedTarget)) { focusPaused=false; update(); } });
   document.addEventListener('visibilitychange', () => {if(document.hidden){gesture.cancel();stopStoryMotion();}update();});
   window.addEventListener('pagehide', () => {gesture.cancel();stopStoryMotion();clearTimeout(timer);});
   window.addEventListener('pageshow', update);

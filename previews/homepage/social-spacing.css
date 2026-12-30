@@ -30,3 +30,59 @@
  .n-social .o-watch-scene{height:auto;min-height:0}
  .n-social .n-devices{margin-top:40px}
 }
+
+/* The homepage studies share 34's enlarged, angled recommendation. */
+@media(min-width:901px){
+ .version-32-grounded .n-social .n-social-cards{
+  /* Preserve the watch party's 60% of the original row (80px gutter), capped at 500px. */
+  grid-template-columns:minmax(0,1fr) min(500px,60% - 48px);
+  column-gap:clamp(32px,6vw,82px)
+ }
+}
+.version-32-grounded .n-social .o-share-card{max-width:none;width:100%}
+.version-32-grounded .n-social .ics-scene{
+ max-width:504px;height:auto;min-height:0;gap:6px;padding:6px 0 16px;
+ grid-template-columns:52px minmax(10px,1fr) minmax(0,316px) minmax(10px,1fr) 52px
+}
+.version-32-grounded .n-social .ics-postcard{max-width:none;transform:rotate(-2deg);container-type:inline-size}
+.version-32-grounded .n-social .ics-video{aspect-ratio:1.55}
+/* Scale the runtime with the thumbnail, which can be narrower on tablets than phones. */
+.version-32-grounded .n-social .r-video-duration {
+  font-size:clamp(12px,5.5cqi,15px);padding:3px .4em;
+}
+@media(max-width:1000px){
+ .version-32-grounded .n-social .ics-scene{
+  grid-template-columns:38px minmax(8px,1fr) minmax(0,290px) minmax(8px,1fr) 38px;
+  gap:3px
+ }
+ .version-32-grounded .ics-person .q-share-portrait{width:38px;height:38px}
+ .version-32-grounded .n-social .ics-video{aspect-ratio:1.34}
+}
+
+/* Keep 34's open composition and bring the note onto the image. */
+.version-32-grounded .n-social .friend-intro {
+  margin:16px 0 0;max-width:900px;color:#426355;justify-self:start;
+  font:500 clamp(16px,1.3vw,18px)/1.65 'Navigation Nunito',sans-serif;text-wrap:pretty;
+}
+.friend-intro a {color:#31634d;text-decoration:underline dotted;text-underline-offset:4px;white-space:nowrap;font-size:.86em;font-weight:750}
+.friend-intro a:hover {text-decoration-style:solid}
+.version-32-grounded .n-social .ics-message {
+  top:auto;left:45%;bottom:3%;transform:translateX(-50%) rotate(-3deg);
+  width:max-content; max-width:calc(100% - 52px);
+  padding:10px 16px; background:#fbf2cf;border-color:#e8dbb3;
+  box-shadow:0 3px 7px #342c1a21;
+}
+.version-32-grounded .n-social .ics-message p {font-size:clamp(15px,1.32vw,19px);line-height:1.32;color:#394f3d}
+.version-32-grounded .n-social .ics-message::before {left:calc(50% - 23px);width:46px;top:-9px;background:#ccddc2cc}
+@media(max-width:1030px) {
+  .version-32-grounded .n-social .ics-postcard .ics-message {padding:7px 9px;max-width:calc(100% - 40px);bottom:2%;left:40%}
+  .version-32-grounded .n-social .ics-message p {font-size:clamp(12px,1.6vw,15px)}
+}
+@media(max-width:650px) {
+  .version-32-grounded .n-social .friend-intro {margin-inline:auto;max-width:430px;justify-self:center}
+  .version-32-grounded .n-social .ics-postcard .ics-message {padding:8px 10px}
+  .version-32-grounded .n-social .ics-message p {font-size:clamp(13px,3.9vw,16px)}
+}
+@container (max-width:185px) {
+  .version-32-grounded .n-social .ics-postcard .ics-message {padding-inline:6px}
+}

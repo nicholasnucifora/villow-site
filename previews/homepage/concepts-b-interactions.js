@@ -1,4 +1,6 @@
 import './concepts-citations.js';
+import './concepts-channel-record.js';
+import './spidey/tethered-button-spider.js';
 
 const trigger = document.querySelector('[data-correction-open]');
 const dialog = document.querySelector('.cb-correction-dialog');
@@ -14,16 +16,16 @@ document.querySelectorAll('.cb-note-rating').forEach(rating => {
   });
  });
 });
-const addAction = document.querySelector('[data-add-action]');
-addAction?.addEventListener('click', event => {
- const button = event.currentTarget;
- const added = button.getAttribute('aria-pressed') !== 'true';
- button.setAttribute('aria-pressed', String(added));
- button.textContent = added ? 'Added to your list' : 'Add to your list';
+document.querySelectorAll('[data-add-action]').forEach(button => {
+ const label = button.querySelector('[data-add-action-label]') ?? button;
+ button.addEventListener('click', () => {
+  const added = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(added));
+  label.textContent = added ? 'Added to your to-do list' : 'Add to your to-do list';
+ });
 });
 
-const tablist = document.querySelector('.cb-ai-tabs');
-if (tablist) {
+document.querySelectorAll('.cb-ai-tabs').forEach(tablist => {
  const reader = tablist.parentElement;
  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
@@ -53,7 +55,7 @@ if (tablist) {
    sizeSurface();
    resizeSurface?.observe(activePanel);
   }
-  reader.dispatchEvent(new Event('ai-idea-change', {bubbles: true}));
+  reader.dispatchEvent(new Event('concept-idea-change', {bubbles: true}));
  }
 
  for (const [i, tab] of tabs.entries()) {
@@ -82,13 +84,14 @@ if (tablist) {
  });
  reader.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest('a[href^="#ai-"]');
+  const link = event.target.closest('a[href^="#"]');
   const index = ideaIndex(link?.hash);
   if (index === -1) return;
+  event.preventDefault();
   showIdea(index);
   panels[index].focus({preventScroll: true});
  });
 
  tablist.hidden = false;
  showIdea(Math.max(0, ideaIndex(location.hash)));
-}
+});

@@ -9,10 +9,10 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 
-// The SHA-256 of the deliberate 14 November 2026 extension policy update (extension 0.8.4).
+// The SHA-256 of the deliberate 30 December 2026 extension policy draft (extension 0.8.6).
 // If you deliberately update src/content/policies/extension-privacy.html, review and replace this hash.
 // (.gitattributes stops Git changing its line endings, which would change this hash on Windows.)
-const PRIVACY_SHA256 = "ee6aa72ff83fbbeea052b6ad54dc0c1166af6e26bc2d4b75eb6c9586507ffbac";
+const PRIVACY_SHA256 = "2a8eb270e02d83f9bc59c95e9709f0d4a7a900de6f5e0e7983950ac418863aaa";
 
 const AFFILIATION = "not affiliated with, endorsed by, or sponsored by YouTube or Google";
 

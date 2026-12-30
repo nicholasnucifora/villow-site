@@ -1,0 +1,331 @@
+.closing-button {
+  position:relative;
+  isolation:isolate;
+  display:inline-grid;
+  place-items:center;
+  width:min(100%, 244px);
+  min-height:66px;
+  box-sizing:border-box;
+  padding:12px 26px;
+  border-radius:var(--closing-button-shape, 33px 33px 18px 18px);
+  background:var(--closing-button-face, linear-gradient(170deg, #ffdcac, #efb184 80%));
+  box-shadow:var(--closing-button-shadow, 0 4px 0 #ce9069, 0 11px 21px #a363422f);
+  color:var(--closing-button-ink, #503927);
+  font:700 clamp(18px, 2.1vw, 21px)/1.2 system-ui,sans-serif;
+  letter-spacing:-.035em;
+  text-decoration:none;
+  text-wrap:balance;
+  -webkit-tap-highlight-color:transparent;
+
+  /* The page's own type. */
+  --cb-type:'Navigation Nunito', system-ui, sans-serif;
+
+  /* Each design names its own timing here rather than in a transition
+     declaration, so the preview opt-in further down can hand the same timing
+     back on a reduced-motion device without repeating any of it. */
+  --cb-face-timing:transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+  transition:var(--cb-face-timing);
+}
+
+.hc-actions:has(.closing-button) { min-height:150px; }
+
+/* Each design uses the same link and a fixed stage, while its artwork can move
+   independently of the hit area and accessible label. */
+.closing-button-label { position:relative; }
+.closing-button::before,
+.closing-button::after { position:absolute; pointer-events:none; }
+
+/* A decorative layer before the label, hidden unless a design uses it. With its
+   own two pseudo-elements it gives a design three more layers to build with. */
+.closing-button-art {
+  display:none;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.closing-button-art::before,
+.closing-button-art::after { position:absolute; pointer-events:none; }
+
+.closing-button::before,
+.closing-button::after,
+.closing-button-label,
+.closing-button-art::before,
+.closing-button-art::after {
+  --cb-gesture:transform 260ms cubic-bezier(.2,.7,.3,1);
+  transition:var(--cb-gesture);
+}
+
+/* ---------------------------------------------------------------------------
+   Apricot Glaze, the page's current button, is the base rule above.
+
+   Every other look starts from Wildflower II: the app's Tree Sunset apricot
+   (disconnect/src/utils/themeColors.ts) with a 3px lip, so the button reads as
+   soft rather than raised, and Wildflower's glow and 2px lift on hover. The
+   round 10 set below overrides the colour, depth and padding.
+   --------------------------------------------------------------------------- */
+
+.closing-button:not([data-look="apricot-glaze"]) {
+  width:min(100%, 258px);
+  min-height:64px;
+  padding:13px 30px;
+  --closing-button-shape:34px 30px 30px 35px;
+  --cb-face:linear-gradient(110deg, #ffb37f, #ffcda0 64%, #ffb47f);
+  /* Rest and glow have the same number of shadows so one eases into the other. */
+  --cb-lip:0 3px 0 #eb9d69, 0 9px 20px #df8f6230, 0 0 0 #ffc18c00;
+  --cb-glow:0 3px 0 #eb9d69, 0 11px 24px #f0aa7866, 0 0 22px #ffc18c99;
+  --closing-button-face:var(--cb-face);
+  --closing-button-shadow:var(--cb-lip);
+  --closing-button-ink:#4a2b1b;
+  font-family:var(--cb-type);
+  font-weight:800;
+  font-size:clamp(18px, 2.05vw, 20px);
+  letter-spacing:-.02em;
+}
+
+/* Wildflower II — Wildflower in apricot, with the butterfly the owner asked to
+   have alongside the flower. The flower twirls; the butterfly opens its wings. */
+.closing-button[data-look="wildflower-ii"]::before {
+  content:"";
+  width:35px;
+  aspect-ratio:1;
+  inset:-11px -8px auto auto;
+  background:
+    radial-gradient(circle at center, #a44559 0 10%, transparent 13%),
+    radial-gradient(ellipse at 50% 24%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 77% 50%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 50% 77%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 24% 50%, #ffe19b 0 18%, transparent 21%);
+  transform:rotate(-16deg);
+}
+.closing-button[data-look="wildflower-ii"] .closing-button-art { display:block; }
+.closing-button[data-look="wildflower-ii"] .closing-button-art::before,
+.closing-button[data-look="wildflower-ii"] .closing-button-art::after {
+  content:"";
+  top:-21px;
+  width:22px;
+  height:28px;
+  background:center / contain no-repeat;
+  --cb-gesture:transform 340ms cubic-bezier(.3,1.3,.5,1);
+}
+.closing-button[data-look="wildflower-ii"] .closing-button-art::before {
+  left:7px;
+  background-image:url("assets/closing-button/butterfly-left.svg");
+  transform-origin:100% 55%;
+  transform:rotate(-16deg) perspective(80px) rotateY(40deg);
+}
+.closing-button[data-look="wildflower-ii"] .closing-button-art::after {
+  left:29px;
+  background-image:url("assets/closing-button/butterfly-right.svg");
+  transform-origin:0 55%;
+  transform:rotate(-16deg) perspective(80px) rotateY(-40deg);
+}
+
+/* Old sunset — still the owner's favourite of everything so far, "because it
+   looks like a button that pops out more than the other ones". What fails is
+   reading it: the sun glows behind the words and the words are pushed up. */
+.closing-button[data-look="sunset"] {
+  width:min(100%, 274px);
+  min-height:68px;
+  padding:11px 30px 20px;
+  --closing-button-shape:100px;
+  --cb-old-sun:30%;
+  --closing-button-face:
+    url("assets/closing-button/sunset-hills.svg") center bottom / 100% 15px no-repeat,
+    radial-gradient(circle at 50% 78%, #fff8e0 0 15px, #ffefc6 19px, #ffe3ab00 44px) 50% var(--cb-old-sun) / 100% 140% no-repeat,
+    linear-gradient(180deg, #ffac77, #ffc28c 55%, #ffd29e);
+  --cb-lip:0 3px 0 #5f9a5a, 0 9px 20px #6a8f5a2e, 0 0 0 #ffc18c00;
+  --cb-glow:0 3px 0 #5f9a5a, 0 11px 24px #f0aa785c, 0 0 22px #ffc18c99;
+  --cb-face-timing:transform 160ms ease, filter 160ms ease, box-shadow 160ms ease, background-position 520ms cubic-bezier(.3,1.2,.5,1);
+}
+
+/* ---------------------------------------------------------------------------
+   2 December 2026, round 10 — a pattern either side of the words.
+
+   The owner's brief: "nice patterns on the side", nature filling the open
+   space left and right of "Set up your feed", super subtle, part of the
+   button. Not ground or grass along the foot, not small things in a corner,
+   not the hero's landscape again, and not orange against a darker orange,
+   which does not fit Villow.
+
+   So every look here is a pattern rather than a picture, drawn at the button's
+   size and printed into its two ends the way a print fills cloth, in tints a
+   little lighter than the orange (towards the Tree Sunset logo's light
+   apricot, #ffc18c) or in the footer's sage. An oval round the words is left
+   plain, and the pattern fades out at its edge.
+   --------------------------------------------------------------------------- */
+
+.closing-button:is(
+  [data-look="contours"], [data-look="waves"], [data-look="leaves"],
+  [data-look="sage-leaves"], [data-look="blossom"], [data-look="laurel"],
+  [data-look="sunburst"]) {
+  width:min(100%, 340px);
+  min-height:64px;
+  padding:14px 34px 10px;
+  --closing-button-shape:100px;
+  --cb-face:linear-gradient(180deg, #ee9262, #e6834f);
+  --cb-lip-colour:#d4774a;
+  --cb-lip:0 3px 0 var(--cb-lip-colour), 0 10px 18px -4px #8a4a2a4d, 0 0 0 #ffb07a00;
+  --cb-glow:0 3px 0 var(--cb-lip-colour), 0 12px 22px -4px #b8603a5c, 0 0 22px #ffb07a99;
+  --closing-button-ink:#2b1a11;
+}
+
+/* The pattern layer: the left-hand piece pinned to the left end and the
+   right-hand piece to the right. The oval is centred on the words (34px down,
+   the middle of the padded box) and is wider than they are at every size the
+   button takes, so nothing is drawn behind a letter. */
+.closing-button:is(
+  [data-look="contours"], [data-look="waves"], [data-look="leaves"],
+  [data-look="sage-leaves"], [data-look="blossom"], [data-look="laurel"],
+  [data-look="sunburst"]) .closing-button-art {
+  display:block;
+  border-radius:inherit;
+  overflow:hidden;
+  background:
+    var(--cb-pattern-left) left center / auto 100% no-repeat,
+    var(--cb-pattern-right) right center / auto 100% no-repeat;
+  -webkit-mask-image:radial-gradient(120px 60px at 50% 34px, #0000 84%, #000);
+  mask-image:radial-gradient(120px 60px at 50% 34px, #0000 84%, #000);
+}
+
+/* Contours — A hill seen from above, as a map draws it: rings of height round a
+   summit just past each end, running into two lower ones. */
+.closing-button[data-look="contours"] {
+  --cb-pattern-left:url("assets/closing-button/contours-left.svg");
+  --cb-pattern-right:url("assets/closing-button/contours-right.svg");
+}
+
+/* Waves — Seigaiha, the old pattern of the sea: rows of fanned waves, each
+   overlapping the row behind. */
+.closing-button[data-look="waves"] {
+  --cb-pattern-left:url("assets/closing-button/waves-left.svg");
+  --cb-pattern-right:url("assets/closing-button/waves-right.svg");
+}
+
+/* Leaves — A leaf print: small leaves set evenly but not in rows, all leaning
+   one way like leaves in a breeze. */
+.closing-button[data-look="leaves"] {
+  --cb-pattern-left:url("assets/closing-button/leaves-left.svg");
+  --cb-pattern-right:url("assets/closing-button/leaves-right.svg");
+}
+
+/* Sage leaves — The leaf print in the footer's sage instead of light. */
+.closing-button[data-look="sage-leaves"] {
+  --cb-pattern-left:url("assets/closing-button/sage-leaves-left.svg");
+  --cb-pattern-right:url("assets/closing-button/sage-leaves-right.svg");
+}
+
+/* Blossom — Five-petalled blossom heaped at each end and thinning towards the
+   words, a few loose petals going on ahead. */
+.closing-button[data-look="blossom"] {
+  --cb-pattern-left:url("assets/closing-button/blossom-left.svg");
+  --cb-pattern-right:url("assets/closing-button/blossom-right.svg");
+}
+
+/* Laurel — A leafy branch following the curve of each end, from the foot
+   round to the top, so the words sit between two branches. */
+.closing-button[data-look="laurel"] {
+  --cb-pattern-left:url("assets/closing-button/laurel-left.svg");
+  --cb-pattern-right:url("assets/closing-button/laurel-right.svg");
+}
+
+/* Sunburst — The low sun's rays fanning in from each end, alternate rays lighter. */
+.closing-button[data-look="sunburst"] {
+  --cb-pattern-left:url("assets/closing-button/sunburst-left.svg");
+  --cb-pattern-right:url("assets/closing-button/sunburst-right.svg");
+}
+
+/* ---------------------------------------------------------------------------
+   Hover and press. Hover states are unconditional, so a device that refuses
+   motion still gets each change — it simply arrives at once.
+   --------------------------------------------------------------------------- */
+
+@media (hover:hover) {
+  .closing-button[data-look="apricot-glaze"]:hover {
+    filter:brightness(1.06) saturate(1.08);
+  }
+
+  /* The glow the owner liked on Wildflower, in apricot. */
+  .closing-button:not([data-look="apricot-glaze"]):hover {
+    --closing-button-shadow:var(--cb-glow);
+    filter:brightness(1.04) saturate(1.06);
+  }
+
+  .closing-button[data-look="wildflower-ii"]:hover::before { transform:rotate(30deg) scale(1.12); }
+  .closing-button[data-look="wildflower-ii"]:hover .closing-button-art::before,
+  .closing-button[data-look="wildflower-ii"]:hover .closing-button-art::after {
+    transform:translateY(-6px) rotate(-6deg) perspective(80px) rotateY(0deg);
+  }
+  .closing-button[data-look="sunset"]:hover { --cb-old-sun:100%; }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  @media (hover:hover) {
+    .closing-button:hover { transform:translateY(-2px); }
+  }
+  .closing-button:active { transform:translateY(2px); }
+}
+
+/* `i.css` turns every transition on the page off on a reduced-motion device,
+   which is correct and stays correct. The design rail's own "Preview motion"
+   control hands this study's timing back for review, the same way the other
+   motion studies here are looked at. Each rule reuses the timing its design
+   already named, so there is one source for it. */
+@media (prefers-reduced-motion:reduce) {
+  [data-r-preview-motion] .closing-button { transition:var(--cb-face-timing) !important; }
+  [data-r-preview-motion] .closing-button::before,
+  [data-r-preview-motion] .closing-button::after,
+  [data-r-preview-motion] .closing-button-label,
+  [data-r-preview-motion] .closing-button-art::before,
+  [data-r-preview-motion] .closing-button-art::after { transition:var(--cb-gesture) !important; }
+
+  @media (hover:hover) {
+    [data-r-preview-motion] .closing-button:hover { transform:translateY(-2px); }
+  }
+  [data-r-preview-motion] .closing-button:active { transform:translateY(2px); }
+}
+
+.closing-button:focus-visible { outline:3px solid #63846b; outline-offset:6px; }
+
+.closing-button-preview {
+  width:fit-content;
+  max-width:100%;
+  margin:20px auto 0;
+  color:#426352;
+  font:500 13px/1.4 system-ui,sans-serif;
+}
+.closing-button-preview summary {
+  width:fit-content;
+  margin-inline:auto;
+  padding:10px 5px;
+  cursor:pointer;
+}
+.closing-button-preview summary:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.closing-button-preview fieldset {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  max-width:560px;
+  margin:4px 0 0;
+  padding:8px;
+  border:0;
+  border-radius:15px;
+  background:#e9efe3;
+}
+.closing-button-preview label { display:grid; position:relative; cursor:pointer; }
+.closing-button-preview input { position:absolute; opacity:0; }
+.closing-button-preview label span {
+  display:grid;
+  place-items:center;
+  min-height:36px;
+  padding:4px 10px;
+  border-radius:8px;
+}
+.closing-button-preview label:hover span { background:#dce8d6; }
+.closing-button-preview input:checked + span { background:#315c48; color:#fff; }
+.closing-button-preview input:focus-visible + span { outline:2px solid #315c48; outline-offset:2px; }
+
+@media (forced-colors:active) {
+  .closing-button { border:1px solid LinkText; }
+  .closing-button-preview input:checked + span { outline:1px solid SelectedItem; }
+}

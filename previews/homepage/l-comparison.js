@@ -1,3 +1,11 @@
+// Solid silhouettes with the tab colour visible through the cutouts.
+const homepageIcons = {
+  streaks: '<path fill-rule="evenodd" d="M12 22a8 8 0 0 1-8-8c0-3.4 1.8-6 4.3-8.1-.2 2.1.3 3.6 1.4 4.4C12.2 8 13 5 11.7 1.5 16.8 4.1 20 9 20 14a8 8 0 0 1-8 8Zm0-2.1a3.6 3.6 0 0 0 3.6-3.7c0-1.9-1.3-3.9-2.6-5.2-.2 2.4-4.5 3.1-4.5 5.5a3.5 3.5 0 0 0 3.5 3.4Z"/>',
+  sidebar: '<path fill-rule="evenodd" d="M5 4.5h10v15H5a3.5 3.5 0 0 1-3.5-3.5V8A3.5 3.5 0 0 1 5 4.5ZM6.2 9.1v5.8a.6.6 0 0 0 .9.5l4.7-2.9a.6.6 0 0 0 0-1L7.1 8.6a.6.6 0 0 0-.9.5ZM17 4.5h2A3.5 3.5 0 0 1 22.5 8v8a3.5 3.5 0 0 1-3.5 3.5h-2Z"/>',
+  usage: '<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20ZM11 6.5a1 1 0 0 1 2 0v5l3.2 2a1 1 0 0 1-1.1 1.7L11.5 13a1 1 0 0 1-.5-.9Z"/>',
+  social: '<circle cx="8.5" cy="8" r="4"/><path d="M1.5 18.5c0-3.2 3.4-5 7-5s7 1.8 7 5A1.5 1.5 0 0 1 14 20H3a1.5 1.5 0 0 1-1.5-1.5Zm12-13a3.7 3.7 0 1 1 0 5 5.6 5.6 0 0 0 0-5ZM14 13.2c4.5-.8 8.5 1.3 8.5 4.8a1.5 1.5 0 0 1-1.5 1.5h-4c.5-2.7-.7-4.9-3-6.3Z"/>',
+};
+
 // L keeps every comparison in the document; without JavaScript they all remain visible.
 for (const comparison of document.querySelectorAll('.version-l-insight [data-xc-comparison]')) {
   const rows = [...comparison.querySelectorAll('[data-xl-topic]')];
@@ -22,6 +30,7 @@ for (const comparison of document.querySelectorAll('.version-l-insight [data-xc-
   tabs.className = 'l-topic-tabs';
   tabs.setAttribute('role','tablist');
   tabs.setAttribute('aria-label','Choose a design comparison');
+  const icons = document.body.hasAttribute('data-home-layout') ? homepageIcons : null;
   for (const topic of topics) {
     const row = rows.find(item => item.dataset.xlTopic === topic.key);
     row.id ||= `l-topic-panel-${topic.key}`;
@@ -34,10 +43,10 @@ for (const comparison of document.querySelectorAll('.version-l-insight [data-xc-
     button.dataset.lTopic = topic.key;
     button.setAttribute('role','tab');
     button.setAttribute('aria-controls', row.id);
-    const viewBox = topic.viewBox || '0 0 24 24';
+    const viewBox = icons?.[topic.key] ? '0 0 24 24' : topic.viewBox || '0 0 24 24';
     const width = comparison.closest('.version-m-insight') && topic.key === 'usage' ? '2' : '1.7';
-    const paint = topic.mode === 'fill' ? 'fill="currentColor" stroke="none"' : `fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"`;
-    button.innerHTML = `<span class="l-topic-icon" aria-hidden="true"><svg viewBox="${viewBox}" ${paint}>${topic.icon}</svg></span><span>${topic.label}</span>`;
+    const paint = icons || topic.mode === 'fill' ? 'fill="currentColor" stroke="none"' : `fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"`;
+    button.innerHTML = `<span class="l-topic-icon" aria-hidden="true"><svg viewBox="${viewBox}" ${paint}>${icons?.[topic.key] ?? topic.icon}</svg></span><span>${topic.label}</span>`;
     tabs.append(button);
   }
   const buttons = [...tabs.querySelectorAll('button')];

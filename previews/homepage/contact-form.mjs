@@ -1,4 +1,4 @@
-export const contactTopics = [['general','A question or another idea'],['code','Code, testing or documentation'],['design','Design feedback or research'],['policy','Policy, MPs, senators or organisations'],['sharing','Creators, media or sharing Villow']];
+export const contactTopics = [['general','A general question or idea'],['code','Code, testing or documentation'],['design','Design feedback or research'],['policy','Policy, partnerships or organisations'],['sharing','Creators, media or sharing Villow']];
 
 export function contactForm(id='contact') {
  return `<form class="contact-form" data-contact-form aria-label="Send a message" method="post">

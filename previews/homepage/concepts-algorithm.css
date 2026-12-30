@@ -1,0 +1,22 @@
+/* A later question: see beneath the feed, then evaluate whose interests it serves. */
+.concepts-b-preview .cb-algorithm-intro{align-items:center}
+.cb-algorithm-lens{width:100%;max-width:400px;justify-self:center;margin:0;text-align:center;padding:6px 0;box-sizing:border-box}
+.cb-algorithm-feed-label{display:block;font-size:13px;line-height:1.5;font-weight:700;color:#4f6b59;margin-bottom:12px}
+.cb-algorithm-feed{display:grid;place-items:center;isolation:isolate;padding:8px 0 0;aspect-ratio:3.2}
+.cb-algorithm-card{display:block;grid-area:1/1;width:43%;aspect-ratio:2;overflow:hidden;border:5px solid #fffdf5;border-radius:10px;box-sizing:border-box;box-shadow:0 4px 8px #3457430d}
+.cb-algorithm-card img{display:block;width:100%;height:auto}
+.cb-algorithm-card:first-child{transform:translate(-63%,3%) rotate(-8deg)}
+.cb-algorithm-card:nth-child(2){z-index:2;width:52%}
+.cb-algorithm-card:last-child{transform:translate(63%,3%) rotate(8deg)}
+.cb-algorithm-thread{display:block;width:100%;height:auto;margin-top:3px;color:#83977a}
+.cb-algorithm-venn{display:block;width:100%;height:auto;margin-top:-3px;overflow:visible}
+.cb-algorithm-venn text{font-family:inherit;font-size:23px;font-weight:600;letter-spacing:-.02em}
+.cb-algorithm-venn .cb-algorithm-question{font-size:49px;font-weight:400}
+.cb-algorithm-lens figcaption{font-size:15px;line-height:1.65;color:#4f6b59;margin-top:9px}
+.cb-algorithm-feedback{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:43px;padding:30px 32px;background:#f7f7ec;border-radius:16px;scroll-margin-top:110px}
+.concepts-b-preview .concepts-topic-content .cb-algorithm-feedback h3{font-size:21px;line-height:1.35;letter-spacing:-.025em;margin:0 0 17px}
+.concepts-b-preview .concepts-topic-content .cb-algorithm-feedback p{font-size:14px;line-height:1.8;margin:0 0 14px}
+.concepts-b-preview .concepts-topic-content .cb-algorithm-feedback p:last-child{margin:0}
+@media(max-width:1000px){.cb-algorithm-feedback{gap:33px;padding:27px}}
+@media(max-width:800px){.cb-algorithm-lens{max-width:400px;padding:0}.cb-algorithm-feedback{grid-template-columns:1fr;gap:27px;margin-top:33px}}
+@media(max-width:440px){.cb-algorithm-feed-label{font-size:12px;margin-bottom:12px}.cb-algorithm-card{border-width:4px;border-radius:7px}.cb-algorithm-thread{margin-top:3px}.cb-algorithm-venn text{font-size:25px}.cb-algorithm-venn .cb-algorithm-question{font-size:49px}.cb-algorithm-lens figcaption{font-size:13px;margin-top:7px}.cb-algorithm-feedback{padding:22px 18px}.concepts-b-preview .concepts-topic-content .cb-algorithm-feedback h3{font-size:20px}}

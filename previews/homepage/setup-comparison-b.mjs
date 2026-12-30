@@ -1,8 +1,8 @@
 import {setupChoiceIcons} from './setup-choice-icons.mjs';
 const choices = [
- {title:'Villow app',path:'web',action:'Get Villow',features:[
+ {title:'Villow app',path:'web',action:'Get the app',features:[
   'A finite feed from subscriptions, videos popular in your country and friends’ recommendations.',
-  'Ratings, detailed viewing insights, suggested adjustments and settings to shape your experience.',
+  'Reflective ratings, detailed viewing insights and suggested tweaks to your feed and limits.',
   'Share videos and playlists, or watch together with friends.',
   'Your feed, saved progress and viewing time stay in sync across devices.',
  ]},
@@ -16,7 +16,7 @@ const choices = [
   'Villow’s feed, plus videos you choose from YouTube’s recommendations using the extension.',
   'App insights and suggested adjustments also include your connected YouTube usage.',
   'Share videos and playlists, or watch together in the Villow app.',
-  'App progress syncs across devices; usage and supported limits sync across connected extensions.',
+  'App progress syncs across devices; usage and supported limits sync across connected browsers.',
  ]},
 ];
 

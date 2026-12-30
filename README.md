@@ -4,6 +4,8 @@ The public website for Villow, a Fix the Web project. Built with [Astro](https:/
 
 **Local redesign, not released (14 November 2026).** The main local routes now use homepage 34 / Soft Nunito and the active secondary previews. Keep the preset rail while iterating. Do not push or deploy until the owner explicitly approves publication. `npm run build` is guarded; `npm run build:local` validates the local design without publishing anything. Noindex metadata is a supplement, not access control: the development server binds only to `127.0.0.1`.
 
+The [release guide](docs/releases.md) covers the website release history, Windows download, routine and security notices, and the first rollout to existing installations.
+
 ## Privacy policy sources and stable URLs
 
 **Privacy pages.** `/privacy` is a short page (`src/content/pages/privacy.yaml`) linking to the three policies: the extension's, the app's (`/app-privacy`) and the website's (`/site-privacy`, text in `src/content/prose/site-privacy.md`). The build fails if it stops linking to any of them.
@@ -49,7 +51,9 @@ The mark comes from the Villow icon kit (version 3, 20 September 2026), whose ma
 the design repo — it is handed over and installed here, never kept as a folder in this repo.
 The tab and app icons are the files in `public/` (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`,
 `icon-*.png`, `safari-pinned-tab.svg`, `site.webmanifest`), wired up by the five `<link>` tags in
-`src/layouts/Base.astro`. The logo in the header is `public/brand/villow-mark-*.svg`, drawn by
+`src/layouts/Base.astro` and `src/lib/site-design.mjs`. The website favicon uses the kit's
+`villow-mark-micro-fixed.svg` in a square viewBox so it matches the ICO in both light and dark tabs.
+The logo in the header is `public/brand/villow-mark-*.svg`, drawn by
 `src/components/Logo.astro`, which picks the light or dark palette from the visitor's system setting.
 
 The three brand SVGs are three different drawings, not one scaled: `villow-mark-*` above 32px,

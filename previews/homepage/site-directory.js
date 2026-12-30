@@ -1,8 +1,10 @@
 import './footer-spidey.js';
+import { initScrollNavigation } from './scroll-navigation.js';
 
 // A click-to-open directory with identical, pre-rendered content on every page.
 const header=document.querySelector('[data-site-directory]');
 if(header){
+ initScrollNavigation(header);
  const toggle=header.querySelector('[data-directory-toggle]');
  const standard=header.querySelector('[data-directory-standard]');
  const panel=header.querySelector('#site-directory-panel');

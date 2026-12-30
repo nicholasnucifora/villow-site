@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 35 35">
+<defs>
+<linearGradient id="petal" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#f2b04f"/><stop offset=".42" stop-color="#ffd98b"/><stop offset="1" stop-color="#fff2cc"/></linearGradient>
+<radialGradient id="middle" cx=".38" cy=".36" r=".72">
+<stop offset="0" stop-color="#d8778a"/><stop offset=".6" stop-color="#a9465b"/><stop offset="1" stop-color="#86303f"/></radialGradient>
+</defs>
+<path transform="translate(17.5 17.5) rotate(0)" d="M0 -2.6C-2.8 -4.4 -5.2 -7.8 -5 -11.2C-4.8 -14.4 -2.6 -16.4 0 -16.4C2.6 -16.4 4.8 -14.4 5 -11.2C5.2 -7.8 2.8 -4.4 0 -2.6Z" fill="url(#petal)"/><path transform="translate(17.5 17.5) rotate(90)" d="M0 -2.6C-2.8 -4.4 -5.2 -7.8 -5 -11.2C-4.8 -14.4 -2.6 -16.4 0 -16.4C2.6 -16.4 4.8 -14.4 5 -11.2C5.2 -7.8 2.8 -4.4 0 -2.6Z" fill="url(#petal)"/><path transform="translate(17.5 17.5) rotate(180)" d="M0 -2.6C-2.8 -4.4 -5.2 -7.8 -5 -11.2C-4.8 -14.4 -2.6 -16.4 0 -16.4C2.6 -16.4 4.8 -14.4 5 -11.2C5.2 -7.8 2.8 -4.4 0 -2.6Z" fill="url(#petal)"/><path transform="translate(17.5 17.5) rotate(270)" d="M0 -2.6C-2.8 -4.4 -5.2 -7.8 -5 -11.2C-4.8 -14.4 -2.6 -16.4 0 -16.4C2.6 -16.4 4.8 -14.4 5 -11.2C5.2 -7.8 2.8 -4.4 0 -2.6Z" fill="url(#petal)"/>
+<circle cx="17.5" cy="17.5" r="3.2" fill="url(#middle)"/>
+<circle cx="16.6" cy="16.5" r=".8" fill="#ffe6ea" fill-opacity=".75"/>
+</svg>

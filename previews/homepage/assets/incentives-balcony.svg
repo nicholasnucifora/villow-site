@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 300">
+  <rect width="536" height="300" fill="#bfdbdc"/>
+  <circle cx="418" cy="67" r="39" fill="#fff0bd"/>
+  <path fill="#ecf1e5" d="M-10 91q8-25 37-20c3-44 66-52 83-7q44-7 49 27zm375 36q5-22 35-18c10-35 63-39 80 0q34-5 41 18z"/>
+  <path fill="#9ab7a4" d="M0 156q88-57 214 4t322-19v159H0Z"/>
+  <path fill="#82a290" d="M0 180q73-30 182 19t354-41v142H0Z"/>
+  <path stroke="#52746a" stroke-width="10" d="M0 156h536M15 156v110m66-110v110m66-110v110m242-110v110m66-110v110m66-110v110"/>
+  <path d="M0 244h536v56H0z" fill="#e4bf94"/>
+  <path d="M0 244h536" stroke="#f2d6a7" stroke-width="9"/>
+  <ellipse cx="275" cy="275" rx="104" ry="10" fill="#ca9d78"/>
+  <path d="M201 198h134l-17 72q-50 13-100 0Z" fill="#bc6c46"/>
+  <path d="M201 198h94l-6 74q-48 6-71-2Z" fill="#ce7f52"/>
+  <rect x="194" y="186" width="148" height="24" rx="5" fill="#e29565"/>
+  <path d="M283 31v159" stroke="#ab8054" stroke-width="8" stroke-linecap="round"/>
+  <path d="M267 187c12-49-22-95 2-144m-2 109q-37-44-88-28m85-15q49-52 93-30m-94-4q-16-31-47-23m52 87q48-29 73-15" fill="none" stroke="#335f40" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#427547">
+    <defs><path id="leaf" d="M0 0Q2-33 48-27Q35 9 0 0Z"/></defs>
+    <use href="#leaf" transform="translate(268 53) rotate(-5)"/>
+    <use href="#leaf" transform="translate(268 56) rotate(-92) scale(.8)"/>
+    <use href="#leaf" transform="translate(207 49) rotate(218)"/>
+    <use href="#leaf" transform="translate(202 55) rotate(184)"/>
+    <use href="#leaf" transform="translate(303 82) rotate(-16)"/>
+    <use href="#leaf" transform="translate(346 74) rotate(41)"/>
+    <use href="#leaf" transform="translate(332 120) rotate(8)"/>
+    <use href="#leaf" transform="translate(206 122) rotate(-112)"/>
+    <use href="#leaf" transform="translate(182 121) rotate(208)"/>
+    <use href="#leaf" transform="translate(264 172) rotate(183)"/>
+    <use href="#leaf" transform="translate(277 178) rotate(26)"/>
+  </g>
+  <defs><g id="tomato">
+    <circle cy="17" r="21" fill="#d45036"/>
+    <circle cx="-4" cy="14" r="17" fill="#ef6945"/>
+    <path d="M0 0q9-6 15 1l-10 1 3 6L0 4l-11 4 5-7-9-2Q-9-5 0 0" fill="#345d3d"/>
+    <ellipse cx="-10" cy="12" rx="4" ry="3" fill="#ffa679"/>
+  </g></defs>
+  <use href="#tomato" transform="translate(216 53) scale(.94)"/>
+  <use href="#tomato" transform="translate(351 77) scale(.84)"/>
+  <use href="#tomato" transform="translate(304 88)"/>
+  <use href="#tomato" transform="translate(337 124) scale(1.13)"/>
+  <use href="#tomato" transform="translate(178 124)"/>
+  <use href="#tomato" transform="translate(220 124) scale(1.2)"/>
+</svg>

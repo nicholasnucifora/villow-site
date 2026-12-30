@@ -46,7 +46,7 @@ export function fakeStripe(checkout = session()) {
     paymentLinks: {
       async retrieve(id) { return { id, livemode: false, active: true, url: `https://buy.stripe.com/test_${id}`, custom_fields: structuredClone(fields) }; },
       async listLineItems(id) {
-        const amounts = { plink_five: 500, plink_ten: 1000, plink_twenty: 2000 };
+        const amounts = { plink_five: 500, plink_ten: 1000, plink_twenty: 2000, plink_fifty: 5000 };
         return { has_more: false, data: [{ quantity: 1, price: { id: `price_${id}`, product: 'prod_support', currency: 'aud',
           ...(id === 'plink_once' ? { custom_unit_amount: { minimum: 500 } } : { unit_amount: amounts[id], recurring: { interval: 'month', interval_count: 1 } }) } }] };
       },

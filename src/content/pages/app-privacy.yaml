@@ -1,7 +1,7 @@
 # The formal Villow app privacy policy. The policy itself is in src/content/prose/app-privacy.md.
 # Remove the draft notice once the policy has been reviewed.
 title: Villow app privacy policy
-description: The privacy policy for the Villow web app, covering Google sign-in, YouTube API Services, and what's stored in a Villow.
+description: What your privacy password protects, what the host can see, and how Villow handles Google access, viewing history, sharing and deletion.
 
 blocks:
   - type: hero

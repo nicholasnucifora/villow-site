@@ -1,0 +1,75 @@
+/* Align the shared watch-time card with the public profile. */
+[data-home-layout] .x-life [data-xl-topic="social"] .xl-compare-art {height:172px}
+.x-life .m-shared-chart {
+  --axis-inset:24px;
+  container-type:inline-size; display:grid;
+  grid-template-columns:1fr auto; grid-template-rows:auto 1fr auto;
+  align-items:center; column-gap:8px;
+  background:#fffdf7; border-radius:16px; box-shadow:0 9px 24px -18px #3658473d;
+  max-width:330px; height:172px; padding:14px 16px 8px;
+}
+.x-life .m-shared-title {font-size:15px}
+.x-life .m-shared-legend {margin:0;gap:8px}
+.x-life .m-shared-legend span {gap:4px}
+.x-life .m-shared-legend i {width:18px;height:18px}
+.x-life .m-shared-plot {
+  grid-column:1/-1; display:block; position:relative; align-self:stretch;
+  margin:12px 4px 5px var(--axis-inset); color:#749381;
+}
+.x-life .m-shared-plot svg {position:absolute;inset:0;height:100%}
+.x-life .shared-axes {fill:none;stroke:currentColor;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.x-life .join-dot {stroke:#b77e65;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.x-life .m-shared-plot::before, .x-life .m-shared-plot::after {
+  content:"";position:absolute; width:7px;height:7px; background:currentColor;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.x-life .m-shared-plot::before {top:-4px;left:-3.5px;transform:rotate(-90deg)}
+.x-life .m-shared-plot::after {right:-4px;bottom:-3.5px}
+.x-life .join-caption {
+  position:absolute;left:45%;top:5%;transform:translateX(-50%);padding:1px 4px;
+  background:#fffdf7;color:#875944;font:650 11px/1.3 'Navigation Nunito',sans-serif;
+}
+.watch-hours, .watch-months {
+  display:flex;justify-content:space-between; color:#536f59;
+  font:700 11px/1 'Navigation Nunito',sans-serif;
+}
+.watch-hours {
+  position:absolute; inset:-5.5px calc(100% + 6px) -5.5px auto;
+  flex-direction:column; align-items:end;
+}
+.watch-months {grid-column:1/-1;margin:0 4px 0 var(--axis-inset)}
+@media(max-width:600px) {
+  .x-life .m-shared-chart {max-width:310px}
+}
+@container (max-width:241px) {
+  .x-life .m-shared-title {font-size:14px}
+  .x-life .m-shared-legend i {width:9px;height:9px;background:#5d9170}
+  .x-life .m-shared-legend .m-avatar-alex {background:#b77e65}
+}
+@container (max-width:210px) {
+  .x-life .m-shared-title {font-size:13px}
+  .x-life .m-shared-legend {gap:5px}
+}
+
+.sharing-note {position:relative}
+.x-life .sharing-note button {
+  appearance:none; display:inline; padding:0; margin:0; border:0; background:none;
+  font:inherit; color:inherit; cursor:help; vertical-align:baseline;
+  text-decoration:underline dotted 2px; text-underline-offset:4px;
+}
+.sharing-note button:focus-visible {outline:2px solid #357b5f;outline-offset:3px;border-radius:3px}
+.sharing-note [role="tooltip"] {
+  position:absolute; z-index:2; bottom:calc(100% + 8px); left:50%;
+  transform:translateX(calc(-50% + var(--tip-shift, 0px)));
+  width:min(240px, 80vw); padding:10px 14px; border-radius:12px;
+  background:#234e41; color:#fffdf7; box-shadow:0 4px 14px #16352622;
+  font:650 13px/1.4 'Navigation Nunito',sans-serif; text-align:center; text-wrap:balance;
+}
+.sharing-note [role="tooltip"]::before {
+  content:""; position:absolute; inset:100% 0 auto; height:10px;
+}
+.sharing-note [role="tooltip"]::after {
+  content:""; position:absolute; top:100%;left:calc(50% - var(--tip-shift, 0px) - 6px);
+  border:6px solid transparent; border-top-color:#234e41;
+}
+

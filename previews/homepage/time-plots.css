@@ -1,0 +1,95 @@
+.tu-trends,.tu-patterns,.tu-friends {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.tu-trends {margin-top:36px}
+.tu-trend {margin:0;min-width:0}
+.tu-trend figcaption,.tu-plot-label {font:800 clamp(18px,1.65vw,22px)/1.35 var(--time-font);color:var(--tu-dark);letter-spacing:-.02em}
+.tu-plot-label {display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tu-plot-label span {font-weight:650;color:#47685e;font-size:14px;text-align:right;letter-spacing:0}
+.tu-trend p,.tu-group p,.tu-hours p {margin:5px 0 0;font:550 16px/1.5 var(--time-font)}
+.tu-coordinates {margin:26px 7px 0 45px;position:relative;padding-bottom:30px}
+.tu-lines {display:block;width:100%;height:180px;overflow:visible}
+.tu-axis,.tu-ticks {position:absolute;display:flex;justify-content:space-between;color:#526f65;font:650 13px/1.4 var(--time-font);font-variant-numeric:tabular-nums}
+.tu-axis {bottom:0;left:-3px;right:-3px}
+.tu-ticks {top:-9px;bottom:21px;left:-45px;flex-direction:column}
+.tu-days {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:20px;align-items:stretch}
+.tu-daily,.tu-history,.tu-week,.tu-hours,.tu-group {padding:var(--pad);border-radius:22px;min-width:0;color:var(--tu-dark)}
+.tu-daily,.tu-week,.tu-hours {background:#e8f2ed}
+.tu-daily {display:grid;grid-template-rows:auto 1fr auto}
+.tu-history,.tu-group {background:var(--tu-paper);border:1px solid var(--tu-faint)}
+.tu-daily-plot,.tu-week-bars {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative;min-height:205px;margin:30px 0 45px 40px}
+.tu-daily-plot svg {width:100%;height:100%;position:absolute;inset:0;overflow:visible;pointer-events:none}
+.tu-bar {display:flex;position:relative;align-items:flex-end;justify-content:center;padding:0;background:none;border:none;font:700 14px/1.35 var(--time-font);border-radius:6px}
+.tu-bar i {background:#254f57;border-radius:6px 6px 0 0;width:76%;max-width:43px;display:block;position:relative}
+.tu-bar:hover i {background:#316d71}
+.tu-bar[aria-pressed=true] i {background:#09936d;box-shadow:0 0 0 2px #e8f2ed,0 0 0 4px #288368}
+.tu-bar span {position:absolute;top:calc(100% + 9px)}
+.tu-bar:is(:hover,[aria-pressed=true]) span {color:#0b6149;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+.tu-daily-legend,.tu-history-label {display:flex;align-items:center;gap:16px;font:700 14px/1.4 var(--time-font);color:#42675e}
+.tu-daily-legend {justify-content:center}
+.tu-daily-legend span {display:inline-flex;align-items:center;gap:7px}
+.tu-daily-legend span::before {content:"";height:11px;width:11px;background:#254f57;border-radius:3px}
+.tu-daily-legend span+span::before {height:3px;width:20px;background:#50b9a4}
+.tu-history-label {gap:10px}
+.tu-day {font:600 14px/1.45 var(--time-font)}
+.tu-day>span,.tu-session span {color:#517168}
+.tu-day a {text-underline-offset:3px;text-decoration-color:#769e93;font-weight:750}
+.tu-day a:hover {color:#176347;text-decoration-thickness:2px}
+.tu-day-title {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:17px 0 3px;font:800 clamp(17px,1.5vw,22px)/1.3 var(--time-font)}
+.tu-day-track {display:flex;margin:14px 0 10px;border-radius:8px;overflow:hidden;height:10px}
+.tu-session {display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:12px 0 0}
+.tu-session div {display:flex;flex-direction:column;border-left:4px solid;border-radius:3px;padding-left:10px}
+.tu-session b {font-size:15px}
+.tu-week-bars {margin:14px 0 51px;min-height:190px;border-bottom:1px solid #b0c8bf}
+.tu-week-bars i {background:#307674}
+.tu-week-bars b {font-style:normal;position:absolute;width:52px;left:calc(50% - 26px);top:-28px;color:#32534d}
+.tu-limit {display:grid;align-items:center;gap:10px;grid-template-columns:auto minmax(60px,1fr) 54px;font:650 16px/1.4 var(--time-font)}
+.tu-limit output {text-align:right;font-weight:800}
+.tu-limit input {margin:0;width:100%;height:36px;accent-color:#236b5b;cursor:pointer}
+.tu-week small {display:block;font-size:14px;color:#506f65;line-height:1.5}
+.tu-hours {background:#faf0db}
+.tu-hours .tu-coordinates {margin-block:34px 20px}
+.tu-hours .tu-lines {height:165px}
+.tu-group .tu-coordinates {margin-block:30px}
+.tu-friend-key,.tu-compare {display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font-size:14px}
+.tu-friend-key span,.tu-compare span {display:flex;gap:6px;align-items:center}
+.tu-compare span::before,.tu-compare select {border:0}
+.tu-compare span::before {content:"";width:19px;height:3px;background:#287870}
+.tu-compare select {border-bottom:2px dashed var(--key,#425560);min-height:40px;font-weight:750;font-size:15px;font-family:inherit;background:transparent;cursor:pointer}
+.tu-compare {gap:8px 12px}
+@media(max-width:940px) {
+  .tu-days {gap:12px;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr)}
+  .tu-day-title {margin-top:10px}
+  .tu-daily-plot {margin-left:31px}
+  .tu-daily-plot .tu-gridline {text-indent:-31px;font-size:12px}
+  .tu-bar {font-size:12px}
+  .tu-day-title strong {font-size:16px}
+  .tu-plot-label {font-size:17px}
+  .tu-plot-label span {font-size:13px}
+  .tu-limit {font-size:14px;gap:6px}
+}
+@media(max-width:760px) {
+  .tu-patterns,.tu-friends,.tu-days {grid-template-columns:minmax(0,1fr)}
+  .tu-friends {gap:46px}
+  .tu-days {gap:6px}
+  .tu-daily-plot {min-height:145px;margin-top:20px;margin-bottom:40px}
+  .tu-history {padding-block:18px}
+  .tu-session {padding-top:9px}
+  .tu-trend p,.tu-group p,.tu-hours p {font-size:15px}
+  .tu-trend figcaption {font-size:18px}
+  .tu-ticks,.tu-axis {font-size:12px}
+  .tu-coordinates {margin:22px 3px 0 36px}
+  .tu-ticks {left:-36px}
+  .tu-week-bars {min-height:150px}
+  .tu-guide .tu-trend .tu-lines {height:107px}
+  .tu-hours .tu-lines,.tu-group .tu-lines {height:144px}
+  .tu-friend-key {gap:10px 16px}
+  .tu-bar {font-size:12px}
+  .tu-bar i {border-radius:4px 4px 0 0}
+  .tu-bar[aria-pressed=true] i {box-shadow:0 0 0 1px #e8f2ed,0 0 0 2px #288368}
+  .tu-week-bars b {top:-23px}
+}
+@media(max-width:390px) {
+  .tu-daily-plot {margin-left:25px}
+  .tu-daily-plot .tu-gridline {text-indent:-25px;font-size:10px}
+  .tu-bar {font-size:11px}
+  .tu-limit {font-size:13px;grid-template-columns:auto 1fr 45px}
+}

@@ -1,0 +1,83 @@
+.ideas-study {
+  --ideas-font:'Navigation Nunito',sans-serif;
+  --rule:#d3dfd3;
+  color:#244d43;
+}
+.ideas-study .cb-wave {display:none}
+.ideas-study .cb-section {background:transparent}
+.ideas-study :is(.cb-section,.ideas-entry,.idea-theme,.theme-picker) {scroll-margin-top:100px}
+.ideas-study .cb-chapter {padding-block:clamp(42px,5vw,76px)}
+.ideas-study .cb-hero h1 {margin:0 0 16px;font-size:clamp(38px,4.8vw,64px);text-wrap:balance}
+.ideas-title p {font:550 clamp(17px,1.4vw,20px)/1.6 var(--ideas-font);max-width:555px;margin:0;color:#48675b;text-wrap:pretty}
+.ideas-study .concepts-topic-content h2 {font-size:clamp(28px,3vw,38px)}
+.ideas-study :is(.concepts-copy,.concepts-prose,.concepts-ai-intro)>p {
+  font:500 17px/1.7 var(--ideas-font);color:#49675c;
+}
+.ideas-study :is(summary,button,a):focus-visible {outline:3px solid #236359;outline-offset:4px}
+
+/* Notebook */
+.concepts-ai-i .ideas-intro {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;padding-block:clamp(30px,4vw,64px);
+}
+.ideas-intro img {width:32%;height:auto;margin-right:3%}
+.ideas-book {padding-bottom:clamp(50px,8vw,120px)}
+.ideas-entry {border-top:1px solid var(--rule)}
+.ideas-entry:last-child {border-bottom:1px solid var(--rule)}
+.ideas-entry summary {
+  list-style:none;cursor:pointer;display:grid;align-items:center;
+  grid-template-columns:36px minmax(0,.8fr) minmax(0,1.5fr) 34px;
+  gap:clamp(14px,2vw,28px);padding:24px 16px;
+}
+.ideas-entry summary::-webkit-details-marker {display:none}
+.ideas-entry summary:hover,.ideas-entry[open] summary {background:#edf3e8}
+.ideas-name {font:400 clamp(19px,1.6vw,22px)/1.32 'Varela Round',sans-serif;letter-spacing:-.025em}
+.ideas-purpose {font:550 16px/1.55 var(--ideas-font);color:#526f64;text-wrap:pretty}
+.ideas-sign {display:grid;place-items:center;border:1px solid #a3b9a9;border-radius:50%;aspect-ratio:1}
+.ideas-sign::before,.ideas-sign::after {content:"";grid-area:1/1;background:currentColor;width:14px;height:2px;border-radius:4px}
+.ideas-sign::after {transform:rotate(90deg)}
+.ideas-entry[open] .ideas-sign::after {display:none}
+.ideas-entry summary:hover .ideas-sign,.ideas-entry[open] .ideas-sign {background:#285346;color:white;border-color:#285346}
+.ideas-entry .cb-chapter {width:100%}
+
+/* By theme */
+.concepts-ai-j .ideas-study .cb-hero {
+  text-align:center;background:url('assets/home-garden.webp') center bottom / 100% auto no-repeat;
+  padding:clamp(32px,4vw,70px) 0 clamp(90px,10vw,215px);
+}
+.concepts-ai-j .ideas-title p {margin-inline:auto;text-wrap:balance}
+.theme-picker:not([hidden]) {
+  display:flex;align-items:stretch;justify-content:center;margin:32px auto 0;
+  width:fit-content;max-width:calc(100% - 32px);
+  border-radius:32px;background:#e6efdf;padding:5px;
+}
+.theme-picker button {
+  appearance:none;cursor:pointer;border:0;background:none;color:#254e42;
+  padding:12px clamp(15px,2.4vw,36px);border-radius:30px;font:750 17px/1.35 var(--ideas-font);
+}
+.theme-picker button:hover {background:#d1e2ca}
+.theme-picker button[aria-pressed=true] {background:#255547;color:#fffdf6}
+.idea-theme .cb-section + .cb-section .cb-chapter {border-top:1px solid var(--rule)}
+.ideas-continue {text-align:center;padding:0 20px 70px}
+.ideas-continue a {display:inline-block;padding:14px 24px;background:#e6efdf;border-radius:28px;font:550 16px/1.5 var(--ideas-font);text-decoration:none}
+.ideas-continue a:hover {background:#d1e2ca}
+.ideas-continue strong {margin-inline:8px}
+@media(max-width:850px) {
+  .ideas-entry summary {grid-template-columns:32px 1fr 30px;gap:5px 16px;padding:20px 8px}
+  .ideas-name,.ideas-purpose {grid-column:2}
+  .ideas-icon {width:30px;height:30px}
+  .ideas-sign {grid-column:3;grid-row:1}
+  .ideas-intro img {margin-right:0}
+}
+@media(max-width:650px) {
+  .ideas-title p {font-size:16px}
+  .concepts-ai-i .ideas-intro {flex-direction:column-reverse;text-align:center;gap:14px}
+  .ideas-intro img {width:min(48%,180px)}
+  .ideas-entry summary {padding-inline:0;gap:5px 10px}
+  .ideas-entry[open] summary {box-shadow:0 0 0 6px #edf3e8}
+  .ideas-purpose {font-size:15px}
+  .theme-picker:not([hidden]) {margin-top:22px;border-radius:22px}
+  .theme-picker button {flex:1;border-radius:18px;font-size:clamp(13px,3.6vw,16px);padding:10px 6px;text-wrap:balance}
+  .ideas-study :is(.concepts-copy,.concepts-prose,.concepts-ai-intro)>p {font-size:16px}
+  .ideas-continue a {font-size:14px;padding-inline:14px}
+}

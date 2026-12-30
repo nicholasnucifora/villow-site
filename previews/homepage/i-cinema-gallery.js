@@ -52,7 +52,7 @@ for(const scene of document.querySelectorAll('[data-ig-cinema]')){
   scene.dataset.igManualMotion=String(manualMotion);
   scene.dataset.igScrubbing=String(Boolean(scrubMode));
   scene.dataset.igPoseMotion=String(poseMotion);
-  const pose=ended&&!scene.dataset.igRated?'thinking':'watching';
+  const pose=ended?'thinking':'watching';
   if(pose!==previousPose){
    if(previousPose!==null)scene.dataset.igPoseTransition=pose==='thinking'?'to-thinking':'to-watching';
    scene.dataset.igPose=pose;
@@ -94,6 +94,10 @@ for(const scene of document.querySelectorAll('[data-ig-cinema]')){
   }
   updateControls();
  }
+ // Keep the settled pose when the mobile layout hides and restores the scene.
+ scene.querySelector('.ig-pose-turn')?.addEventListener('animationend',()=>{
+  delete scene.dataset.igPoseTransition;
+ });
  toggle.addEventListener('click',()=>{
   if(ended)return;
   if(canRun())userPaused=true;
@@ -107,7 +111,6 @@ for(const scene of document.querySelectorAll('[data-ig-cinema]')){
   answer.setAttribute('aria-pressed',String(selected));
   const value=answer.dataset.igAnswer;
   scene.dataset.igRated=selected?value:'';
-  updateControls();
   status.textContent=selected?(value==='yes'?'This video felt worth your time.':'This video did not feel worth your time.'):'Reflection cleared.';
  });
  function beginScrub(mode){

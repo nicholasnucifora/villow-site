@@ -27,4 +27,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const forbidden = inputs.filter((input) => /(?:^|[/\\])(?:rope|anchor|particles|drag|pluck|food|look|index)\.ts$/.test(input));
   if (forbidden.length) throw new Error(`Pinned bundle unexpectedly includes runtime modules: ${forbidden.join(", ")}`);
   console.log(`Built local pinned footer module (${inputs.length} inputs; no tether/food/storage entry points).`);
+
+  const tethered = await build({
+    entryPoints: [path.join(directory, "tethered-button-spider.ts")],
+    outfile: path.join(directory, "tethered-button-spider.js"),
+    bundle: true, platform: "browser", format: "esm", target: "es2020",
+    plugins: [rawSVG], minify: true, legalComments: "none", metafile: true,
+  });
+  const tetheredInputs = Object.keys(tethered.metafile.inputs);
+  if (tetheredInputs.some(input => /(?:^|[/\\])(?:food|look|tune|index)\.ts$/.test(input))) {
+    throw new Error("Tethered button bundle unexpectedly includes homepage controls or stored appearance.");
+  }
+  console.log(`Built local tethered button module (${tetheredInputs.length} inputs).`);
 }

@@ -1,4 +1,4 @@
-import { money } from './help-currency.js';
+import { money, paymentDigits } from './help-currency.js';
 import { mountSupporterRow } from './help-support-marquee.js';
 import { mountSupporterReader } from './help-support-reader.js';
 
@@ -25,8 +25,19 @@ export function relativeSupportDate(value, now = Date.now()) {
 export function publicAmountLabel(record) {
   // Amounts are an optional, consent-gated API field. Never infer them from a tier.
   if (!Number.isSafeInteger(record.amount) || record.amount < 0 || !/^[a-z]{3}$/i.test(record.currency || '')) return '';
-  try { return `${money(record.amount / 100, record.currency.toUpperCase())}${record.kind === 'monthly' ? ' / month' : ''}`; }
+  try {
+    const currency = record.currency.toUpperCase();
+    const digits = paymentDigits(currency);
+    return `${money(record.amount / 10 ** digits, currency, 'symbol', digits)}${record.kind === 'monthly' ? ' / month' : ''}`;
+  }
   catch { return ''; }
+}
+
+// Compare the amount on this note, in AUD cents. Monthly gifts use one month's amount.
+function artworkBand(cents) {
+  if (cents >= 25000) return '250';
+  if (cents >= 10000) return '100';
+  return '50';
 }
 
 export function withPreviewSamples(records, samples, origin) {
@@ -48,14 +59,17 @@ export function mountSupporterFeed(root, { request, examples, previewSamples = (
   const announce = text => { get('[data-message-announcement]').textContent = text; };
   function card(supporter, index, duplicate, total) {
     const item = document.createElement('li');
-    item.dataset.noteTone = String(index % 3);
+    item.className = 'help-note-paper';
     if (duplicate) { item.setAttribute('aria-hidden', 'true');item.inert = true; }
     else item.setAttribute('aria-label', `Message ${index + 1} of ${total}`);
     const meta = document.createElement('div');meta.className = 'help-supporter-meta';
     const name = document.createElement('strong');name.textContent = supporter.displayName || 'Anonymous';meta.append(name);
     if (supporter.previewSample) { const label = document.createElement('span');label.className = 'help-supporter-sample';label.textContent = 'Sample';meta.append(label); }
     const amount = publicAmountLabel(supporter);
-    if (amount) { const value = document.createElement('span');value.className = 'help-supporter-amount';value.textContent = amount;meta.append(value); }
+    if (amount) {
+      const value = document.createElement('span');value.className = 'help-supporter-amount';value.textContent = amount;meta.append(value);
+      if (supporter.currency.toLowerCase() === 'aud' && supporter.amount >= 5000) item.dataset.artBand = artworkBand(supporter.amount);
+    }
     const relative = relativeSupportDate(supporter.date);
     if (relative) {
       const time = document.createElement('time');time.dateTime = supporter.date;time.textContent = relative;meta.append(time);
@@ -77,9 +91,8 @@ export function mountSupporterFeed(root, { request, examples, previewSamples = (
   ));
   motion.addEventListener('change', () => rows.forEach(row => row.schedule()));
   new window.MutationObserver(() => rows.forEach(row => row.previewMotionChanged())).observe(document.body, { attributes: true, attributeFilter: ['data-r-preview-motion'] });
-  function render() {
+  function render(exampleRecords) {
     reader?.close();
-    const exampleRecords = examples();
     const shown = exampleRecords ? exampleRecords.slice(0, 50).map(record => ({ ...record, previewSample: true }))
       : withPreviewSamples(records, loaded ? previewSamples() : [], window.location?.origin);
     notes.hidden = !shown.length;
@@ -93,6 +106,8 @@ export function mountSupporterFeed(root, { request, examples, previewSamples = (
   return {
     async load() {
       const id = ++loadId;let next = [], success = false;
+      const exampleRecords = examples();
+      if (exampleRecords) { render(exampleRecords);return; }
       try { const result = await request('supporters?recent=50');success = Array.isArray(result.supporters);next = success ? result.supporters.slice(0, 50) : []; }
       catch { /* Failed feeds stay quiet; they never become a sample feed. */ }
       if (id !== loadId) return;

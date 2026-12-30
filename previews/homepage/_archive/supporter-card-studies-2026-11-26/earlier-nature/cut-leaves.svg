@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="504" viewBox="0 0 300 504" preserveAspectRatio="none">
+  <defs>
+    <g id="grass">
+      <path d="M-2 85Q0 54 1 19L4-4 6-3Q2 45 1 85Z" fill="#98a283"/>
+      <path d="M2 29Q-10 25-13 10-1 13 2 29ZM3 19Q16 14 19 0 5 4 3 19ZM5 7Q-4 1-4-13 6-8 5 7ZM6-3Q7-16 16-23q1 14-10 20Z" fill="#a29c72"/>
+    </g>
+    <g id="lance">
+      <path d="M0 0C-6 13-4 37 9 53c2-19 4-35-9-53Z" fill="currentColor"/>
+      <path d="M0 0Q5 26 9 53q4-33-9-53Z" fill="#eff0df" opacity=".42"/>
+    </g>
+    <g id="fan">
+      <path d="M0 0C-21-2-37-17-40-35l11-1 5-8 9 6 7-8C4-37 13-21 0 0Z" fill="currentColor"/>
+      <path d="m-28-36 30 39-20-22Z" fill="#f3edde" opacity=".74"/>
+    </g>
+  </defs>
+  <svg width="300" height="168">
+    <path d="M185 168q-3-27-29-47 22 6 39 39-3-46 11-64-6 33 2 72Z" fill="#b0b598"/>
+    <use href="#grass" transform="translate(216 111) rotate(-23) scale(.85)"/>
+    <use href="#grass" transform="translate(256 83) rotate(9) scale(1.12)"/>
+    <path d="M236 175q28-61 76-75-36 21-55 75Z" fill="#98a185"/>
+  </svg>
+  <svg y="168" width="300" height="168">
+    <path d="M311-6Q284 21 237 26l-52 13-1-2 52-16q43-7 68-28Z" fill="#849a78"/>
+    <use href="#lance" transform="translate(201 33) rotate(60) scale(.75)" color="#9aad89"/>
+    <use href="#lance" transform="translate(226 27) rotate(-9) scale(1.02)" color="#829c7c"/>
+    <use href="#lance" transform="translate(249 21) rotate(50) scale(1.28)" color="#a3b498"/>
+    <use href="#lance" transform="translate(272 14) rotate(-5) scale(1.54)" color="#819d82"/>
+    <use href="#lance" transform="translate(298 1) rotate(-24) scale(1.17)" color="#b1bca2"/>
+  </svg>
+  <svg y="336" width="300" height="168">
+    <path d="M322 151C286 137 252 102 208 91l-37-6 1-2 39 5q48 12 85 44l26 12Z" fill="#969778"/>
+    <g color="#a6af89">
+      <use href="#fan" transform="translate(207 90) rotate(-22) scale(.62)"/>
+      <use href="#fan" transform="translate(238 100) rotate(58) scale(.92)"/>
+      <use href="#fan" transform="translate(268 120) rotate(-83) scale(1.04)"/>
+    </g>
+    <g color="#909f80">
+      <use href="#fan" transform="translate(226 96) rotate(-94) scale(.68)"/>
+      <use href="#fan" transform="translate(287 131) rotate(62) scale(1.42)"/>
+      <use href="#fan" transform="translate(309 148) rotate(-80) scale(1.15)"/>
+    </g>
+  </svg>
+</svg>

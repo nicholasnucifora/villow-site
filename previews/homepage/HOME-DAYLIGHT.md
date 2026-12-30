@@ -1,0 +1,30 @@
+# Daylight footer comparisons
+
+The preview links now open the [current pond illustrations](HOME-POND-CELS.md). The artwork and prompts here document the earlier Daylight round.
+
+All four presets share [55’s framing](home-refinements.css), including the 620px height cap and the left crop below 864px. On narrow phones the lily stays in frame and the reflection falls outside it. The homepage at 34 keeps its lagoon.
+
+| Preview | Artwork |
+| --- | --- |
+| [53 · Unwind](http://127.0.0.1:4411/previews/home-clear-focus#help-shape-web) | [Original Daylight](assets/home-daylight.webp) with [open water](assets/home-daylight-open.webp) only over the grass |
+| [54 · Coloured pencil](http://127.0.0.1:4411/previews/home-five-videos#help-shape-web) | [Fine pencil marks on paper](assets/home-daylight-pencil.webp) |
+| [55 · Daylight](http://127.0.0.1:4411/previews/home-golden-hour#help-shape-web) | [Unchanged original](assets/home-daylight.webp) |
+| [56 · Cel shading](http://127.0.0.1:4411/previews/home-stillwater#help-shape-web) | [Clean shapes and soft gradients](assets/home-daylight-cel.webp) |
+
+## Artwork
+
+The built-in imagegen tool used 55 as the edit target for each illustration. All WebP exports share a 2172 × 724 frame. The patch in 53 comes from the [previous grass removal](assets/home-calm.webp), with the area outside the right edge masked out. The pencil and cel versions retain Daylight’s pale upper area and blend some of the original sunlight into the new reflections to keep them subdued.
+
+## Prompts
+
+### 53 · Water patch
+
+Precise image edit. Use this original wide illustrated pond image as the edit target. Remove entirely the clump of grass at the bottom right, including its tips and faint shadows. Seamlessly continue the surrounding softly painted water and cream air over where the grass was. Keep EVERYTHING else unchanged, especially the tiny peach lily and the lily pads at the far left edge, their soft shadows, the glowing orange sunset reflection just right of centre, the texture, proportions, generous pale space in the upper half and the dark teal lower edge. There is just empty water to the right of the reflection. Do not add or move any objects. Preserve the 3:1 panorama, palette and art style. No hills, no shore, no land, no grass, no text.
+
+### 54 · Coloured pencil
+
+Edit the attached artwork directly in place, preserving the EXACT geometry with the precision of a tracing. Keep the same extremely wide 3:1 full-bleed canvas. Change only the rendering style and erase the grass at far right. Fill that region with a continuation of the same quiet water and warm off-white. Render this as a delicate coloured-pencil illustration on warm ivory drawing paper. The key characteristic of this style is the beautiful tactile pencil work inside each of the existing shapes. Soft directional hatching on the pads, hair-fine lines in the petals, delicate darker hand-drawn contours in deep jade and ochre, and quiet broken horizontal coloured pencil strokes on the water. Allow just a little tooth of the paper to show between strokes. Skillfully layered waxy colour and feather light marks like a beautifully printed picture book. Keep it sparse, refined and light. No black outlines or decorative details. This is a very thin footer transition. Preserve the quietness and scale. Match the original positions, angles, sizes, values, low contrast and colours one for one. Stay EXACTLY registered to the input, as if you were drawing on tracing paper over it. In particular retain the same four flat notched lily pad silhouettes with the same individual orientations, perspective and overlap in the bottom-left corner, and the same tiny low apricot flower touching the left edge. No extra details. The reflection at 71% width must be the same tiny, low-contrast pale orange horizontal streaks of light with EXACTLY the original extents. No disc, no actual sun, no bright spots. Keep the entirely blank creamy ivory top 55%, dissolving very gradually to the slender band of still water near the bottom, with the exact same dark teal base. Do not enlarge, tilt or move anything. No grass, reeds, land, hills, horizon lines, sky objects, vegetation beyond the original pads and flower, text, signatures or borders.
+
+### 56 · Cel shading
+
+Edit the attached artwork directly in place, preserving the EXACT geometry with the precision of a tracing. Keep the same extremely wide 3:1 full-bleed canvas. Change only the rendering style and erase the grass at far right. Fill that region with a continuation of the same quiet water and warm off-white. Give it the exquisite graphic clarity of a hand-painted animation cel over a softly airbrushed background, like an elegant midcentury modern short. A silky smooth gradient through the water, with just a few flat soft-edged horizontal slivers of apricot exactly where there is light in the original. Beautifully designed, perfectly clean shapes. Use the original flower's petal shapes with luminous two-tone stepped shading, subtle sharp light and shadow planes on the pads, thin shapes of reflected colour. No outlines, no grain, no brush texture, no photorealism. This is a very thin footer transition. Preserve the quietness and scale. Match the original positions, angles, sizes, values, low contrast and colours one for one. Stay EXACTLY registered to the input, as if you were drawing on tracing paper over it. In particular retain the same four flat notched lily pad silhouettes with the same individual orientations, perspective and overlap in the bottom-left corner, and the same tiny low apricot flower touching the left edge. No extra details. The reflection at 71% width must be the same tiny, low-contrast pale orange horizontal streaks of light with EXACTLY the original extents. No disc, no actual sun, no bright spots. Keep the entirely blank creamy ivory top 55%, dissolving very gradually to the slender band of still water near the bottom, with the exact same dark teal base. Do not enlarge, tilt or move anything. No grass, reeds, land, hills, horizon lines, sky objects, vegetation beyond the original pads and flower, text, signatures or borders.

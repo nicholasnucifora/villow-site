@@ -143,7 +143,7 @@ blocks:
     id: appearance
     heading: Make it comfortable
     image: featureAppearance
-    what: Choose colours and icons, light or dark, reduced motion, greyscale or no thumbnails. These are options to make your own experience comfortable.
+    what: Choose your colours and icons, switch between light and dark themes, or reduce motion.
 
   - type: section
     id: disinformation

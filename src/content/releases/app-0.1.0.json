@@ -1,0 +1,8 @@
+{
+  "product": "app",
+  "version": "0.1.0",
+  "priority": "routine",
+  "date": "2026-09-21",
+  "prerelease": true,
+  "notes": "First alpha for creating a hosted Villow with a new database. Setup checks that the intended owner can finish the installation."
+}

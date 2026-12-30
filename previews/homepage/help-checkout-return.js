@@ -10,12 +10,10 @@ export function mountCheckoutReturn(root, { payment, token, request, reloadFeed 
   const notice = get('[data-checkout-return]'), title = get('[data-checkout-return-title]'), copy = get('[data-checkout-return-copy]');
   const retry = get('[data-checkout-return-retry]');
   let active = false, tries = 0, timer;
-  const manual = 'If you chose to share a message, it will appear here once manually reviewed. It won’t appear immediately after checkout.';
-  const automatic = 'Messages you choose to share usually appear after payment is confirmed. Some wait for a quick review before they appear.';
   if (payment === 'returned' || payment === 'cancelled') {
     notice.hidden = false;
     title.textContent = payment === 'returned' ? 'Thanks for supporting Villow.' : 'Checkout closed.';
-    copy.textContent = payment === 'returned' ? (token ? 'Confirming your contribution…' : manual) : 'You can try again whenever you like.';
+    copy.textContent = payment === 'returned' ? (token ? 'Confirming your contribution…' : 'You can check your Stripe receipt for payment details.') : 'You can try again whenever you like.';
   }
   async function check() {
     if (active || !token) return;
@@ -34,7 +32,7 @@ export function mountCheckoutReturn(root, { payment, token, request, reloadFeed 
       }
     } catch (error) {
       copy.textContent = error.status === 400
-        ? 'This confirmation link has expired. You can still check your Stripe receipt. Any shared message follows your privacy choices and our review process.'
+        ? 'This confirmation link has expired. You can still check your Stripe receipt.'
         : 'We couldn’t check your confirmation just now. Please try again. There’s no need to make another payment.';
       retry.hidden = error.status === 400;
     } finally { active = false; }
@@ -45,16 +43,7 @@ export function mountCheckoutReturn(root, { payment, token, request, reloadFeed 
     if (payment !== 'returned' || !token) return;
     copy.textContent = 'We couldn’t check your confirmation just now. Please try again. There’s no need to make another payment.';
     retry.hidden = false;
-  }, configure(config) {
-    const auto = config.messageReview === 'automatic';
-    for (const note of root.querySelectorAll('[data-review-note]')) note.textContent = auto
-      ? 'Public messages usually appear straight away. Some wait for a quick review.' : 'Public messages appear after review.';
-    const privacy = get('[data-review-privacy]');
-    if (privacy) privacy.textContent = auto
-      ? 'An automatic language check holds some messages for review before publication. Other shared messages appear immediately and may be reviewed or hidden later. A moderator may mask individual words while keeping the rest of your message.'
-      : 'Messages are manually reviewed before they appear publicly.';
-    if (payment === 'returned') {
-      if (token) void check(); else copy.textContent = auto ? automatic : manual;
-    }
+  }, start() {
+    if (payment === 'returned' && token) void check();
   } };
 }

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="504" viewBox="0 0 300 504" preserveAspectRatio="none">
+  <defs>
+    <filter id="near" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.25"/></filter>
+    <filter id="far" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="3.2"/></filter>
+    <g id="oats">
+      <path d="M0 106C-1 61 0 27 13 0M1 56q-9-10-14-17M4 41q13-4 21-14M9 17q-7-4-10-11" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M-12 37q-12 1-9 23 13-8 9-23Zm37-11q-13 3-10 24 13-9 10-24ZM-1 5q-10 1-8 19Q1 19-1 5ZM13 1q0-13 9-20 0 15-9 20Z" fill="currentColor"/>
+    </g>
+    <g id="willow">
+      <path d="M0 0C8 31-2 68-17 104" fill="none" stroke="currentColor" stroke-width="2.1"/>
+      <path d="M2 15C-17 18-22 30-27 48-9 39-1 30 2 15ZM3 26C16 29 23 46 19 63 12 49 4 40 3 26ZM0 44C-15 49-27 68-26 84-20 74-3 60 0 44ZM-4 64C8 69 11 88 6 109 4 94-5 82-4 64ZM-14 96C-29 101-34 124-32 138-25 125-14 111-14 96Z" fill="currentColor"/>
+    </g>
+    <g id="canopy">
+      <path d="M3 0C10 26 9 61-18 102M7 35q13-5 24-4M6 49q-18-4-27-15M-1 71q10-2 23 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M8 26C-13 30-30 17-34 3-13 1 5 8 8 26ZM28 32C20 17 33 0 53-7c4 15-4 33-25 39ZM-17 37C-32 47-49 41-62 25c17-7 35-5 45 12ZM15 75c12-16 33-16 47-8-12 15-35 20-47 8ZM-13 89C-34 87-41 71-42 57c18 3 32 15 29 32ZM-16 97c14 1 25 13 25 32-17-3-26-15-25-32Z" fill="currentColor"/>
+    </g>
+  </defs>
+  <!-- Shadows fall onto the writing surface from outside the crop. -->
+  <svg width="300" height="168" color="#978c68">
+    <g filter="url(#far)" opacity=".48">
+      <use href="#oats" transform="translate(189 112) rotate(-27) scale(.89)"/>
+      <use href="#oats" transform="translate(296 48) rotate(22) scale(1.2)"/>
+    </g>
+    <g filter="url(#near)">
+      <use href="#oats" transform="translate(252 74) rotate(-18)"/>
+      <use href="#oats" transform="translate(279 100) rotate(14) scale(.84)"/>
+      <path d="M257 183q-20-36-51-43 27 0 57 36M238 177q-16-42-44-62 29 12 49 61" fill="currentColor"/>
+    </g>
+  </svg>
+  <svg y="168" width="300" height="168" color="#729174">
+    <g filter="url(#far)" opacity=".5"><use href="#willow" transform="translate(302 -36) rotate(-5) scale(1.55)"/></g>
+    <g filter="url(#near)">
+      <path d="M320-16C279 11 246 7 208 25" fill="none" stroke="currentColor" stroke-width="3"/>
+      <use href="#willow" transform="translate(230 16) rotate(20) scale(.70)"/>
+      <use href="#willow" transform="translate(273 4) rotate(-7) scale(1.02)"/>
+    </g>
+  </svg>
+  <svg y="336" width="300" height="168" color="#7e8e68">
+    <g filter="url(#far)" opacity=".56">
+      <use href="#canopy" transform="translate(258 -49) rotate(53) scale(1.22)"/>
+      <use href="#canopy" transform="translate(337 114) rotate(65) scale(.93)"/>
+    </g>
+    <g filter="url(#near)">
+      <use href="#canopy" transform="translate(303 -20) rotate(34) scale(1.23)"/>
+      <use href="#canopy" transform="translate(331 34) rotate(10) scale(.78)"/>
+    </g>
+  </svg>
+</svg>

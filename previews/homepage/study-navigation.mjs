@@ -13,9 +13,8 @@ function pagePicker(current){
  return `<details class="study-page-picker"><summary>${escape(definition.summary)}</summary><nav class="study-page-options" aria-label="Choose page to preview">${options}</nav></details>`;
 }
 
-export function studyNavigation(current=pageDefinitions.home.selectedPreset){
- if(!homeStudies.some(([key])=>key===current))current=pageDefinitions.home.selectedPreset;
- const choices=homeStudies;
+export function studyNavigation(current=pageDefinitions.home.selectedPreset,choices=homeStudies){
+ if(!choices.some(([key])=>key===current))current=pageDefinitions.home.selectedPreset;
  const links=choices.map(([key,label])=>`<a href="${ports[key]?`http://127.0.0.1:${ports[key]}/${key}.html`:`${key}.html`}" aria-label="Version ${key.toUpperCase()}: ${escape(label)}"${key===current?' aria-current="page"':''}><span class="study-letter">${key.toUpperCase()}</span><span class="preview-tab-name">&nbsp;· ${escape(label)}</span></a>`).join('');
  return `<!-- study-navigation:start --><aside class="preview-rail study-navigation" aria-label="Homepage design previews" data-study-page="home" data-preview="${escape(current)}" data-study-series="focused-story"><div class="study-navigation-row">${pagePicker('home')}<nav class="preview-tabs" aria-label="Choose homepage preview">${links}</nav><span class="preview-rail-status">Local preview</span></div></aside><script type="module" src="study-navigation-scroll.js"></script><script type="module" src="study-page-navigation.js"></script><!-- study-navigation:end -->`;
 }
@@ -37,7 +36,8 @@ export function localizePreviewLinks(html){
   const setup=/\bhref="https:\/\/villow\.app\/download\/?"/.test(anchor);
   const concepts=/\bclass="[^"]*\b(?:rd-concepts-link|xl-concept-link|xl-concepts-link)\b/.test(anchor)||/\bhref="https:\/\/villow\.app\/roadmap#ideas"/.test(anchor);
   if(!setup&&!concepts){
-   if(/aria-label="Version /.test(anchor))return anchor;
+   // Some comparisons deliberately link to a particular design under review.
+   if(/aria-label="Version |\bdata-keep-preset\b/.test(anchor))return anchor;
    return anchor.replace(/\bhref="([^"]+)"/,(original,href)=>{
     const decoded=href.replaceAll('&amp;','&');
     const destination=latestPreviewURL(decoded);

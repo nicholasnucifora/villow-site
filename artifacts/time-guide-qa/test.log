@@ -1,0 +1,107 @@
+✔ previews\homepage\qa\channel-record.test.mjs (141.5553ms)
+✔ previews\homepage\qa\citation-popovers.test.mjs (126.9828ms)
+Concepts tabs: independent selection, keyboard navigation and deep links passed.
+✔ previews\homepage\qa\concepts-ai.test.mjs (322.6901ms)
+✔ Get involved links to Partners and the Contact page owns the form (1.6798ms)
+✔ failed delivery preserves the draft and retry identity; accepted delivery clears it (1.601ms)
+✔ pending sends lock edits and duplicate submissions; invalid fields make no request (0.8648ms)
+Extension demo: recommendation limits, all save modes, duplicate protection, refunds and separate time measurements passed.
+✔ previews\homepage\qa\extension-story-demo.test.mjs (125.2493ms)
+✔ the next card accepts input during its shuffle without stale animation callbacks unlocking another exit (16.2479ms)
+✔ project credit keeps a real accessible link and an inert fallback illustration (1.3658ms)
+✔ pages without the existing project badge are unchanged (0.1946ms)
+✔ every current saved footer keeps one enhancement, separate from the shared menu (15.4147ms)
+✔ empty and single-message feeds stay static without copies or a second row (7.5414ms)
+✔ two distinct rows start immediately and drift in opposite directions (8.7855ms)
+✔ keyboard browsing wraps within its row and Space resumes without visible playback buttons (2.4323ms)
+✔ pointer hovering, dragging and background clicks never pause or reposition the row (1.3735ms)
+✔ vertical touch gestures keep native page scrolling (1.7741ms)
+✔ hover keeps both rows moving; hidden tabs, offscreen rows and pagehide stop their work (3.3585ms)
+✔ reduced motion uses the homepage Preview motion attribute to opt both rows in and out (1.0725ms)
+✔ resizing preserves the selected row record; fewer than four records use one row (1.5401ms)
+✔ six local preview cards yield to genuine records; failed loads never become sample feeds (3.6406ms)
+✔ a slow pre-confirmation feed cannot erase the newly published message (3.1719ms)
+✔ state fixtures are opt-in, and malformed state IDs cannot fall back to live services (5.6039ms)
+✔ the catalog covers real payment, private verification, joining, account and removal outcomes (1.6482ms)
+✔ a frame URL keeps the local origin and discards real credentials and return state (0.3141ms)
+✔ clipped cards open complete plain text, pause both rows and return focus on close (7.7506ms)
+✔ closing a note resumes both rows even with focus restored and the pointer still over them (2.0161ms)
+✔ closing a note respects deliberate pause and reduced-motion preferences (2.458ms)
+✔ anywhere on the card opens the note; Enter opens the selected note (2.5189ms)
+✔ the reader follows the selected card’s paper and clears it for private or small gifts (24.0469ms)
+✔ short and single notes remain readable, with no visible reading caption (0.8784ms)
+✔ visible looping copies open the same note without extra keyboard stops (0.3874ms)
+✔ browsing wraps through only the newest 50 messages (26.7155ms)
+✔ relative dates use the supplied day without inventing payment hours (0.6407ms)
+✔ private samples yield to real messages and cannot fill a public feed (1.2296ms)
+✔ custom amount validity matches server limits without changing entered cents (2.9577ms)
+✔ all card treatments use only the shared AUD amount on each note, including loop copies (6.2309ms)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: setup-hosting-b.js: preset B is preserved
++ actual - expected
+
++ '44bd7d9292c2917fec9a020399bf31cd100be65002f288b2e3bc1f8e02d7d77f'
+- 'e2b9693d43d537151a4262f7b5052eb1efc9dca3d0f2d22995bd45a2bbe932b5'
+
+    at file:///C:/Users/Nebula%20PC/Development/villow-site/previews/homepage/qa/hosting-c.test.mjs:15:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '44bd7d9292c2917fec9a020399bf31cd100be65002f288b2e3bc1f8e02d7d77f',
+  expected: 'e2b9693d43d537151a4262f7b5052eb1efc9dca3d0f2d22995bd45a2bbe932b5',
+  operator: 'strictEqual'
+}
+
+Node.js v22.17.0
+✖ previews\homepage\qa\hosting-c.test.mjs (86.5789ms)
+Hosting D: preserved C, inline help links, grouped FAQs, legacy anchors and collapsed defaults passed.
+✔ previews\homepage\qa\hosting-d.test.mjs (120.9463ms)
+Page previews: native page picker, independent real preset series, local entry points, no-JS links, Escape/outside closing and saved homepage coverage passed.
+✔ previews\homepage\qa\page-preview-navigation.test.mjs (355.2317ms)
+Recommendation surfaces, responsive split geometry, rapid reversal, disclosure lifecycle and reduced motion passed.
+✔ previews\homepage\qa\setup-choice-motion.test.mjs (96.6472ms)
+Setup routing, optional walkthrough, shared app content and desktop/mobile install guides passed.
+✔ previews\homepage\qa\setup-guide.test.mjs (97.9609ms)
+Home frame: delayed readiness, device changes, deduplicated state and trusted message source passed.
+✔ previews\homepage\qa\setup-home-scene.test.mjs (81.6635ms)
+Setup transitions passed: initial fade, rapid cancellation, natural height, resize, reduced motion and fallback.
+✔ previews\homepage\qa\setup-transitions.test.mjs (75.4502ms)
+✔ sharing the page footer preserves comparison cards and their action footers (1.7606ms)
+✔ every saved page has exactly one shared page footer with the right scope (25.7654ms)
+Preview navigation: URL transport, semantic position, fallback, validation, native/keyboard/modified/new-tab activation, rail focus and direct anchors passed.
+✔ previews\homepage\qa\study-navigation-position.test.mjs (75.0097ms)
+✔ Day timelines, activity and group charts agree on minutes watched (1.5186ms)
+✔ The guest tour separates day details, history and the two rolling trends (7.3272ms)
+✔ Group total and Members have a screen for every selection (0.885ms)
+✔ horizontal drag locks after app threshold and suppresses its compatibility click (3.1448ms)
+✔ page scrolling cannot become a swipe after sideways drift (0.3458ms)
+✔ pointercancel restores a held card without committing (0.1839ms)
+✔ lostpointercapture restores a held card without committing (0.1019ms)
+✔ second finger outside the surface cancels and cannot finish the first gesture (0.1409ms)
+✔ resize/page-hide cancellation and stray pointers never commit a gesture (0.128ms)
+✔ card tracking matches the app distance threshold and bounded resistance (0.1774ms)
+✔ stories track both neighbouring slides and reserve fades for idle rotation (12.5576ms)
+✔ homepage studies preserve 34, the in-card actions, attribution and destinations (307.2626ms)
+✔ active pages retain presets, keep navigation local and use existing community destinations (142.471ms)
+✔ only active browser dependencies are packaged, including the shared touch module (307.1439ms)
+✔ the dev server serves styles after a preset is retired without restarting (68.2543ms)
+✔ only the manual setup choice links to the walkthrough (151.8457ms)
+✔ desktop setup resolves every detected store badge in the local build (2.5122ms)
+✔ rendered page resources all resolve inside the local build (623.7949ms)
+✔ normal public builds stop without explicit release approval (42.5879ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 64
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2153.8124
+
+✖ failing tests:
+
+test at previews\homepage\qa\hosting-c.test.mjs:1:1
+✖ previews\homepage\qa\hosting-c.test.mjs (86.5789ms)
+  'test failed'

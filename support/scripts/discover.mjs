@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import Stripe from 'stripe';
-import { API_VERSION, projectConfig, verifiedLink } from '../lib/config.mjs';
+import { API_VERSION, monthlyTiers, projectConfig, verifiedLink } from '../lib/config.mjs';
 const { values } = parseArgs({ options: {
   links: { type: 'string' }, origin: { type: 'string' }, mode: { type: 'string' }, project: { type: 'string', default: 'villow' },
 } });
@@ -12,9 +12,11 @@ try {
   const desired = JSON.parse(await readFile(values.links, 'utf8'));
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: API_VERSION });
   const entries = {};
+  const keys = ['once', ...monthlyTiers.map(amount => `monthly${amount}`)].filter(key => Object.hasOwn(desired, key));
   for await (const link of stripe.paymentLinks.list({ limit: 100 })) {
-    for (const key of ['once', 'monthly5', 'monthly10', 'monthly20']) if (link.url === desired[key]) entries[key] = link.id;
+    for (const key of keys) if (link.url === desired[key]) entries[key] = link.id;
   }
+  for (const key of keys) if (!entries[key]) throw new Error(`Payment Link not found for ${key}.`);
   const project = { origin: values.origin, currency: desired.currency, portal: desired.portal, links: entries };
   const env = { PROJECTS_JSON: JSON.stringify({ [values.project]: project }), STRIPE_MODE: values.mode };
   projectConfig(env, values.project);

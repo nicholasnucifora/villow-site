@@ -1,4 +1,4 @@
-import {readFile,copyFile,stat} from 'node:fs/promises';
+import {readFile,writeFile,stat} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -10,5 +10,7 @@ const html = await readFile(source, 'utf8');
 if (!html.includes('screenshot-extension-story') || !html.includes("connect-src 'none'") || !html.includes('villow:extension-story:selection')) {
  throw new Error('Rebuild the current isolated app screenshot scene before syncing.');
 }
-await copyFile(source,target);
+// The site shows YouTube beside Home on wide screens and above it on phones.
+// Keep the isolated scene's prompt independent of either layout.
+await writeFile(target,html.replace('Add videos from YouTube above to see them here.', 'Pick a video on YouTube to see it here.'));
 console.log(`Synced isolated Villow Home scene (${(await stat(target)).size} bytes).`);

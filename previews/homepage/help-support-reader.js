@@ -1,15 +1,13 @@
 // A full, selectable note outside the moving track. No donor text becomes HTML.
 export function mountSupporterReader(notes, { amountLabel, dateLabel, onChange }) {
   const make = (tag, className) => { const node = document.createElement(tag);node.className = className;return node; };
-  const dialog = make('dialog', 'help-note-reader');
+  const dialog = make('dialog', 'help-note-reader help-note-paper');
   const heading = make('h2', 'help-note-reader-title');heading.id = 'help-note-reader-title';
   const meta = make('p', 'help-note-reader-meta');
   const quote = make('blockquote', 'help-note-reader-text');
-  const close = make('button', 'help-note-reader-close');close.type = 'button';close.textContent = 'Close note';
   dialog.setAttribute('aria-labelledby', heading.id);
-  dialog.append(heading, meta, quote, close);notes.append(dialog);
+  dialog.append(heading, meta, quote);notes.append(dialog);
   const entries = new WeakMap();let returnFocus = null;
-  close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     const box = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
@@ -19,12 +17,15 @@ export function mountSupporterReader(notes, { amountLabel, dateLabel, onChange }
     const entry = entries.get(item);
     if (!entry || item.dataset.readable !== 'true') return false;
     const { record } = entry;
+    if (item.dataset.artBand) dialog.dataset.artBand = item.dataset.artBand;
+    else delete dialog.dataset.artBand;
     heading.textContent = `A note from ${record.displayName || 'Anonymous'}`;
     meta.textContent = [record.previewSample ? 'Sample' : '', amountLabel(record), dateLabel(record.date)].filter(Boolean).join(' · ');
     meta.hidden = !meta.textContent;
     quote.textContent = record.message || '';
     returnFocus = viewport;
     if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
     onChange(true);return true;
   }
   return {

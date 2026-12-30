@@ -225,7 +225,7 @@
 /* At the top the header belongs to the normal page flow; it floats only on return. */
 .version-n-story .n-header-slot{height:78px}
 .version-n-story .n-header-slot .i-header{position:relative;top:auto}
-.version-n-story .n-header-slot .i-header.n-header-floating{position:fixed;top:0;left:0}
+.version-n-story .n-header-slot .i-header.n-header-floating:not([data-site-directory]){position:fixed;top:0;left:0}
 @media(max-width:650px){.version-n-story .n-header-slot{height:66px}}
 /* Alex faces right in both the room and the viewing examples. */
 .version-n-story .n-person-alex,.version-n-story .m-shared-legend .m-avatar-alex,.version-n-story .it-avatar.m-alex-photo{transform:scaleX(-1)}

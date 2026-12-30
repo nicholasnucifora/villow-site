@@ -245,15 +245,30 @@ export function mountExtensionStoryDemo(host, options = {}) {
   if (options.includeStory) {
     const body = node('div', 'villow-demo__body'), sidebar = node('div', 'villow-demo__sidebar');
     sidebar.setAttribute('aria-hidden', 'true');
-    for (const [label, path] of [
-      ['Home', 'M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3Z'],
-      ['Shorts', 'm16.5 3-10 5.8a3 3 0 0 0 0 5.2l2 1.1-2 1.2a3 3 0 0 0 3 5.2l10-5.8a3 3 0 0 0 0-5.2l-2-1.1 2-1.2a3 3 0 0 0-3-5.2ZM10 9l5 3-5 3Z'],
-      ['Subscriptions', 'M7 3h10M5 6h14M3 9h18v12H3ZM10 12l5 3-5 3Z'],
+    for (const [label, fill, outline] of [
+      ['Home', 'M12 2.7 2.5 10.2v10.3A1.5 1.5 0 0 0 4 22h5.5v-7h5v7H20a1.5 1.5 0 0 0 1.5-1.5V10.2Z'],
+      ['Shorts', 'M10 8.9v6.2l5.5-3.1Z',
+        'M14.7 2.76 5.9 7.85a3.4 3.4 0 0 0 0 5.89l1.34.77-1.34.77a3.4 3.4 0 0 0 3.4 5.89l8.8-5.08a3.4 3.4 0 0 0 0-5.89l-1.34-.77 1.34-.78a3.4 3.4 0 0 0-3.4-5.89Z'],
+      ['Subscriptions', 'M10 11.9v6.2l5.5-3.1Z',
+        'M7 3.5h10M5 6.25h14M4.5 9h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z'],
     ]) {
       const item = node('div', 'villow-demo__nav-item');
       const icon = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('fill', 'none'); icon.setAttribute('stroke', 'currentColor'); icon.setAttribute('stroke-width', '1.5'); icon.setAttribute('stroke-linejoin', 'round');
-      const shape = doc.createElementNS(icon.namespaceURI, 'path'); shape.setAttribute('d', path); icon.append(shape);
+      icon.setAttribute('viewBox', '0 0 24 24');
+      if (outline) {
+        const shape = doc.createElementNS(icon.namespaceURI, 'path');
+        shape.setAttribute('d', outline);
+        shape.setAttribute('fill', 'none');
+        shape.setAttribute('stroke', 'currentColor');
+        shape.setAttribute('stroke-width', '1.5');
+        shape.setAttribute('stroke-linejoin', 'round');
+        shape.setAttribute('stroke-linecap', 'round');
+        icon.append(shape);
+      }
+      const glyph = doc.createElementNS(icon.namespaceURI, 'path');
+      glyph.setAttribute('d', fill);
+      glyph.setAttribute('fill', 'currentColor');
+      icon.append(glyph);
       item.append(icon, node('span', '', label)); sidebar.append(item);
     }
     body.append(sidebar, stages); shell.append(body);

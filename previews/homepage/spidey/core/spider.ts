@@ -119,7 +119,9 @@ export function createSpider(
     pinned = false,
     ambientMotion = true,
     showFavicon = config.look.showFavicon,
+    useDarkOutline = true,
     isActive = () => true,
+    origin = () => ({ x: window.scrollX, y: window.scrollY }),
   }: {
     cursor?: boolean;
     grip?: () => Point | null;
@@ -130,7 +132,11 @@ export function createSpider(
     /** Allow this recipient to stay still while keeping gradual pupil tracking. */
     ambientMotion?: boolean;
     showFavicon?: boolean;
+    /** Enable the automatic outline on surfaces that follow the OS theme. */
+    useDarkOutline?: boolean;
     isActive?: () => boolean;
+    /** Document position of the canvas and its grab target. */
+    origin?: () => { x: number; y: number };
   } = {},
 ) {
   const svg = new DOMParser().parseFromString(spiderSource, "image/svg+xml").documentElement;
@@ -660,7 +666,6 @@ export function createSpider(
   /** Seconds it's been settled, how far it's eased onto the pixel grid (0–1), and the string's matching nudge (px). */
   let stillFor = 0;
   let snap = 0;
-  let stringShift = 0;
   const neutralPull = new DOMMatrix();
   /** What hats and dangly clothes wobble by (rad), and how fast. */
   let swing = 0;
@@ -687,8 +692,14 @@ export function createSpider(
     /** Stops following the cursor, for a spider that's gone for good. */
     dispose: () => events.abort(),
 
-    /** Sideways nudge (CSS px) that lines the string up with the pixel grid while the spider is snapped. */
-    stringShift: () => stringShift,
+    /** Where the painted thread joins the transformed body in document pixels. */
+    tetherContact() {
+      if (!pose) return;
+      // The physical tail is near the crown. End the drawn silk inside the
+      // same transformed silhouette so stretch, squash and pixel snap stay joined.
+      const crown = new DOMPoint(bodyCenter[0], bodyCenter[1] - bodyShape.size[1] * 0.40);
+      return pose.art.multiply(pose.torso).transformPoint(crown);
+    },
 
     /** The middle of the body in document px, or null before the first frame. */
     center(): Vec | null {
@@ -861,15 +872,14 @@ export function createSpider(
         .rotate((tilt * (1 - snap) + animation.tilt) / DEG)
         .scale(kx, ky)
         .translate(-attach[0], -attach[1]);
-      stringShift = 0;
       if (snap > 0) {
         // Line the string's edges up with pixel columns and the body's top edge with a pixel row
         // (the body's height is whole pixels, so the bottom edge lines up too).
         const left = (tail.x - window.scrollX) * pixelRatio - stringDeviceWidth(a, pixelRatio) / 2;
         const top = art.multiply(torso).transformPoint(new DOMPoint(bodyCenter[0], bodyCenter[1] - bodyShape.size[1] / 2));
         const row = (top.y - window.scrollY) * pixelRatio;
-        stringShift = ((Math.round(left) - left) / pixelRatio) * snap;
-        art = new DOMMatrix().translate(stringShift, ((Math.round(row) - row) / pixelRatio) * snap).multiply(art);
+        const snapX = ((Math.round(left) - left) / pixelRatio) * snap;
+        art = new DOMMatrix().translate(snapX, ((Math.round(row) - row) / pixelRatio) * snap).multiply(art);
       }
       const box = new DOMMatrix()
         .translate(tail.x, tail.y)
@@ -894,9 +904,10 @@ export function createSpider(
       if (!fav) lookAround(dt, art.multiply(torso).multiply(facePose));
       pose = { art, box, width, height, artPerPx: 1 / kx, outline, torso, face: facePose };
 
-      const sx = window.scrollX;
-      const sy = window.scrollY;
-      if (!pinned) bob.style.transform = `translate(${tail.x - sx}px, ${tail.y - sy}px) translate(${-px}%, ${-py}%) rotate(${tilt + animation.tilt}rad)`;
+      if (!pinned) {
+        const { x, y } = origin();
+        bob.style.transform = `translate(${tail.x - x}px, ${tail.y - y}px) translate(${-px}%, ${-py}%) rotate(${tilt + animation.tilt}rad)`;
+      }
     },
 
     /** Draws the spider with the renderer's context (already mapping document px to the canvas). */
@@ -927,7 +938,7 @@ export function createSpider(
 
       // Outline: the whole silhouette, filled and stroked, behind everything. Clothes that stick
       // out past the spider are part of the silhouette too.
-      if (outline > 0 && (c.outlineMode === "always" || (c.outlineMode === "dark" && dark.matches))) {
+      if (outline > 0 && (c.outlineMode === "always" || (c.outlineMode === "dark" && useDarkOutline && dark.matches))) {
         const edge: Pen = { mode: "edge", outline: c.outline, width: outline * 2 };
         inTorso(() => dressBack(ctx, fit, look, edge));
         ctx.fillStyle = ctx.strokeStyle = c.outline;

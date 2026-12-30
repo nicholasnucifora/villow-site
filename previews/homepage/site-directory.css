@@ -1,6 +1,16 @@
 /* Shared preview menu: a persistent wordmark above two crossfading views. */
 .preview-site-header.site-directory-header{--directory-gutter:max(20px,calc((100% - 1090px)/2));--directory-control-width:44px;--directory-control-gap:12px;position:relative;z-index:20;display:block;padding:0 var(--directory-gutter)}
 .n-header-slot:has(>.site-directory-header){height:78px}
+.preview-site-header.site-directory-header.n-header-floating{
+ position:fixed;
+ top:var(--navigation-rail-height,0px);
+ left:0;
+ background:#f9faf4;
+ box-shadow:0 3px 16px #2c4b3210;
+ transition:transform .24s ease,box-shadow .24s ease;
+}
+.preview-site-header.site-directory-header.n-header-hidden{transform:translateY(-110%);pointer-events:none}
+.preview-site-header.site-directory-header:focus-within{transform:none;pointer-events:auto}
 .site-directory-header>.preview-site-brand{position:absolute;top:21px;left:var(--directory-gutter);z-index:3}
 .site-directory-header>.preview-site-brand img{width:32px;height:36px;object-fit:contain}
 .site-directory-standard{--directory-transition:opacity .18s ease .1s,visibility 0s;display:flex;align-items:center;justify-content:flex-end;height:100%;padding-right:calc(var(--directory-control-width) + var(--directory-control-gap));opacity:1;visibility:visible;transition:var(--directory-transition)}
@@ -36,7 +46,8 @@
 .site-directory-panel a:focus-visible{outline:2px solid #5d8b6d;outline-offset:4px;border-radius:2px}
 @media(max-width:850px){
  .site-directory-content{grid-template-columns:1fr;gap:25px;padding-top:90px}
- .site-directory-panel .n-footer-project{display:none}
+ .site-directory-panel .n-footer-project{order:1;padding:0;max-width:none}
+ .site-directory-panel .n-footer-project p{display:none}
  .site-directory-panel .n-footer-nav{padding:0}
 }
 @media(max-width:700px){
@@ -67,6 +78,7 @@
  .preview-site-header.site-directory-header{--directory-gutter:12px}
 }
 @media(prefers-reduced-motion:reduce){
+ .preview-site-header.site-directory-header.n-header-floating{transition:none}
  body:not([data-r-preview-motion]) .site-directory-standard,
  body:not([data-r-preview-motion]) .site-directory-panel,
  body:not([data-r-preview-motion]) .site-directory-toggle,
@@ -77,3 +89,6 @@
  body[data-r-preview-motion] .site-directory-toggle path{transition:transform .24s ease!important}
 }
 @media print{.site-directory-panel,.site-directory-toggle{display:none}.site-directory-standard{opacity:1;visibility:visible}}
+@media print{
+ .preview-site-header.site-directory-header.n-header-floating{position:relative;top:auto;transform:none;box-shadow:none}
+}

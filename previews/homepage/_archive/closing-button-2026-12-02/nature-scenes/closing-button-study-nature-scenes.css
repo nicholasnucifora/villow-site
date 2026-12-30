@@ -1,0 +1,74 @@
+/* Archived 2 December 2026: round 12 of the closing button study, as it was
+   used in closing-button-study.css. Its drawings sit beside this file. */
+
+/* ---------------------------------------------------------------------------
+   2 December 2026, round 12 — one piece of nature, drawn with very little.
+
+   Round 11 put flowers all over the button and every look was "way too
+   busy". The owner wants genuinely different subjects (the sun, a hill,
+   mountains, plants, trees, waves, sand) and far less going on: "Less is
+   more." Wildflower II's colour stays, and so does the idea that the drawing
+   runs under the words rather than leaving them on a plain patch.
+
+   So each look is one subject in two or three large, quiet shapes, every one
+   a tint a little lighter than the apricot, drawn across the whole button.
+   Nothing is faded or haloed: the shapes are pale and plain enough that the
+   dark lettering stays the strongest thing on the button. And no edge runs
+   through a letter: whatever passes under the words stays below them.
+   --------------------------------------------------------------------------- */
+
+.closing-button:is(
+  [data-look="sun"], [data-look="hill"], [data-look="mountains"],
+  [data-look="waves"], [data-look="dunes"], [data-look="trees"],
+  [data-look="leaves"], [data-look="clouds"], [data-look="blossom"]) {
+  width:min(100%, 340px);
+  min-height:64px;
+  padding:14px 34px 10px;
+  --closing-button-shape:100px;
+}
+
+/* The drawing is 340 x 64; on a narrower button it is cut equally from both
+   ends rather than squeezed. */
+.closing-button:is(
+  [data-look="sun"], [data-look="hill"], [data-look="mountains"],
+  [data-look="waves"], [data-look="dunes"], [data-look="trees"],
+  [data-look="leaves"], [data-look="clouds"], [data-look="blossom"]) .closing-button-art {
+  display:block;
+  border-radius:inherit;
+  overflow:hidden;
+  background:var(--cb-pattern) center / cover no-repeat;
+}
+
+/* Sun — a low sun going down behind the foot of the button, just past the
+   words, with its glow. */
+.closing-button[data-look="sun"] { --cb-pattern:url("assets/closing-button/sun.svg"); }
+
+/* Hill — one long hill, low under the words and rising past them to a rounded
+   top with a single tree. */
+.closing-button[data-look="hill"] { --cb-pattern:url("assets/closing-button/hill.svg"); }
+
+/* Mountains — a peak with snow at each end, joined by a low ridge that passes
+   under the words. */
+.closing-button[data-look="mountains"] { --cb-pattern:url("assets/closing-button/mountains.svg"); }
+
+/* Waves — one wave breaking at the left end, curling over towards the words,
+   with the sea running on beneath them. */
+.closing-button[data-look="waves"] { --cb-pattern:url("assets/closing-button/waves.svg"); }
+
+/* Dunes — two dunes, each a long sunlit slope up to a sharp crest with the
+   steep side beyond it in shade. */
+.closing-button[data-look="dunes"] { --cb-pattern:url("assets/closing-button/dunes.svg"); }
+
+/* Trees — one tree at the left end and two together at the right. */
+.closing-button[data-look="trees"] { --cb-pattern:url("assets/closing-button/trees.svg"); }
+
+/* Leaves — two broad leaves on their stalks, growing up at each end. */
+.closing-button[data-look="leaves"] { --cb-pattern:url("assets/closing-button/leaves.svg"); }
+
+/* Clouds — three soft clouds drifting across, flat underneath. */
+.closing-button[data-look="clouds"] { --cb-pattern:url("assets/closing-button/clouds.svg"); }
+
+/* Blossom — round 10's blossom with almost all of it taken away: four flowers
+   and two loose petals. */
+.closing-button[data-look="blossom"] { --cb-pattern:url("assets/closing-button/blossom.svg"); }
+

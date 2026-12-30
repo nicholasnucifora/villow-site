@@ -1,0 +1,88 @@
+/* The closing call to action, "Set up your feed": Wildflower III, which the
+   owner chose on 2 December 2026 at the end of a fifteen-round study ("lets
+   just go forward with wildflower III"). The other designs and the owner's
+   reasons are private source in _archive/closing-button-2026-12-02/.
+
+   An apricot pill at the size the owner called perfect, with a small
+   four-petal flower over its top-right corner that turns on hover. */
+.closing-button {
+  position:relative;
+  isolation:isolate;
+  display:inline-grid;
+  place-items:center;
+  width:min(100%, 258px);
+  min-height:64px;
+  box-sizing:border-box;
+  padding:13px 30px;
+  border-radius:34px 30px 30px 35px;
+  /* The app's Tree Sunset apricot, on a 3px lip so it reads as soft rather
+     than raised. Rest and hover have the same number of shadows so one eases
+     into the other. */
+  background:linear-gradient(110deg, #ffb37f, #ffcda0 64%, #ffb47f);
+  box-shadow:0 3px 0 #eb9d69, 0 9px 20px #df8f6230, 0 0 0 #ffc18c00;
+  color:#4a2b1b;
+  font:800 clamp(18px, 2.05vw, 20px)/1.2 'Navigation Nunito', system-ui, sans-serif;
+  letter-spacing:-.02em;
+  text-decoration:none;
+  text-wrap:balance;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+.closing-button-label { position:relative; }
+
+/* The flower: four pale-yellow petals round a raspberry middle. */
+.closing-button::before {
+  content:"";
+  position:absolute;
+  inset:-11px -8px auto auto;
+  width:35px;
+  aspect-ratio:1;
+  background:
+    radial-gradient(circle at center, #a44559 0 10%, transparent 13%),
+    radial-gradient(ellipse at 50% 24%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 77% 50%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 50% 77%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 24% 50%, #ffe19b 0 18%, transparent 21%);
+  transform:rotate(-16deg);
+  pointer-events:none;
+  transition:transform 260ms cubic-bezier(.2, .7, .3, 1);
+}
+
+/* The button keeps the room it had through the study, so it sits where the
+   owner chose it. */
+.hc-actions:has(.closing-button) { min-height:150px; }
+
+/* Hover glows a little warmer and turns the flower. It applies with or
+   without motion; on a device that asks for less motion it arrives at once. */
+@media (hover:hover) {
+  .closing-button:hover {
+    box-shadow:0 3px 0 #eb9d69, 0 11px 24px #f0aa7866, 0 0 22px #ffc18c99;
+    filter:brightness(1.04) saturate(1.06);
+  }
+  .closing-button:hover::before { transform:rotate(30deg) scale(1.12); }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  @media (hover:hover) {
+    .closing-button:hover { transform:translateY(-2px); }
+  }
+  .closing-button:active { transform:translateY(2px); }
+}
+
+/* `i.css` turns every transition off on a reduced-motion device. The design
+   rail's Preview motion hands this button's timing back for review, as it
+   does for the rest of the page. */
+@media (prefers-reduced-motion:reduce) {
+  [data-r-preview-motion] .closing-button { transition:transform 160ms ease, filter 160ms ease, box-shadow 160ms ease !important; }
+  [data-r-preview-motion] .closing-button::before { transition:transform 260ms cubic-bezier(.2, .7, .3, 1) !important; }
+  @media (hover:hover) {
+    [data-r-preview-motion] .closing-button:hover { transform:translateY(-2px); }
+  }
+  [data-r-preview-motion] .closing-button:active { transform:translateY(2px); }
+}
+
+.closing-button:focus-visible { outline:3px solid #63846b; outline-offset:6px; }
+
+@media (forced-colors:active) {
+  .closing-button { border:1px solid LinkText; }
+}

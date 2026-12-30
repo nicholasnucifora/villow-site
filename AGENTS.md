@@ -85,6 +85,11 @@
   C remains default; new D Quotations, E Folded notes and F Conversation compare
   borderless card treatments with the same equal heights and interaction. Earlier
   layout experiments stay archived. These new comparisons remain local only.
+- On 26 November the owner selected J / Honey light for supporter notes on the
+  local Get involved and Support pages. Compact cards and their full-note readers
+  share the same leaf shadows and paper colours for public AUD amounts of $50,
+  $100 and $250 or more. Smaller or undisclosed amounts use plain cards.
+  Earlier colour comparisons are archived and their links open Honey light.
 - The owner requested removing the final "These controls are possible." CTA from
   the Questions/FAQ page, leaving its questions and answers intact.
 - The owner confirmed the admin password is in their password manager. The
@@ -99,6 +104,34 @@
 - This redesign must remain private until the owner explicitly asks to publish it. Do not push, deploy, upload a public preview, or remove/bypass the public release guard without that instruction. Local changes and `npm run build:local` are authorised.
 - `npm run dev` serves the integrated site on loopback port 4411. Android testing uses ADB reverse over USB, not a public tunnel or LAN listener.
 - Reuse existing `site.config.yaml` destinations and existing policy content. Terms is unset and the live `/terms` returned 404 on 14 November 2026; do not invent a policy.
+- On 20 November 2026 the owner asked to see preset ideas for the hero "Get
+  started" button. On 21 November they chose the disc lift — the mint disc
+  brightening alongside the darkening the pill already does — and asked for it
+  WITHOUT a transition, because instant felt right and eased felt laggy. That is
+  now the button's own hover in `previews/homepage/i.css`, not a preset.
+- **The button is settled and the study is closed.** On 21 November the owner
+  chose the current button and asked for every alternative to be removed, so
+  `cta-presets.css`, `cta-presets.js` and their hooks are deleted and the
+  preview rail is back to the page picker and preset tabs alone. Nine rejected
+  rounds remain as private source in
+  `previews/homepage/_archive/cta-2026-11-20/` and must not be reintroduced.
+- Do not add arrow movement or a hover animation to this button again without
+  being asked. The reason nine rounds failed: hover is incidental, so a staged
+  sequence reads as the interface performing at you no matter how it is timed.
+  An instant state change or a 2–3px transition that reverses on leave were the
+  only shapes not rejected on principle. See `previews/homepage/AGENTS.md`.
+- The presets sit behind the preview rail's stepper and All ideas gallery, which
+  plays each pass on hover and together with Play all; the page is unchanged
+  until one is chosen. Comparison only — no preset is selected, and this does not
+  release the redesign.
+- On 2 December 2026 the owner settled the homepage closing button ("Set up
+  your feed") on Wildflower III after a fifteen-round local study and asked
+  for every other preset to be removed. It is now the button's own style in
+  `previews/homepage/closing-button.css`; the preset picker and all
+  alternatives are gone from the page, and the rounds remain private source
+  in `previews/homepage/_archive/closing-button-2026-12-02/`. Do not
+  reintroduce them or decorate the button without being asked. This does not
+  release the redesign.
 - `previews/homepage/` remains the shared source of the current design. Its more recent user-approved migration takes precedence over historical instructions in its AGENTS.md restricting edits to previews only. Preserve active presets and artwork.
 
 ## Terms research authorised 14 November 2026

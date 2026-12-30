@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="504" viewBox="0 0 300 504" preserveAspectRatio="none">
+  <defs>
+    <!-- The repeating units continue beyond the trim, like a cut sheet of patterned paper. -->
+    <pattern id="turns" width="54" height="54" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path d="M0 0h27a27 27 0 0 1-27 27z M54 54H27a27 27 0 0 1 27-27z" fill="#84967b"/>
+      <path d="M27 0h27v27A27 27 0 0 1 27 0z" fill="#a9b69b"/>
+    </pattern>
+    <pattern id="shuttle" width="62" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-19)">
+      <path d="M-16 20 0 7l16 13L0 33z M46 20 62 7l16 13-16 13z M15 0l16-13L47 0 31 13z M15 40l16-13 16 13-16 13z" fill="#ab9976"/>
+      <path d="M-8 20 0 14l8 6-8 6z M54 20l8-6 8 6-8 6z M23 0l8-6 8 6-8 6z M23 40l8-6 8 6-8 6z" fill="#f2ebdd"/>
+    </pattern>
+    <path id="bend" d="M0 20a20 20 0 0 0 20-20 M40 20a20 20 0 0 0-20 20" fill="none" stroke="#899d85" stroke-width="3.5"/>
+    <pattern id="links" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <use href="#bend"/>
+      <use href="#bend" transform="translate(80 0) rotate(90)"/>
+      <use href="#bend" transform="translate(40 40) rotate(90)"/>
+      <use href="#bend" transform="translate(80 40) rotate(90)"/>
+    </pattern>
+  </defs>
+  <rect width="300" height="168" fill="url(#turns)"/>
+  <rect y="168" width="300" height="168" fill="url(#shuttle)"/>
+  <rect y="336" width="300" height="168" fill="url(#links)"/>
+</svg>

@@ -18,7 +18,7 @@ export const pages = Object.entries(pageFiles).map(([file, text]) => {
 });
 
 /** Dedicated routes rather than YAML content pages. */
-export const publicPaths = ["/extension-privacy"];
+export const publicPaths = ["/extension-privacy", "/releases"];
 
 export const knownPaths = new Set([...pages.map((p) => p.path), ...publicPaths, ...Object.values(siteRoutes)]);
 

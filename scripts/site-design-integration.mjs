@@ -2,6 +2,7 @@ import {readFile, stat, mkdir, writeFile} from 'node:fs/promises';
 import {resolve, dirname, extname, relative, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {designRoot, designPages, designFileRoutes} from '../src/lib/site-design.mjs';
+import {DEMO_VIDEOS} from '../previews/homepage/assets/extension-story-demo/extension-story-demo.js';
 
 const root = fileURLToPath(designRoot);
 const textTypes = new Set(['.html', '.css', '.js', '.svg']);
@@ -10,9 +11,10 @@ const shellAssets = ['secondary-preview.css','study-navigation.css','preview-hea
 
 // Only ship dependencies of active pages, never the private historical studies,
 // renderers, source policies, screenshots, test files or project metadata.
-export async function collectDesignAssets() {
+export async function collectDesignAssets(pages = designPages) {
   const assets = new Set(), scanned = new Set();
-  const queue = [...designPages.map(page => page.file), ...shellAssets];
+  const pageFiles = new Set(pages.map(page => page.file));
+  const queue = [...pageFiles, ...shellAssets, ...pages.flatMap(page => page.assets || [])];
   function enqueue(value, parent, isImport = false) {
     if (!value || /^(?:[a-z][a-z\d+.-]*:|#|\/)/i.test(value)) return;
     const clean = value.split(/[?#]/)[0].trim();
@@ -31,7 +33,11 @@ export async function collectDesignAssets() {
     scanned.add(name);
     const file = new URL(name, designRoot);
     if (!(await stat(file)).isFile()) throw new Error(`Missing design asset: ${name}`);
-    if (!designPages.some(page => page.file === name)) assets.add(name);
+    if (!pageFiles.has(name)) assets.add(name);
+    if (name === 'setup-interactive-story-b.js') {
+      // The shared controller constructs these image URLs from its video catalogue.
+      for (const {thumbnail} of DEMO_VIDEOS) enqueue(`images/extension-story/${thumbnail}`, name);
+    }
     if (!textTypes.has(extname(name))) continue;
     const source = await readFile(file, 'utf8');
     if (['.html','.svg'].includes(extname(name))) {
@@ -41,7 +47,7 @@ export async function collectDesignAssets() {
     for (const match of source.matchAll(/url\(\s*["']?([^\s)"']+)["']?\s*\)/g)) enqueue(match[1], name);
     if (extname(name) === '.js') {
       for (const match of source.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)["']([^"']+)["']/g)) enqueue(match[1], name, true);
-      for (const match of source.matchAll(/["'`]((?:\.\.?\/|assets\/|illustration-studies\/)[^"'`\s]+\.(?:html|webp|png|jpe?g|svg|ttf|woff2?|mp4|webm))["'`]/g)) enqueue(match[1], name);
+      for (const match of source.matchAll(/["'`]((?:\.\.?\/|assets\/|illustration-studies\/)[^"'`\s?#]+\.(?:html|webp|png|jpe?g|svg|ttf|woff2?|mp4|webm))(?=["'`?#])/g)) enqueue(match[1], name);
     }
   }
   return assets;
@@ -55,11 +61,20 @@ async function assetContent(name) {
 }
 
 export default function siteDesignIntegration() {
-  let assetsPromise;
-  const assets = () => assetsPromise ||= collectDesignAssets();
   return {name:'villow-current-design', hooks:{
     'astro:server:setup': ({server}) => {
-      let moderationPreview;
+      let cachedPages, assetsPromise;
+      function assetsFor(pages) {
+        if (!assetsPromise || cachedPages !== pages) {
+          cachedPages = pages;
+          const scan = collectDesignAssets(pages);
+          assetsPromise = scan;
+          // A request can arrive between rendering a new preset and writing its files.
+          scan.catch(() => { if (assetsPromise === scan) assetsPromise = undefined; });
+        }
+        return assetsPromise;
+      }
+      let moderationPreview, stripeSandbox;
       // Isolated fixture review on the existing local site. Never included in
       // the static build or connected to production records/credentials.
       server.middlewares.use(async (req, res, next) => {
@@ -68,6 +83,13 @@ export default function siteDesignIntegration() {
         try {
           moderationPreview ||= import('../support/test/moderation-preview.mjs').then(module => module.createModerationPreview());
           await (await moderationPreview)(req, res);
+        } catch (error) { next(error); }
+      });
+      server.middlewares.use(async (req, res, next) => {
+        if (!new URL(req.url, 'http://localhost').pathname.startsWith('/__support-sandbox/')) return next();
+        try {
+          stripeSandbox ||= import('../support/test/stripe-sandbox.mjs').then(module => module.createStripeSandbox());
+          await (await stripeSandbox)(req, res);
         } catch (error) { next(error); }
       });
       server.watcher.add(root);
@@ -83,11 +105,16 @@ export default function siteDesignIntegration() {
       server.middlewares.use(async (req, res, next) => {
         try {
           const url = new URL(req.url, 'http://localhost');
-          const alias = designFileRoutes[url.pathname.slice(1)];
+          const isAsset = url.pathname.startsWith('/_design/');
+          if (!isAsset && !url.pathname.endsWith('.html')) return next();
+          // Astro loads this integration once. Read routes through the same hot-reloaded
+          // module graph as the page so a retired preset cannot break shared assets.
+          const design = await server.environments.ssr.runner.import('/src/lib/site-design.mjs');
+          const alias = design.designFileRoutes[url.pathname.slice(1)];
           if (alias) {res.writeHead(302, {Location:alias + url.search, 'Cache-Control':'no-store'}); res.end(); return;}
-          if (!url.pathname.startsWith('/_design/')) return next();
+          if (!isAsset) return next();
           const name = decodeURIComponent(url.pathname.slice('/_design/'.length));
-          if (!(await assets()).has(name)) {res.writeHead(404); res.end('Not found'); return;}
+          if (!(await assetsFor(design.designPages)).has(name)) {res.writeHead(404); res.end('Not found'); return;}
           res.writeHead(200, {'Content-Type':types[extname(name)], 'Cache-Control':'no-store', 'X-Robots-Tag':'noindex, nofollow'});
           res.end(await assetContent(name));
         } catch (error) {next(error);}
@@ -101,7 +128,7 @@ export default function siteDesignIntegration() {
       }
       const redirects = Object.entries(designFileRoutes).map(([file, path]) => `/${file} ${path} 302`).join('\n');
       await writeFile(new URL('_redirects', dir), redirects + '\n');
-      await writeFile(new URL('_headers', dir), '/*\n  X-Robots-Tag: noindex, nofollow\n');
+      await writeFile(new URL('_headers', dir), '/*\n  X-Robots-Tag: noindex, nofollow\n/releases/v1.json\n  Cache-Control: public, max-age=300, must-revalidate\n');
     },
   }};
 }

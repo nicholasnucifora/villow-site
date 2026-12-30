@@ -1,0 +1,466 @@
+.closing-button {
+  position:relative;
+  isolation:isolate;
+  display:inline-grid;
+  place-items:center;
+  width:min(100%, 244px);
+  min-height:66px;
+  box-sizing:border-box;
+  padding:12px 26px;
+  border-radius:var(--closing-button-shape, 33px 33px 18px 18px);
+  background:var(--closing-button-face, linear-gradient(170deg, #ffdcac, #efb184 80%));
+  box-shadow:var(--closing-button-shadow, 0 4px 0 #ce9069, 0 11px 21px #a363422f);
+  color:var(--closing-button-ink, #503927);
+  font:700 clamp(18px, 2.1vw, 21px)/1.2 system-ui,sans-serif;
+  letter-spacing:-.035em;
+  text-decoration:none;
+  text-wrap:balance;
+  -webkit-tap-highlight-color:transparent;
+
+  /* The page's own type. */
+  --cb-type:'Navigation Nunito', system-ui, sans-serif;
+
+  /* Amber, and the site's own deep green as ink. Nothing in this palette is
+     red, and nothing in it implies depth. */
+  --cb-amber:#ffa51f;
+  --cb-amber-lit:#ffb84a;
+  --cb-honey:#ffd98a;
+  --cb-ink:#193e43;
+  --cb-cream:#fbfaf3;
+
+  /* Each design names its own timing here rather than in a transition
+     declaration, so the preview opt-in further down can hand the same timing
+     back on a reduced-motion device without repeating any of it. */
+  --cb-face-timing:transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+  transition:var(--cb-face-timing);
+}
+
+.hc-actions:has(.closing-button) { min-height:150px; }
+
+/* Each design uses the same link and a fixed stage, while its artwork can move
+   independently of the hit area and accessible label. */
+.closing-button-label { position:relative; }
+.closing-button::before,
+.closing-button::after { position:absolute; pointer-events:none; }
+
+.closing-button::before,
+.closing-button::after,
+.closing-button-label {
+  --cb-gesture:transform 260ms cubic-bezier(.2,.7,.3,1);
+  transition:var(--cb-gesture);
+}
+
+/* A sweeping fill cannot be done with one run of lettering: for as long as the
+   edge is crossing the word, part of it sits on each colour, and whichever
+   single colour it is, some of it disappears. So the designs that sweep carry a
+   second layer holding the new fill AND the lettering in the new colour, and
+   reveal the two together with one clip. The copy is hidden from assistive
+   software; the real label never moves or changes. */
+.closing-button-sweep { display:none; }
+.closing-button:is(
+  [data-look="wipe"], [data-look="split"], [data-look="swallow"],
+  [data-look="lens"], [data-look="rise"]) .closing-button-sweep {
+  display:grid;
+  position:absolute;
+  inset:0;
+  align-items:center;
+  justify-items:inherit;
+  padding:inherit;
+  text-align:inherit;
+  background:var(--cb-ink);
+  color:var(--cb-amber-lit);
+  -webkit-user-select:none;
+  user-select:none;
+  clip-path:var(--cb-sweep-from);
+  transition:clip-path var(--cb-sweep-timing);
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-r-preview-motion] .closing-button .closing-button-sweep {
+    transition:clip-path var(--cb-sweep-timing) !important;
+  }
+}
+@media (hover:hover) {
+  .closing-button:hover .closing-button-sweep { clip-path:var(--cb-sweep-to); }
+}
+
+/* ---------------------------------------------------------------------------
+   The original two, kept only as a before. Both are raised and peach; the set
+   below is the actual direction.
+   Apricot Glaze is the base rule above.
+   --------------------------------------------------------------------------- */
+
+.closing-button[data-look="wildflower"] {
+  --closing-button-shape:36px 31px 31px 37px;
+  --closing-button-face:linear-gradient(110deg, #faad95, #ffcdb6 64%, #f9ab92);
+  --closing-button-shadow:0 5px 0 #b96558, 0 12px 23px #b85d4d48;
+  --closing-button-ink:#5d302b;
+}
+.closing-button[data-look="wildflower"]::before {
+  content:"";
+  width:35px;
+  aspect-ratio:1;
+  inset:-10px -7px auto auto;
+  background:
+    radial-gradient(circle at center, #a44559 0 10%, transparent 13%),
+    radial-gradient(ellipse at 50% 24%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 77% 50%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 50% 77%, #ffe19b 0 18%, transparent 21%),
+    radial-gradient(ellipse at 24% 50%, #ffe19b 0 18%, transparent 21%);
+  transform:rotate(-16deg);
+}
+
+/* ---------------------------------------------------------------------------
+   2 December 2026 — flat set.
+
+   House rules, held by every design below: no ledge, no drop shadow, no
+   gradient, no inner highlight. Solid colour and crisp edges only, because the
+   rest of Villow is flat and a raised button is a foreign object on it.
+
+   Flat goes dull unless something else carries it, so each design puts its
+   interest somewhere real — composition at rest, and one decisive gesture on
+   hover. Each gesture is a different kind of movement, so they can be judged
+   against each other rather than by speed alone.
+   --------------------------------------------------------------------------- */
+
+.closing-button:is(
+  [data-look="block"], [data-look="wipe"], [data-look="swallow"],
+  [data-look="split"], [data-look="twin"], [data-look="ring"],
+  [data-look="lens"], [data-look="corner"], [data-look="dot"],
+  [data-look="rise"]) {
+  --closing-button-shadow:none;
+  --closing-button-ink:var(--cb-ink);
+  /* The lettering does not fade from green to amber — crossfading drags it
+     through a dead olive while it is sitting half on each colour. It waits for
+     the fill to reach it and then changes outright. */
+  --cb-face-timing:background-color 200ms cubic-bezier(.33,0,.2,1), color 1ms linear var(--cb-ink-delay, 140ms);
+  font-family:var(--cb-type);
+  font-weight:800;
+  letter-spacing:-.022em;
+}
+
+/* 1 — Block. The whole argument in one shape: amber, the site's own green
+   lettering, nothing else at all. Hover inverts it outright, with no timing —
+   the hard cut is the effect. */
+.closing-button[data-look="block"] {
+  width:min(100%, 296px);
+  min-height:78px;
+  padding:16px 32px;
+  --closing-button-shape:9px;
+  --closing-button-face:var(--cb-amber);
+  --cb-face-timing:none;
+}
+
+/* 2 — Wipe. Green crosses the button from the left and takes the lettering with
+   it as it passes. */
+.closing-button[data-look="wipe"] {
+  width:min(100%, 288px);
+  min-height:74px;
+  padding:16px 32px;
+  overflow:hidden;
+  --closing-button-shape:100px;
+  --closing-button-face:var(--cb-amber);
+  --cb-sweep-from:inset(0 100% 0 0);
+  --cb-sweep-to:inset(0);
+  --cb-sweep-timing:300ms cubic-bezier(.62,0,.3,1);
+}
+
+/* 3 — Swallow. The disc is a real part of the resting composition, then it
+   opens up and takes the whole button. */
+.closing-button[data-look="swallow"] {
+  width:min(100%, 302px);
+  min-height:72px;
+  padding:14px 78px 14px 32px;
+  justify-items:start;
+  text-align:left;
+  overflow:hidden;
+  --closing-button-shape:100px;
+  --closing-button-face:var(--cb-amber);
+  --cb-sweep-from:circle(23px at calc(100% - 36px) 50%);
+  --cb-sweep-to:circle(150% at calc(100% - 36px) 50%);
+  --cb-sweep-timing:340ms cubic-bezier(.55,0,.25,1);
+  font-weight:750;
+  font-size:clamp(17px, 2vw, 19px);
+}
+.closing-button[data-look="swallow"]::after {
+  content:"";
+  top:50%;
+  right:32px;
+  width:9px;
+  height:9px;
+  border:solid var(--cb-amber);
+  border-width:2.5px 2.5px 0 0;
+  transform:translateY(-50%) rotate(45deg);
+}
+
+/* 4 — Split. Two flat fields sharing one shape. On hover they trade the width
+   between them and the green one wins. */
+.closing-button[data-look="split"] {
+  width:min(100%, 304px);
+  min-height:74px;
+  padding:16px 74px 16px 32px;
+  justify-items:start;
+  text-align:left;
+  overflow:hidden;
+  --closing-button-shape:16px;
+  --closing-button-face:var(--cb-amber);
+  --cb-sweep-from:inset(0 0 0 81%);
+  --cb-sweep-to:inset(0);
+  --cb-sweep-timing:280ms cubic-bezier(.5,0,.2,1);
+}
+.closing-button[data-look="split"]::after {
+  content:"";
+  top:50%;
+  right:27px;
+  width:9px;
+  height:9px;
+  border:solid var(--cb-amber);
+  border-width:2.5px 2.5px 0 0;
+  transform:translateY(-50%) rotate(45deg);
+}
+
+/* 5 — Twin. A hard offset copy behind the face, the way a two-colour print sits
+   slightly out of register. Hover pulls it into line. */
+.closing-button[data-look="twin"] {
+  width:min(100%, 274px);
+  min-height:72px;
+  padding:16px 32px;
+  --closing-button-shape:16px;
+  --closing-button-face:transparent;
+}
+.closing-button[data-look="twin"]::before {
+  content:"";
+  z-index:-2;
+  inset:0;
+  border-radius:16px;
+  background:var(--cb-ink);
+  /* Up and to the left, where a shadow could never fall: this is a colour
+     sitting out of register, not depth. */
+  transform:translate(-9px, -9px);
+  --cb-gesture:transform 240ms cubic-bezier(.28,1.3,.5,1);
+}
+.closing-button[data-look="twin"]::after {
+  content:"";
+  z-index:-1;
+  inset:0;
+  border-radius:16px;
+  background:var(--cb-amber);
+}
+
+/* 6 — Ring. A second outline held away from the button, which travels inward
+   and ends up as a keyline inside it. */
+.closing-button[data-look="ring"] {
+  width:min(100%, 266px);
+  min-height:70px;
+  padding:15px 30px;
+  --closing-button-shape:100px;
+  --closing-button-face:var(--cb-amber);
+  --cb-ink-delay:90ms;
+}
+.closing-button[data-look="ring"]::before {
+  content:"";
+  inset:-11px;
+  border:2px solid var(--cb-ink);
+  border-radius:100px;
+  --cb-gesture:inset 280ms cubic-bezier(.4,0,.2,1), border-color 200ms ease;
+}
+
+/* 7 — Lens. Green opens from the exact point the pointer crossed the edge, so
+   the button answers where you came from rather than playing a fixed clip. */
+.closing-button[data-look="lens"] {
+  width:min(100%, 280px);
+  min-height:74px;
+  padding:16px 32px;
+  overflow:hidden;
+  --closing-button-shape:100px;
+  --closing-button-face:var(--cb-amber);
+  --lens-x:50%;
+  --lens-y:50%;
+  --cb-sweep-from:circle(0px at var(--lens-x) var(--lens-y));
+  --cb-sweep-to:circle(150% at var(--lens-x) var(--lens-y));
+  --cb-sweep-timing:400ms cubic-bezier(.45,0,.2,1);
+}
+
+/* 8 — Corner. A wedge held in one squared corner, which sweeps the button on
+   the diagonal. The only design here that moves across both axes. */
+.closing-button[data-look="corner"] {
+  width:min(100%, 282px);
+  min-height:74px;
+  padding:16px 32px;
+  overflow:hidden;
+  --closing-button-shape:37px 6px 37px 37px;
+  --closing-button-face:var(--cb-amber);
+  --cb-ink-delay:170ms;
+}
+.closing-button[data-look="corner"]::before {
+  content:"";
+  z-index:-1;
+  top:-60px;
+  right:-60px;
+  width:120px;
+  height:120px;
+  background:var(--cb-ink);
+  transform:rotate(45deg) scale(.5);
+  --cb-gesture:transform 340ms cubic-bezier(.5,0,.2,1);
+}
+
+/* 9 — Dot. One green dot beside the lettering, which stops being a dot and
+   becomes the button. A shape change rather than a sweep. */
+.closing-button[data-look="dot"] {
+  width:min(100%, 286px);
+  min-height:74px;
+  padding:16px 32px 16px 58px;
+  justify-items:start;
+  text-align:left;
+  --closing-button-shape:100px;
+  --closing-button-face:var(--cb-amber);
+  --cb-ink-delay:120ms;
+}
+.closing-button[data-look="dot"]::before {
+  content:"";
+  z-index:-1;
+  left:28px;
+  top:50%;
+  width:14px;
+  height:14px;
+  margin-top:-7px;
+  border-radius:50%;
+  background:var(--cb-ink);
+  --cb-gesture:
+    left 300ms cubic-bezier(.5,0,.2,1), top 300ms cubic-bezier(.5,0,.2,1),
+    width 300ms cubic-bezier(.5,0,.2,1), height 300ms cubic-bezier(.5,0,.2,1),
+    margin-top 300ms cubic-bezier(.5,0,.2,1), border-radius 300ms ease;
+}
+
+/* 10 — Rise. The typographic one, in the page's heading face, with the green
+   coming up from the floor of the button instead of across it. */
+.closing-button[data-look="rise"] {
+  width:min(100%, 330px);
+  min-height:88px;
+  padding:20px 34px;
+  overflow:hidden;
+  --closing-button-shape:20px;
+  --closing-button-face:var(--cb-amber);
+  --cb-sweep-from:inset(100% 0 0 0);
+  --cb-sweep-to:inset(0);
+  --cb-sweep-timing:300ms cubic-bezier(.62,0,.3,1);
+  font-family:'Varela Round', sans-serif;
+  font-weight:400;
+  font-size:clamp(23px, 2.7vw, 28px);
+  letter-spacing:-.045em;
+}
+
+/* ---------------------------------------------------------------------------
+   Hover and press. The hover states are unconditional, so a device that refuses
+   motion still gets the whole change — it simply arrives at once instead of
+   travelling, which is the right answer there anyway.
+   --------------------------------------------------------------------------- */
+
+@media (hover:hover) {
+  .closing-button:is([data-look="apricot-glaze"], [data-look="wildflower"]):hover {
+    filter:brightness(1.06) saturate(1.08);
+  }
+
+  .closing-button:is([data-look="block"], [data-look="ring"]):hover {
+    --closing-button-face:var(--cb-ink);
+    --closing-button-ink:var(--cb-amber-lit);
+  }
+  .closing-button[data-look="ring"]:hover::before {
+    inset:7px;
+    border-color:var(--cb-amber-lit);
+  }
+
+  /* Corner and Dot have no sweeping edge crossing the word — one arrives on the
+     diagonal and the other grows out from beside it — so their lettering simply
+     changes once the fill has reached it. */
+  .closing-button:is([data-look="corner"], [data-look="dot"]):hover {
+    --closing-button-ink:var(--cb-amber-lit);
+  }
+
+  .closing-button[data-look="twin"]:hover::before { transform:translate(0, 0); }
+  .closing-button[data-look="corner"]:hover::before { transform:rotate(45deg) scale(5); }
+  .closing-button[data-look="dot"]:hover::before {
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    margin-top:0;
+    border-radius:100px;
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  @media (hover:hover) {
+    .closing-button:is([data-look="apricot-glaze"], [data-look="wildflower"]):hover { transform:translateY(-2px); }
+    .closing-button[data-look="wildflower"]:hover::before { transform:rotate(30deg) scale(1.12); }
+  }
+
+  .closing-button:is([data-look="apricot-glaze"], [data-look="wildflower"]):active { transform:translateY(2px); }
+  /* A press is flat too: the button takes a step back, it does not sink. */
+  .closing-button:not([data-look="apricot-glaze"], [data-look="wildflower"]):active { transform:scale(.978); }
+}
+
+/* `i.css` turns every transition on the page off on a reduced-motion device,
+   which is correct and stays correct. The design rail's own "Preview motion"
+   control hands this study's timing back for review, the same way the other
+   motion studies here are looked at. Each rule reuses the timing its design
+   already named, so there is one source for it. */
+@media (prefers-reduced-motion:reduce) {
+  [data-r-preview-motion] .closing-button { transition:var(--cb-face-timing) !important; }
+  [data-r-preview-motion] .closing-button::before,
+  [data-r-preview-motion] .closing-button::after,
+  [data-r-preview-motion] .closing-button-label { transition:var(--cb-gesture) !important; }
+
+  @media (hover:hover) {
+    [data-r-preview-motion] .closing-button:is([data-look="apricot-glaze"], [data-look="wildflower"]):hover { transform:translateY(-2px); }
+    [data-r-preview-motion] .closing-button[data-look="wildflower"]:hover::before { transform:rotate(30deg) scale(1.12); }
+  }
+  [data-r-preview-motion] .closing-button:is([data-look="apricot-glaze"], [data-look="wildflower"]):active { transform:translateY(2px); }
+  [data-r-preview-motion] .closing-button:not([data-look="apricot-glaze"], [data-look="wildflower"]):active { transform:scale(.978); }
+}
+
+.closing-button:focus-visible { outline:3px solid #63846b; outline-offset:6px; }
+.closing-button[data-look="ring"]:focus-visible { outline-offset:15px; }
+
+.closing-button-preview {
+  width:fit-content;
+  max-width:100%;
+  margin:20px auto 0;
+  color:#426352;
+  font:500 13px/1.4 system-ui,sans-serif;
+}
+.closing-button-preview summary {
+  width:fit-content;
+  margin-inline:auto;
+  padding:10px 5px;
+  cursor:pointer;
+}
+.closing-button-preview summary:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.closing-button-preview fieldset {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  max-width:560px;
+  margin:4px 0 0;
+  padding:8px;
+  border:0;
+  border-radius:15px;
+  background:#e9efe3;
+}
+.closing-button-preview label { display:grid; position:relative; cursor:pointer; }
+.closing-button-preview input { position:absolute; opacity:0; }
+.closing-button-preview label span {
+  display:grid;
+  place-items:center;
+  min-height:36px;
+  padding:4px 10px;
+  border-radius:8px;
+}
+.closing-button-preview label:hover span { background:#dce8d6; }
+.closing-button-preview input:checked + span { background:#315c48; color:#fff; }
+.closing-button-preview input:focus-visible + span { outline:2px solid #315c48; outline-offset:2px; }
+
+@media (forced-colors:active) {
+  .closing-button { border:1px solid LinkText; }
+  .closing-button-preview input:checked + span { outline:1px solid SelectedItem; }
+}

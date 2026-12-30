@@ -10,6 +10,6 @@ blocks:
       - label: Back to the home page
         href: /
         style: primary
-      - label: FAQ →
+      - label: Questions →
         href: /faq
         style: text

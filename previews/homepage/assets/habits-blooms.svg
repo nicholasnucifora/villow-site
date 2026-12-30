@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 186">
+  <defs>
+    <g id="flower">
+      <path d="M-6-7C-21-30 12-38 7-9 26-35 42-1 11 0 37 5 21 31 6 9 9 36-20 30-7 8-28 27-42-5-11-2-39-17-13-34-6-7Z" fill="currentColor"/>
+      <circle r="8.5" fill="#aa553c"/>
+      <circle cx="-2" cy="-2" r="3" fill="#cf7350"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#60865c" stroke-linecap="round" stroke-width="3">
+    <path d="M113 163Q123 100 89 49M135 159Q135 94 172 82M89 161Q78 126 48 119"/>
+  </g>
+  <path fill="#547e59" d="M115 142Q83 144 70 103Q107 107 115 142M117 122Q112 82 140 67Q143 97 117 122M137 154Q158 115 187 119Q179 146 137 154M81 161Q48 165 30 146Q70 140 81 161"/>
+  <path fill="#8eab72" d="M133 155Q124 149 125 124Q142 136 133 155M170 157Q188 120 224 127Q209 153 170 157M173 152Q161 135 172 112Q185 129 173 152"/>
+  <use href="#flower" transform="translate(87 48) rotate(-22) scale(1.15)" color="#ffbd82"/>
+  <use href="#flower" transform="translate(173 80) rotate(20) scale(.86)" color="#ffdb83"/>
+  <use href="#flower" transform="translate(46 118) rotate(-25) scale(.6)" color="#fff9df"/>
+  <path fill="#c7cfb7" d="M0 180C30 172 48 142 107 152C162 138 210 156 260 172V186H0Z"/>
+</svg>

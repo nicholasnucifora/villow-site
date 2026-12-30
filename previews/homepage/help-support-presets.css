@@ -1,4 +1,4 @@
-/* C stays selected. D–F compare card treatments with the same motion and reader. */
+/* Compact supporter notes */
 .help-notes-compact .help-message-viewport{--message-gap:16px;mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
 .help-notes-compact .help-supporters li{position:relative;width:300px;height:168px;padding:16px;border-radius:17px}
 .help-notes-compact .help-supporters{align-items:stretch}
@@ -15,40 +15,38 @@
 .help-note-read:focus-visible{outline:2px solid #54755e;outline-offset:-4px}
 .help-supporters li[data-readable=true]:hover{filter:brightness(.98)}
 
-/* D · Quotations — a generous opening mark, with the signature beneath. */
-.help-notes-quotes .help-supporters li{width:320px;padding:18px 18px 18px 44px;background:#e9efdf;border-radius:22px}
-.help-notes-quotes .help-supporters li::before{content:'“';position:absolute;left:12px;top:2px;font:72px/1 Georgia,serif;color:#98ac80;pointer-events:none}
-.help-notes-quotes .help-supporters li>p{margin:0;font-family:'Varela Round',sans-serif;font-size:17px;line-height:1.5;-webkit-line-clamp:3}
-.help-notes-quotes .help-supporter-meta{position:absolute;left:44px;right:18px;bottom:17px;gap:2px 7px}
-.help-notes-quotes .help-supporter-meta strong{font-size:13px}
-.help-notes-quotes [data-message-viewport-secondary] li{background:#f0ecdF}
+/* Honey light uses the same paper and leaf shadows in the card and the reader. */
+.help-notes-honey-light .help-note-paper[data-art-band] {
+  isolation: isolate;
+  background-color: var(--note-stock);
+  background-image: radial-gradient(ellipse at top left, #fff6de88, transparent 72%),
+    linear-gradient(125deg, var(--paper-left), var(--paper-right));
+}
+.help-notes-honey-light .help-supporters li[data-art-band] { overflow: hidden; }
+.help-notes-honey-light [data-art-band="50"]  { --panel-y: 0%; --note-stock: #f3efe4; --paper-left: #f4edda; --paper-right: #e7d5b2; }
+.help-notes-honey-light [data-art-band="100"] { --panel-y: 50%; --note-stock: #e8eee1; --paper-left: #f0ecd6; --paper-right: #d6debd; }
+.help-notes-honey-light [data-art-band="250"] { --panel-y: 100%; --note-stock: #f0eadb; --paper-left: #f3e6ce; --paper-right: #e5c6a6; }
+.help-notes-honey-light .help-note-paper[data-art-band] :is(.help-supporter-meta, .help-note-reader-meta) { color: #52644f; }
+.help-notes-honey-light .help-note-paper[data-art-band]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: url("assets/supporter-nature/leaf-shadows.svg") right var(--panel-y) / var(--pattern-width, 100%) 300% no-repeat;
+  mask-image: linear-gradient(100deg, transparent 14%, rgb(0 0 0 / 9%) 52%, rgb(0 0 0 / 35%));
+}
 
-/* E · Folded notes — warm paper, serif text and a quiet folded corner. */
-.help-notes-paper .help-supporters li{padding:17px 22px 17px 19px;background:#f1eddc;border-radius:7px 24px 7px 7px;overflow:hidden}
-.help-notes-paper .help-supporters li::after{content:'';position:absolute;top:0;right:0;width:22px;height:22px;background:linear-gradient(45deg,#dddac4 49%,#fbfaf3 50%);border-radius:0 0 0 5px;pointer-events:none}
-.help-notes-paper .help-supporters li>p{margin:0;font:400 17px/1.35 Georgia,serif;-webkit-line-clamp:4;color:#3f5b47}
-.help-notes-paper .help-supporter-meta{position:absolute;left:19px;right:18px;bottom:15px;gap:2px 7px}
-.help-notes-paper .help-supporter-meta strong{font-size:13px}
-.help-notes-paper [data-message-viewport-secondary] li{background:#e8eee0}
-.help-notes-paper [data-message-viewport-secondary] li::after{background:linear-gradient(45deg,#cdd9c4 49%,#fbfaf3 50%)}
-
-/* F · Conversation — pill-shaped signatures and softly coloured speech bubbles. */
-.help-notes-bubbles .help-supporters li{padding:16px 20px;background:#e2ecdf;border-radius:25px 25px 25px 5px}
-.help-notes-bubbles .help-supporters li[data-note-tone="1"]{background:#f1e8d8}
-.help-notes-bubbles .help-supporters li[data-note-tone="2"]{background:#e3edeb}
-.help-notes-bubbles [data-message-viewport-secondary] li{border-radius:25px 25px 5px 25px}
-.help-notes-bubbles .help-supporter-meta{max-height:42px;gap:3px 7px;align-items:center}
-.help-notes-bubbles .help-supporter-meta strong{padding:2px 9px;border-radius:100px;background:#fbfaf380;font-size:13px}
-.help-notes-bubbles .help-supporters li>p{margin-top:10px;font-size:16px;line-height:1.5;-webkit-line-clamp:3}
-
-.help-note-reader{box-sizing:border-box;width:min(580px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:0;border-radius:22px;padding:32px;background:#fbfaf3;color:#315c49;box-shadow:0 25px 90px #193f3330}
+/* Fit a single undistorted panel to the reader’s height, including short notes. */
+.help-note-reader{--pattern-width:auto;box-sizing:border-box;width:min(580px,calc(100% - 32px));max-height:calc(100dvh - 40px);overflow:auto;border:0;border-radius:22px;padding:32px;background:#edf2e6;color:#315c49;box-shadow:0 25px 90px #193f3330}
 .help-note-reader::backdrop{background:#193f334d;backdrop-filter:blur(3px)}
+.help-note-reader:focus-visible{outline:2px solid #65816d;outline-offset:3px}
 .secondary-preview .help-note-reader-title{font:600 18px/1.5 'Varela Round',sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
 .help-note-reader-meta{font-size:12px;color:#71816d;margin:0 0 24px}
-.help-note-reader-text{font:400 23px/1.65 'Varela Round',sans-serif;overflow-wrap:anywhere;margin:24px 0 28px;user-select:text}
+.help-note-reader-text{font:400 23px/1.65 'Varela Round',sans-serif;overflow-wrap:anywhere;margin:24px 0 0;user-select:text}
 .help-note-reader-text::before{content:'“';color:#9bac82}
 .help-note-reader-text::after{content:'”';color:#9bac82}
-.help-note-reader-close{display:block;margin-left:auto;border:0;background:#e7eedd;border-radius:100px;padding:11px 19px;font:inherit;font-size:13px;color:#315c49;cursor:pointer}
 
 @media(max-width:760px){
  .help-notes-compact .help-supporters li{width:270px}

@@ -50,7 +50,14 @@
 .setup-choice-page .setup-story-content{padding-top:20px}
 .setup-choice-page .setup-choice-story.is-expanding{overflow:hidden;overflow:clip}
 @media(prefers-reduced-motion:reduce){.setup-choice-page .setup-story-chevron{transition:none}}
-.setup-choice-page .sg-story-overview:not([data-story-device=mobile]){max-width:650px;margin-inline:auto}
+/* Only the overview has room for two feeds. Keep each at least 356px wide
+   so the YouTube controls and the scaled Home screen stay legible. */
+.setup-choice-page .sg-story-overview .sg-story-sequence{max-width:650px;margin-inline:auto}
+@container sg-story (min-width:760px){
+ .setup-choice-page .sg-story-overview .sg-story-sequence{max-width:none;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)}
+ .setup-choice-page .sg-story-overview .sg-story-handoff svg{transform:rotate(-90deg)}
+ .setup-choice-page .sg-story-overview .sg-real-home{height:100%}
+}
 @media(max-width:900px){.setup-choice-page .setup-choice-story{margin-top:20px}}
 @media(max-width:650px){.setup-choice-page .setup-choice-story{scroll-margin-top:100px}}
 /* Use the recommendation card's inset to keep native controls clear on phones. */
@@ -133,6 +140,16 @@
 .setup-choice-page .setup-guide{max-width:1030px;min-height:0;margin-top:56px;padding-top:0;scroll-margin-top:65px;text-align:start}
 .setup-choice-page .setup-question legend{font-size:clamp(23px,2.5vw,30px)}
 .setup-choice-page .setup-question legend h2{margin:0;font:inherit;color:inherit;letter-spacing:inherit}
+.setup-choice-page .setup-habits{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:36px;margin:32px auto 0;color:#315b46}
+.setup-habits h2{margin:0;font:400 23px/1.25 'Varela Round',sans-serif;letter-spacing:-.035em}
+.setup-habits p{margin:3px 0 0;font-size:15px;line-height:1.55;color:#486956;text-wrap:balance}
+.setup-habits a{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 20px;border-radius:100px;background:#e2eddd;color:#214c40;font-size:15px;font-weight:750;text-decoration:none}
+.setup-habits a:hover{background:#cfe3cc}
+.setup-habits a:focus-visible{outline:3px solid #a85b1e;outline-offset:3px}
+@media(max-width:760px){
+ .setup-choice-page .setup-habits{grid-template-columns:1fr;justify-items:center;text-align:center;margin-top:26px}
+ .setup-habits a{grid-area:auto;margin-top:14px}
+}
 @media(max-width:650px){.setup-choice-page .setup-b-hero{padding-top:34px}.setup-choice-page .setup-guide{margin-top:44px;scroll-margin-top:90px}}
 .setup-b-preview .setup-choice-link{display:inline-block;color:#315b46;font:600 12px/1.5 system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}
 .setup-b-preview .setup-comparison tfoot td:nth-child(n){background:transparent}
@@ -226,7 +243,7 @@
 .setup-b-preview .setup-owner-links{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:14px}
 .setup-b-preview .setup-owner-links a,.setup-b-preview .setup-privacy-link{color:#315b46;font:600 12px/1.5 system-ui,sans-serif;text-underline-offset:3px}
 .setup-b-preview .setup-privacy-link{display:inline-block;margin-top:14px}
-.setup-b-preview .setup-join-steps{display:grid;gap:11px;margin:22px 0 0;padding:0;list-style-position:inside;color:#54705e;font-size:14px;line-height:1.7}
+.setup-b-preview .setup-join-steps{display:grid;flex-grow:1;align-content:space-evenly;gap:11px;margin:22px 0 0;padding:0;list-style-position:inside;color:#54705e;font-size:14px;line-height:1.7}
 .setup-b-preview .setup-join-steps li{padding:0}
 .setup-b-preview .setup-join-steps li::marker{font-weight:600;color:#6d8969}
 .setup-b-preview .setup-connection-details{margin-top:0}
@@ -243,6 +260,7 @@
 /* Keep the first setup choices in focus; the footer follows below the fold. */
 .setup-b-preview:not(.setup-choice-page) .sp-main{min-height:100svh;box-sizing:border-box}
 .setup-b-preview .setup-web-option>p.setup-hosting-brief{margin-top:20px;font-size:13px;line-height:1.7}
+.setup-b-preview .setup-hosting-brief a{display:inline-block}
 .setup-b-preview .setup-hosting-brief a,.setup-hosting-page a{color:#315b46;text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .setup-b-preview .setup-web-option .setup-install{margin-top:auto;padding-top:24px}
 .setup-hosting-page{padding-top:48px;padding-bottom:90px}
@@ -267,8 +285,8 @@
 .setup-b-preview .setup-path-branch+.setup-web-options{margin-top:0}
 .setup-b-preview .setup-manual-link{color:#496e57;font:600 12px/1.6 system-ui,sans-serif;text-underline-offset:4px}
 .setup-b-preview .setup-manual-link:hover{color:#244d43}
-.setup-b-preview .setup-create-actions{display:flex;flex-direction:column;align-items:center;margin-top:auto;padding-top:24px}
-.setup-b-preview .setup-create-actions .setup-download-button:disabled{display:inline-flex;align-items:center;gap:13px;min-height:62px;padding:13px 20px;border-radius:14px;background:#315b46;color:#fffdf7;cursor:default;text-align:center}
+.setup-b-preview .setup-create-actions{display:flex;flex-direction:column;align-items:center;margin-top:24px}
+.setup-b-preview .setup-create-actions .setup-download-button{display:inline-flex;align-items:center;gap:13px;min-height:62px;padding:13px 20px;border-radius:14px;background:#315b46;color:#fffdf7;text-align:center;text-decoration:none}
 .setup-b-preview .setup-create-actions .setup-download-button svg{width:22px;height:22px;flex:none}
 .setup-b-preview .setup-create-actions .setup-download-button small{display:block;margin-top:3px;color:#d1e1d0;font:400 11px/1.4 system-ui,sans-serif}
 .setup-b-preview .setup-platform-note{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:12px}

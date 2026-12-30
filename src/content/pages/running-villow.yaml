@@ -51,7 +51,7 @@ blocks:
     id: updates
     heading: Updates
     body: |
-      Keep track of Villow releases and review their instructions before changing the app or database. The supported owner update and rollback procedure is still being verified: {tbd:ownerUpdates}.
+      Check the [release notes](/releases) for changes and required security updates. Open Setup on the Windows PC and user account that manages your Villow to check which updates your installation can apply.
 
   - type: section
     id: backups

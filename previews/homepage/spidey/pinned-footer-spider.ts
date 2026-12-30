@@ -73,6 +73,7 @@ export function mountPinnedFooterSpider(slot: HTMLElement): PinnedFooterSpider {
       // No mood instance or animation scheduler advances: only pupils respond.
       const spider = createSpider(slot, position, animations.state, neutralFace(), blankLook(), {
         cursor: true, fixedLegs: true, pinned: true, ambientMotion: false,
+        useDarkOutline: !slot.closest("[data-spider-unoutlined]"),
         showFavicon: false, isActive: active,
       });
       return { point, animations, spider };

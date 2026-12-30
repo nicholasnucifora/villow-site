@@ -7,7 +7,7 @@ const siteConfig = parse(readFileSync(new URL("./site.config.yaml", import.meta.
 
 export default defineConfig({
   site: siteConfig.site.url,
-  // Also mounts the isolated /admin/support review flow during local development.
+  // Mounts the support review and Stripe sandbox tools during local development.
   integrations: [siteDesignIntegration()],
   // Pages build to name.html, the same way public/privacy.html is served at /privacy.
   build: { format: "file" },

@@ -1,15 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
-import { amountCents, fieldMapping, publicFields, projectConfig, verifiedLink } from '../lib/config.mjs';
+import { oneTimeAmount, oneTimeCurrencies, fieldMapping, publicFields, projectConfig, verifiedLink } from '../lib/config.mjs';
 import { processEvent, recentSupporters } from '../lib/events.mjs';
-import { confirmRemoval, requestRemoval, rateLimit } from '../lib/privacy.mjs';
+import { confirmRemoval, privateHash, requestRemoval, rateLimit } from '../lib/privacy.mjs';
+import { supporterEntitlements } from '../lib/discord.mjs';
 import { createWorker } from '../worker.mjs';
 import { database, environment, project, fields, session, event, fakeStripe, approve } from './helpers.mjs';
 
 test('amounts enforce exact cents and the A$5 minimum, including direct API input', () => {
-  for (const invalid of ['4.99', '0', '-5', '5e2', '5.001', '5.0.0', 'Infinity', '10000.01', '', 5]) assert.throws(() => amountCents(invalid));
-  assert.equal(amountCents('5'), 500); assert.equal(amountCents('10.25'), 1025); assert.equal(amountCents('10000'), 1000000);
+  for (const invalid of ['4.99', '0', '-5', '5e2', '5.001', '5.0.0', 'Infinity', '10000.01', '', 5]) assert.throws(() => oneTimeAmount(invalid));
+  assert.equal(oneTimeAmount('5'), 500); assert.equal(oneTimeAmount('10.25'), 1025); assert.equal(oneTimeAmount('10000'), 1000000);
+});
+test('all local presets stay in range with Stripe-compatible amounts', () => {
+  for (const [currency, { presets, decimals, minorDigits = decimals }] of Object.entries(oneTimeCurrencies)) {
+    assert.equal(presets.length, 5, currency);
+    assert.deepEqual(presets, [...new Set(presets)].sort((a, b) => a - b), currency);
+    for (const preset of presets) assert.equal(oneTimeAmount(String(preset), currency), preset * 10 ** minorDigits, currency);
+  }
+  assert.equal(oneTimeAmount('35000', 'UGX'), 3500000);
+  assert.throws(() => oneTimeAmount('35000.01', 'UGX'));
+  assert.equal(oneTimeAmount('1250000.25', 'IDR'), 125000025);
 });
 test('only the explicit configured Yes dropdown value permits text; blank and unknown values stay private', () => {
   const mapping = fieldMapping(fields);
@@ -185,11 +196,74 @@ test('API rejects untrusted origins and malformed amounts; creates exact AUD Che
   assert.equal((await post({ kind: 'once', amount: '10' })).status, 503);
 });
 
+test('one-time payments use exact local amounts and keep paid supporter benefits', async () => {
+  const db = database();
+  const env = environment(db);
+  const stripe = fakeStripe();
+  const worker = createWorker({ stripe });
+  const base = 'https://support.example/v1/projects/villow';
+  const request = new Request(base + '/config');
+  Object.defineProperty(request, 'cf', { value: { country: 'US' } });
+  const config = await (await worker.fetch(request, env)).json();
+  assert.equal(config.suggestedCurrency, 'USD');
+  assert.deepEqual(config.oneTimeCurrencies.USD.presets, [10, 25, 50, 100, 200]);
+
+  const post = body => worker.fetch(new Request(base + '/checkout', {
+    method: 'POST', headers: { Origin: project.origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  }), env);
+  assert.equal((await post({ kind: 'once', amount: '5', currency: 'XXX' })).status, 400);
+  assert.equal((await post({ kind: 'once', amount: '2.99', currency: 'USD' })).status, 400);
+  assert.equal((await post({ kind: 'once', amount: '375.5', currency: 'JPY' })).status, 400);
+  assert.equal((await post({ kind: 'monthly', amount: '10', currency: 'USD' })).status, 400);
+  for (const [code, amount, units] of [['USD', '5.25', 525], ['JPY', '375', 375], ['UGX', '35000', 3500000]]) {
+    assert.equal((await post({ kind: 'once', currency: code, amount })).status, 200);
+    const params = stripe.checkout.sessions.lastParams;
+    const currency = code.toLowerCase();
+    assert.deepEqual(params.line_items[0].price_data, { currency, unit_amount: units, product: 'prod_support' });
+    assert.equal(params.adaptive_pricing.enabled, false);
+    const paid = session({ id: `cs_${currency}`, payment_link: null, payment_intent: `pi_${currency}`, currency,
+      amount_total: units, metadata: params.metadata });
+    const eventId = { id: `evt_${currency}` };
+    await assert.rejects(processEvent(db, env, stripe, event('checkout.session.completed', { ...paid, amount_total: units + 1 }, eventId)));
+    await processEvent(db, env, stripe, event('checkout.session.completed', paid, eventId));
+  }
+  await approve(db);
+  const entitlements = await supporterEntitlements(db, await privateHash(env, 'email:sam@example.com'));
+  assert.equal(entitlements.supporter, true);
+  assert.equal(entitlements.ongoing, false);
+  assert.deepEqual(db.sqlite.prepare('SELECT currency, amount FROM payments ORDER BY currency').all().map(row => [row.currency, row.amount]), [['jpy', 375], ['ugx', 3500000], ['usd', 525]]);
+});
+
 test('pausing checkout preserves portal access, and all public responses prohibit caching', async () => {
   const db = database(); const env = environment(db); env.PAYMENTS_ENABLED = 'false';
   const response = await createWorker().fetch(new Request('https://support.example/v1/projects/villow/config', { headers: { Origin: project.origin } }), env);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
   assert.equal((await response.json()).portal, project.portal);
+});
+
+test('A$50 monthly is offered only with its own configured link and matching recurring price', async () => {
+  const env = environment(database());
+  const stripe = fakeStripe();
+  const worker = createWorker({ stripe });
+  const base = 'https://support.example/v1/projects/villow';
+  const amounts = async () => (await (await worker.fetch(new Request(base + '/config'), env)).json()).monthlyAmounts;
+  const checkout = () => worker.fetch(new Request(base + '/checkout', {
+    method: 'POST', headers: { Origin: project.origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ kind: 'monthly', amount: '50' }),
+  }), env);
+  assert.deepEqual(await amounts(), [5, 10, 20]);
+  assert.equal((await checkout()).status, 400);
+  const configured = { ...project, links: { ...project.links, monthly50: 'plink_fifty' } };
+  env.PROJECTS_JSON = JSON.stringify({ villow: configured });
+  env.AUTO_PUBLISH_MESSAGES = 'true';
+  assert.deepEqual(await amounts(), [5, 10, 20, 50]);
+  assert.equal((await checkout()).status, 200);
+  assert.equal(stripe.checkout.sessions.lastParams.mode, 'subscription');
+  assert.deepEqual(stripe.checkout.sessions.lastParams.line_items, [{ price: 'price_plink_fifty', quantity: 1 }]);
+  assert.equal(stripe.checkout.sessions.lastParams.metadata.support_link, 'plink_fifty');
+  const wrongPrice = await stripe.paymentLinks.listLineItems('plink_twenty');
+  stripe.paymentLinks.listLineItems = async () => wrongPrice;
+  await assert.rejects(verifiedLink(stripe, env, configured, 'monthly50'), { code: 'monthly_price' });
 });
 
 test('configuration failures log only a category; Stripe error details never reach logs or public responses', async t => {

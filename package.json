@@ -7,11 +7,16 @@
     "build": "node scripts/release-guard.mjs && npm run build:local",
     "build:local": "astro build && node scripts/check-build.mjs",
     "preview": "astro preview",
-    "placeholders": "node scripts/list-placeholders.mjs"
+    "placeholders": "node scripts/list-placeholders.mjs",
+    "release:record": "node --use-system-ca scripts/record-release.mjs",
+    "release:test": "node --test scripts/test-release-history.mjs"
   },
   "dependencies": {
     "astro": "^7.3.2",
     "marked": "^18.0.13",
     "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
   }
 }

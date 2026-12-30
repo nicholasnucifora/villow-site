@@ -4,10 +4,10 @@ const familiarNavigation={
  project:'A Fix the Web project',
  description:'Villow is an app for YouTube, made by Fix the Web to show what better looks like.',
  groups:[
-  ['Villow',['Get started','Design concepts','Hosting guide']],
-  ['Help',['Questions','Privacy','Terms','Contact']],
-  ['Community',['Discord','Reddit','Get involved']],
-  ['Project',['Try Villow','Partners','GitHub','Fix the Web']],
+  ['Villow',['Get started','Viewing habits','Hosting guide','Try Villow']],
+  ['Help',['Questions','Contact','Privacy','Terms']],
+  ['Community',['Get involved','Discord','Reddit']],
+  ['Project',['Design concepts','Release notes','Partners','GitHub']],
  ],
 };
 export const navigationStudies={

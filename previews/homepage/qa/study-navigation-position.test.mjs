@@ -9,6 +9,13 @@ assert.equal(url.origin,'http://127.0.0.1:4410');
 assert.equal(url.hash,'#watch-together');
 assert.deepEqual(decodeStudyPosition(url.searchParams.get('study-position')),state);
 assert.equal(new URL(studyPositionURL('http://127.0.0.1:4409/p.html',{...state,k:'comparison:usage'})).hash,'#xl-topic-usage');
+const usageState={...state,k:'comparison:usage'};
+assert.deepEqual(decodeStudyPosition(JSON.stringify({...state,k:'comparison:timer',t:'timer'})),usageState);
+for(const path of ['/','/previews/home-session-timer']){
+ const target=new URL(studyPositionURL('http://127.0.0.1:4411'+path,usageState));
+ assert.equal(target.hash,'#xl-topic-usage');
+ assert.deepEqual(decodeStudyPosition(target.searchParams.get('study-position')),usageState);
+}
 assert.equal(new URL(studyPositionURL('http://127.0.0.1:4410/q.html',{...state,k:'hero'})).hash,'');
 assert.equal(new URL(studyPositionURL('http://127.0.0.1:4410/q.html?retained=1',state)).searchParams.get('retained'),'1');
 const controlURL=new URL(studyPositionURL('http://127.0.0.1:4411/s.html',{...state,k:'control'}));

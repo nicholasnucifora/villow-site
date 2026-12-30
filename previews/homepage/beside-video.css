@@ -1,0 +1,66 @@
+/* Use the same 16:9 frame for both sides. Fit all three recommendations inside it. */
+.x-life [data-xl-topic="sidebar"] .xl-watch-composition {container-type:inline-size}
+.x-life [data-xl-topic="sidebar"] .xl-watch-video {align-self:center;border-radius:10px}
+.x-life [data-xl-topic="sidebar"] .xl-watch-recommendations {aspect-ratio:auto}
+.x-life .xl-watch-suggestion-list {
+  height:100%; display:grid; grid-template-rows:repeat(3, minmax(0,1fr)); gap:1.45cqw;
+}
+.x-life .xl-watch-suggestion {margin:0;gap:2cqw}
+.x-life [data-xl-topic="sidebar"] .xl-watch-suggestion img {width:43%;border-radius:5px;filter:saturate(.7)}
+.x-life [data-xl-topic="sidebar"] .xl-watch-suggestion i {
+  position:relative;height:clamp(3px,1cqw,5px);background:#c3b49e;border-radius:5px;
+  margin-bottom:2.5cqw;
+}
+.x-life .xl-watch-suggestion i::after {
+  content:"";position:absolute;inset:2.5cqw 30% auto 0;
+  height:inherit;border-radius:inherit;background:#d9cdbb;
+}
+.x-life [data-xl-topic="sidebar"] .xl-watch-plans {padding:clamp(7px,2.8cqw,14px)}
+
+.watch-tasks {
+  display:flex; flex-direction:column; height:100%;
+  color:#345648; font:650 clamp(10.5px,3.6cqw,14px)/1.25 'Navigation Nunito',sans-serif;
+}
+.watch-tasks b {font-size:1.13em;font-weight:850;margin-bottom:.24em}
+.watch-tasks label {
+  position:relative; display:flex; align-items:center; gap:.5em; flex:1; min-height:24px;
+  cursor:pointer; border-radius:6px; user-select:none;
+}
+.watch-tasks input {
+  position:absolute; inset:0; width:100%;height:100%;margin:0;opacity:0;cursor:pointer;
+}
+.watch-tasks label:has(:focus-visible) {outline:2px solid #277357;outline-offset:2px}
+.watch-tasks svg {
+  width:1.28em;height:1.28em;flex:none;overflow:visible;
+  stroke:#789586;fill:transparent;stroke-width:1.6;pointer-events:none;
+}
+.watch-tasks path {
+  fill:none;stroke:#fffdf7;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;
+}
+.watch-tasks span {position:relative;pointer-events:none}
+.watch-tasks span::after {
+  content:"";position:absolute;inset:50% 0 auto;height:1.4px;background:currentColor;
+  transform-origin:left;transform:scaleX(0);
+}
+.watch-tasks :checked + svg {fill:#357b5f;stroke:#357b5f}
+.watch-tasks :checked + svg path {stroke-dashoffset:0}
+.watch-tasks :checked ~ span {color:#617769}
+.watch-tasks :checked ~ span::after {transform:scaleX(1)}
+@media(hover:hover) {
+  .watch-tasks label:hover :not(:checked) + svg {fill:#e2efdf;stroke:#357b5f}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .watch-tasks svg {transition:fill 125ms,stroke 125ms}
+  .watch-tasks path {transition:stroke-dashoffset 115ms ease-out}
+  .watch-tasks :checked + svg path {transition:stroke-dashoffset 180ms ease-out 65ms}
+  .watch-tasks span {transition:color 160ms}
+  .watch-tasks span::after {transition:transform 140ms ease-out}
+  .watch-tasks :checked ~ span::after {transition:transform 240ms cubic-bezier(.25,.7,.35,1) 110ms}
+}
+@media(max-width:420px), (min-width:601px) and (max-width:740px) {
+  [data-home-layout] .x-life [data-xl-topic="sidebar"] .xl-compare-cell {padding-inline:12px}
+}
+@container (max-width:310px) {
+  .x-life [data-xl-topic="sidebar"] .xl-watch-plans {padding-block:5px}
+}

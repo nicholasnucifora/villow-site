@@ -17,6 +17,9 @@ const round = n => Math.round(n*100000)/100000;
 export function decodeStudyPosition(value) {
  try {
   const s = JSON.parse(value);
+  // Older session timer bookmarks now open the same devices in Usage access.
+  if (s?.t === 'timer') s.t = 'usage';
+  if (s?.k === 'comparison:timer') s.k = 'comparison:usage';
   if (s?.v!==1 || typeof s.k!=='string' || !landmarks.some(([k])=>k===s.k) && !topics.some(topic=>s.k===`comparison:${topic}`)) return null;
   if (![s.f,s.y,s.r].every(Number.isFinite) || s.f < -2 || s.f > 3 || s.y < 0 || s.y > 1 || s.r < 0 || s.r > 1) return null;
   return {v:1,k:s.k,f:s.f,y:s.y,r:s.r,...(topics.includes(s.t)?{t:s.t}:{}),...(['pattern','villow'].includes(s.s)?{s:s.s}:{})};
@@ -95,7 +98,8 @@ async function bounded(promise,ms) {
 function setup() {
  const nav = document.querySelector('.study-navigation .preview-tabs');
  if (!nav) return;
- addControlStudyLinks(nav);
+ // The integrated site supplies its complete preset rail at render time.
+ if (!document.documentElement?.hasAttribute?.('data-villow-site')) addControlStudyLinks(nav);
  const links = [...nav.querySelectorAll('a')], current = nav.querySelector('[aria-current="page"]');
  if (current) {
   const start = nav.clientWidth>=700 ? links[Math.max(0,links.indexOf(current)-2)] : current;
@@ -105,7 +109,8 @@ function setup() {
  let activationState = null;
  const refresh = event=>{
   const link = event?.target?.closest?.('a'), state = activationState || capturePosition();
-  for (const choice of link && originals.has(link)?[link]:links) choice.href=studyPositionURL(originals.get(choice),state);
+  // Switching to a taller hero from the very top should keep the header in view.
+  for (const choice of link && originals.has(link)?[link]:links) choice.href=state.r===0?originals.get(choice):studyPositionURL(originals.get(choice),state);
  };
  // Focusing a link in the sticky rail can scroll the page before click fires.
  // Keep the section captured before that focus for the whole activation.

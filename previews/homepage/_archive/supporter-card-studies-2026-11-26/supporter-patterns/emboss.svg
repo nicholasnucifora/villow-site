@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="504" viewBox="0 0 300 504" preserveAspectRatio="none" fill="none">
+  <!-- Each panel is one sheet of card with a different blind-pressed die. -->
+  <defs>
+    <path id="crease" d="M-20 133 C55 169 109 168 168 140 S261 70 322 80 M-20 139 C54 175 110 174 172 146 S264 76 322 86 M-20 148 C54 184 112 183 177 154 S270 85 322 95"/>
+    <g id="shell">
+      <ellipse cx="321" cy="40" rx="114" ry="133" transform="rotate(27 321 40)"/>
+      <ellipse cx="321" cy="40" rx="108" ry="127" transform="rotate(27 321 40)"/>
+      <ellipse cx="321" cy="40" rx="93" ry="112" transform="rotate(27 321 40)"/>
+      <ellipse cx="321" cy="40" rx="87" ry="106" transform="rotate(27 321 40)"/>
+      <ellipse cx="321" cy="40" rx="72" ry="91" transform="rotate(27 321 40)"/>
+    </g>
+    <g id="folds">
+      <path d="M-18 166 C69 124 122 117 177 131 S256 175 321 149 M-18 172 C73 130 123 124 177 138 S258 181 321 155 M-18 182 C74 140 124 134 176 147 S258 190 321 165"/>
+      <path d="M114 181 C183 154 180 105 224 88 S284 84 316 46 M129 181 C192 155 188 111 229 94 S291 90 316 60 M149 181 C205 156 201 119 238 104 S295 102 316 80"/>
+    </g>
+  </defs>
+  <svg width="300" height="168">
+    <use href="#crease" stroke="#fffdf2" stroke-width="1.7" transform="translate(0 1.6)"/>
+    <use href="#crease" stroke="#9d947c" stroke-opacity=".50" stroke-width="1.2"/>
+  </svg>
+  <svg y="168" width="300" height="168">
+    <use href="#shell" stroke="#fffdf2" stroke-width="2" transform="translate(1.4 1.2)"/>
+    <use href="#shell" stroke="#778a72" stroke-opacity=".53" stroke-width="1.2"/>
+  </svg>
+  <svg y="336" width="300" height="168">
+    <use href="#folds" stroke="#fffdf2" stroke-width="1.8" transform="translate(0 1.5)"/>
+    <use href="#folds" stroke="#92856e" stroke-opacity=".53" stroke-width="1.2"/>
+  </svg>
+</svg>

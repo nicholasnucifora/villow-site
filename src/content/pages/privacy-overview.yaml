@@ -9,11 +9,17 @@ blocks:
 
   - type: section
     id: where-your-data-lives
-    heading: Know who runs your Villow
+    heading: What your host can see
     body: |
-      The owner's Vercel, Supabase and Google Cloud accounts run the app, database and YouTube connection. The owner controls the database and server secrets and can access stored data. Only join a Villow run by someone you trust.
+      Your host runs Villow using their own Vercel, Supabase and Google Cloud accounts. They control the app, its database and the connection to YouTube.
 
-      Sharing controls govern what other members see through the app. They don't make data private from the operator. There isn't a central collection of everyone's viewing data at Fix the Web.
+      - **Your browser encrypts** your Watch Later list, personal playlists, ratings and detailed watch history. It also protects personal display settings, reminder text and older daily channel totals once their separate checks finish. Database access alone cannot open these encrypted copies. You unlock them with your Villow privacy password. After an upgrade, some older records may still be readable until Villow finishes encrypting them.
+      - **Your host can look up your subscriptions and recent activity** even with sharing off. They can see which channels you watched, when you started and how long you watched. They can also read messages and copies of playlists or clips you share through Villow.
+      - **Your host controls the app you open.** They can see what YouTube sends back when Villow fetches videos. They could also change the app to collect information after you unlock it.
+
+      **Keep your privacy password safe.** You need it to open your private data on another device. The host cannot reset it for you. Start fresh deletes protected data. Only remember an unlock on a trusted browser.
+
+      Sharing settings control what other members see in the app. Fix the Web doesn’t collect everyone’s viewing data in a central database.
 
   - type: section
     id: what-villow-measures
@@ -22,7 +28,7 @@ blocks:
       - Watching and browsing time, opens, channels and sources, to show where time goes and apply chosen limits.
       - Skips, saved progress and optional worthwhile ratings, for reflection and explained suggestions.
       - A 30-day Viewing Review.
-      - Connected YouTube browser counts and supported shared settings, described in the [extension policy](link:extensionPrivacy).
+      - With extension sync on, daily YouTube totals, shared limits, settings and Shorts activity. With sync off, you can still save videos and use Watch now. The server sees video details when you save. On a private feed, the extension encrypts your playback position before sending it. See the [extension policy](link:extensionPrivacy).
 
       Native YouTube apps, unconnected browsers and other apps are outside that coverage.
 
@@ -35,11 +41,11 @@ blocks:
     id: signing-in
     heading: Google and task permissions
     body: |
-      Google sign-in requests email/profile and **youtube.force-ssl**, a broad permission with write access. Villow can change subscriptions and supported managed playlists when you use those features. Its worthwhile ratings stay in Villow rather than becoming YouTube likes.
+      Signing in with Google doesn’t give your host your Google password. Villow requests your email, profile and **youtube.force-ssl**, a broad permission with write access. Villow can change subscriptions and supported managed playlists when you use those features. Its worthwhile ratings stay in Villow rather than becoming YouTube likes.
 
       Google Tasks and Todoist ask for access when you choose to connect them. Their task-management permissions allow writes and deletion; supported task moves can delete the original after recreating it elsewhere.
 
-      You can [revoke Villow's Google access](link:googleSecuritySettings). Revocation, logout and deleting stored data are separate actions. New server token writes are encrypted; historical rows transition on their next write. That encryption doesn't hide data from the host.
+      You can [revoke Villow's Google access](link:googleSecuritySettings). Revocation, logout and deleting stored data are separate actions. The server encrypts new Google tokens with its own key and can use them to fetch updates. Older credentials may still be awaiting conversion.
     actions:
       - label: Full permission and storage details →
         href: link:appPrivacy

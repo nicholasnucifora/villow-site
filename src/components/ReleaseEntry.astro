@@ -1,0 +1,20 @@
+---
+const {release} = Astro.props;
+const dateFormat = new Intl.DateTimeFormat('en-AU', {dateStyle: 'long', timeZone: 'UTC'});
+---
+<li id={`${release.product}-${release.version}`}>
+  <div class="release-meta">
+    <h3>{release.version}{release.prerelease && ' · Preview'}</h3>
+    <time datetime={release.date}>{dateFormat.format(new Date(release.date + 'T00:00:00Z'))}</time>
+  </div>
+  <span class:list={['release-priority', {security: release.priority === 'security'}]}>{release.priority === 'security' ? 'Security update required' : 'Routine release'}</span>
+  <p>{release.notes}</p>
+</li>
+<style>
+  li { padding-block: 1.25rem; border-top: 1px solid var(--color-border); }
+  .release-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; }
+  .release-meta h3 { font-size: 1.35rem; }
+  .release-meta time, .release-priority { font-size: .875rem; color: var(--color-text-muted); }
+  .release-priority { display: inline-block; margin-block: .25rem .5rem; }
+  .release-priority.security { background: #fbe7d2; color: #7a3d13; border-radius: .4rem; padding-inline: .6rem; font-weight: 650; }
+</style>

@@ -4,7 +4,7 @@ import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {secondaryStudyRoutes} from './study-navigation.mjs';
 import {homeStudies,retiredHomeStudies,previewPageURL} from './preview-pages.js';
-import {retiredConceptPresets} from './site-routes.js';
+import {retiredConceptPresets,retiredSetupStudies,retiredTimeStudies} from './site-routes.js';
 const root=fileURLToPath(new URL('./',import.meta.url));
 const port=Number(process.env.VILLOW_PREVIEW_PORT||4399);
 const activePages=new Set(['index.html','assets/villow-home-scene.html',...secondaryStudyRoutes,...homeStudies.map(([key])=>`${key}.html`)]);
@@ -21,8 +21,9 @@ const server=createServer(async(req,res)=>{
   if(retiredHomeStudies.some(key=>name===`${key}.html`)){res.writeHead(302,{'Location':'/'+defaultPage+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
   // Old help links now open the matching inline answer. Browsers retain the fragment.
   if(name==='setup-hosting-troubleshooting-d.html'){res.writeHead(302,{'Location':'/setup-hosting-d.html'+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
-  if(name==='setup-a.html'){res.writeHead(302,{'Location':'/setup-b.html','Cache-Control':'no-store'});res.end();return;}
+  if(name==='setup-a.html'||Object.keys(retiredSetupStudies).some(key=>name===`setup-${key}.html`)){res.writeHead(302,{'Location':new URL(previewPageURL('setup')).pathname,'Cache-Control':'no-store'});res.end();return;}
   if(retiredConceptPresets.some(preset=>name===`concepts-${preset}.html`)){res.writeHead(302,{'Location':new URL(previewPageURL('concepts')).pathname+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
+  if(Object.keys(retiredTimeStudies).some(key=>name===`time-${key}.html`)){res.writeHead(302,{'Location':new URL(previewPageURL('time')).pathname+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
   // Serve saved homepage alternatives and actual secondary-page drafts only.
   if(extname(name)==='.html'&&!activePages.has(name)){res.writeHead(302,{'Location':'/'+defaultPage,'Cache-Control':'no-store'});res.end();return;}
   const file=resolve(root,name);

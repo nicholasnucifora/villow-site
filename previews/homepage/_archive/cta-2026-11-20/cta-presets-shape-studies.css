@@ -1,0 +1,155 @@
+/* Local design study: alternative treatments for the hero "Get started" action.
+   Preset A is the current button and has no rules of its own. A preset is chosen
+   in the private preview rail, applies to every .i-primary on the page (hero and
+   the closing invitation) and is remembered for the tab only. Nothing here is
+   published, and no copy or destination changes. */
+
+[data-cta] .i-primary{position:relative;isolation:isolate}
+
+/* B · Arrow passes — the arrow leaves the disc and returns from the other side. */
+[data-cta="b"] .i-primary{transition:background .3s ease}
+[data-cta="b"] .i-primary>span{overflow:hidden;transition:background .3s ease}
+[data-cta="b"] .i-primary:is(:hover,:focus-visible){background:#1f4d4c}
+[data-cta="b"] .i-primary:is(:hover,:focus-visible)>span{background:#d6f0e2}
+[data-cta="b"] .i-primary:is(:hover,:focus-visible)>span svg{animation:cta-arrow-pass .52s cubic-bezier(.4,0,.2,1)}
+@keyframes cta-arrow-pass{0%{transform:translateX(0)}49%{transform:translateX(27px)}50%{transform:translateX(-27px)}100%{transform:translateX(0)}}
+
+/* C · Disc opens — the mint circle grows out to fill the whole pill. */
+[data-cta="c"] .i-primary{overflow:hidden;transition:color .32s ease .06s,background .32s ease}
+[data-cta="c"] .i-primary::before{content:"";position:absolute;z-index:-1;top:50%;right:9px;width:39px;height:39px;margin-top:-19.5px;border-radius:50%;background:#c8e8d9;transform:scale(1);transition:transform .58s cubic-bezier(.4,0,.2,1)}
+[data-cta="c"] .i-primary>span{transition:background .3s ease}
+[data-cta="c"] .i-primary:is(:hover,:focus-visible){color:#14403a}
+[data-cta="c"] .i-primary:is(:hover,:focus-visible)::before{transform:scale(18)}
+[data-cta="c"] .i-primary:is(:hover,:focus-visible)>span{background:transparent}
+
+/* D · Pressable — a solid bottom edge that gives way under the pointer. */
+[data-cta="d"] .i-primary{box-shadow:0 4px 0 #0f3034;transition:transform .14s ease,box-shadow .14s ease,background .26s ease}
+[data-cta="d"] .i-primary:is(:hover,:focus-visible){background:#204f50;transform:translateY(-1px);box-shadow:0 5px 0 #0f3034}
+[data-cta="d"] .i-primary:active{background:#204f50;transform:translateY(3px);box-shadow:0 1px 0 #0f3034}
+
+/* E · Lifts — the button rises on a soft shadow. */
+[data-cta="e"] .i-primary{box-shadow:0 2px 6px #17403c1f;transition:transform .36s cubic-bezier(.33,1,.68,1),box-shadow .36s ease,background .3s ease}
+[data-cta="e"] .i-primary:is(:hover,:focus-visible){background:#215150;transform:translateY(-3px);box-shadow:0 18px 30px -14px #16423e8c,0 3px 8px #17403c24}
+
+/* F · Outlined — an open button that fills in on hover. */
+[data-cta="f"] .i-primary{background:transparent;color:#1a444a;box-shadow:inset 0 0 0 1.5px #22504d;transition:background .3s ease,color .3s ease,box-shadow .3s ease}
+[data-cta="f"] .i-primary>span{transition:background .3s ease,color .3s ease}
+[data-cta="f"] .i-primary:is(:hover,:focus-visible){background:#193e43;color:#fff;box-shadow:inset 0 0 0 1.5px #193e43}
+[data-cta="f"] .i-primary:is(:hover,:focus-visible)>span{background:#c8e8d9}
+
+/* G · Quiet line — no pill at all, just a hairline and a moving arrow. */
+[data-cta="g"] .i-primary{min-height:44px;padding:0 2px 10px;gap:14px;border-radius:0;background:none;color:#1a444a;font-size:15px;box-shadow:inset 0 -1px 0 #b9d4c6;transition:box-shadow .3s ease,color .3s ease}
+[data-cta="g"] .i-primary>span{width:26px;height:26px;background:none;color:#277e70;transition:transform .32s cubic-bezier(.33,1,.68,1)}
+[data-cta="g"] .i-primary>span svg{width:22px;height:22px}
+[data-cta="g"] .i-primary:is(:hover,:focus-visible){color:#123a33;box-shadow:inset 0 -1px 0 currentColor}
+[data-cta="g"] .i-primary:is(:hover,:focus-visible)>span{transform:translateX(5px)}
+
+/* H · Horizon — the brand greens drift across the pill like the hero landscape. */
+[data-cta="h"] .i-primary{background:linear-gradient(104deg,#143f3e 0%,#246f66 52%,#3b957c 100%);background-size:200% 100%;background-position:0% 50%;transition:background-position .75s cubic-bezier(.4,0,.2,1),box-shadow .4s ease}
+[data-cta="h"] .i-primary>span{background:#f6efd9;color:#1f5a4c}
+[data-cta="h"] .i-primary:is(:hover,:focus-visible){background-position:100% 50%;box-shadow:0 12px 24px -14px #19574aa6}
+
+/* I · Split ticket — a squarer shape with the arrow in its own panel. */
+[data-cta="i"] .i-primary{gap:0;padding:0 0 0 27px;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #173e3c1a;transition:background .3s ease}
+[data-cta="i"] .i-primary>span{width:62px;height:58px;border-radius:0;margin-left:27px;transition:background .3s ease}
+[data-cta="i"] .i-primary:is(:hover,:focus-visible){background:#204f50}
+[data-cta="i"] .i-primary:is(:hover,:focus-visible)>span{background:#d9f1e3}
+
+/* J · Breathing arrow — a slow, continuous drift, no hover needed. */
+[data-cta="j"] .i-primary{transition:background .3s ease}
+[data-cta="j"] .i-primary>span svg{animation:cta-breathe 3.6s ease-in-out infinite}
+[data-cta="j"] .i-primary:is(:hover,:focus-visible){background:#204f50}
+@keyframes cta-breathe{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(3.5px)}}
+
+/* K · Quiet ripple — a mint ring leaves the disc every few seconds. */
+[data-cta="k"] .i-primary{transition:background .3s ease}
+[data-cta="k"] .i-primary>span{position:relative}
+[data-cta="k"] .i-primary>span::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px #c8e8d9;animation:cta-ripple 4s cubic-bezier(.2,.6,.3,1) infinite}
+[data-cta="k"] .i-primary:is(:hover,:focus-visible){background:#204f50}
+@keyframes cta-ripple{0%{transform:scale(1);opacity:.75}65%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+
+/* L · Bigger welcome — the same button, given more room. */
+[data-cta="l"] .i-primary{min-height:68px;padding:10px 11px 10px 33px;gap:40px;font-size:16px;box-shadow:0 4px 0 #173e3c17;transition:background .3s ease}
+[data-cta="l"] .i-primary>span{width:47px;height:47px}
+[data-cta="l"] .i-primary>span svg{width:23px;height:23px}
+[data-cta="l"] .i-primary:is(:hover,:focus-visible){background:#295d59}
+
+/* M · Soft square — the card language from the rest of the page. */
+[data-cta="m"] .i-primary{border-radius:17px;transition:background .3s ease}
+[data-cta="m"] .i-primary>span{width:42px;height:42px;border-radius:12px}
+[data-cta="m"] .i-primary:is(:hover,:focus-visible){background:#204f50}
+
+/* N · Light mint — a pale button with the ink moved into the disc. */
+[data-cta="n"] .i-primary{background:#cfe9dc;color:#13403a;box-shadow:0 3px 0 #1740381f;transition:background .3s ease}
+[data-cta="n"] .i-primary>span{background:#17403a;color:#e7f6ec}
+[data-cta="n"] .i-primary:is(:hover,:focus-visible){background:#bfe2d2}
+
+/* The base page already stops every transition and animation with !important for
+   reduced motion, so these presets are still by default on such a device. Only
+   the preview rail's explicit opt-in brings them back, as the homepage's own
+   motion study does. Timings are generalised here; the presets' own curves above
+   remain exact wherever motion is allowed normally. */
+@media(prefers-reduced-motion:reduce){
+ :root:has(body[data-r-preview-motion]) .i-primary{transition:background .3s ease,color .32s ease .06s,transform .3s ease,box-shadow .3s ease,background-position .75s cubic-bezier(.4,0,.2,1)!important}
+ :root:has(body[data-r-preview-motion]) .i-primary>span{transition:background .3s ease,color .3s ease,transform .32s cubic-bezier(.33,1,.68,1)!important}
+ /* The page preset sits on the root element and a gallery sample on its card,
+    so each of these needs both forms. */
+ :root[data-cta="c"]:has(body[data-r-preview-motion]) .i-primary::before,
+ :root:has(body[data-r-preview-motion]) [data-cta="c"] .i-primary::before{transition:transform .58s cubic-bezier(.4,0,.2,1)!important}
+ :root[data-cta="b"]:has(body[data-r-preview-motion]) .i-primary:is(:hover,:focus-visible)>span svg,
+ :root:has(body[data-r-preview-motion]) [data-cta="b"] .i-primary:is(:hover,:focus-visible)>span svg{animation:cta-arrow-pass .52s cubic-bezier(.4,0,.2,1)!important}
+ :root[data-cta="j"]:has(body[data-r-preview-motion]) .i-primary>span svg,
+ :root:has(body[data-r-preview-motion]) [data-cta="j"] .i-primary>span svg{animation:cta-breathe 3.6s ease-in-out infinite!important}
+ :root[data-cta="k"]:has(body[data-r-preview-motion]) .i-primary>span::after,
+ :root:has(body[data-r-preview-motion]) [data-cta="k"] .i-primary>span::after{animation:cta-ripple 4s cubic-bezier(.2,.6,.3,1) infinite!important}
+}
+
+/* ---- Private comparison chrome. Never part of the product interface. ---- */
+.cta-rail{display:flex;align-items:center;gap:4px;flex:none;font:11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#42594f}
+.cta-rail-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#6b7f6f;padding-right:3px}
+.cta-rail-current{display:inline-flex;align-items:center;justify-content:center;min-width:116px;min-height:30px;padding:4px 9px;border:1px solid #cbdccb;border-radius:5px;background:#fafdf7;color:#20412d;font-weight:600;white-space:nowrap}
+.cta-rail button{min-width:30px;min-height:30px;padding:4px 7px;border:1px solid transparent;border-radius:5px;background:transparent;color:#53675c;font:inherit;line-height:1;cursor:pointer}
+.cta-rail button:hover{background:#eaf3e8;color:#153f32}
+.cta-rail-all{padding-inline:11px!important;border-color:#cbdccb!important}
+.cta-rail button:focus-visible{outline:2px solid #936826;outline-offset:1px}
+@media(max-width:1200px){.cta-rail-label{display:none}.cta-rail-current{min-width:34px;padding-inline:6px}.cta-rail-current .cta-rail-current-name{display:none}}
+@media(max-width:900px){.cta-rail{grid-column:2;grid-row:1;justify-self:end}.cta-rail-step{display:none!important}}
+@media(max-width:560px){.cta-rail-current{display:none}}
+
+.cta-gallery{width:min(1180px,calc(100vw - 32px));max-height:88svh;padding:0;border:1px solid #b7cdbb;border-radius:14px;background:#f8fbf6;color:#2c4a3b;overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 60px #1d3f3140;font:13px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.cta-gallery::backdrop{background:#15332c8c}
+.cta-gallery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:18px 20px 14px;border-bottom:1px solid #dde7dc;position:sticky;top:0;background:#f8fbf6;z-index:2}
+.cta-gallery-kicker{margin:0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#6f8374}
+.cta-gallery h2{margin:3px 0 0;font:400 23px/1.2 'Varela Round',system-ui,sans-serif;letter-spacing:-.02em;color:#1d4435}
+.cta-gallery-note{margin:7px 0 0;max-width:62ch;color:#4d6557}
+.cta-gallery-dismiss{flex:none;min-height:36px;padding:7px 15px;border:1px solid #c3d5c4;border-radius:6px;background:#fff;color:#2f5340;font:inherit;cursor:pointer}
+.cta-gallery-dismiss:hover{background:#eef5ec}
+.cta-gallery-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:11px 20px;border-bottom:1px solid #e4ece2;background:#f2f7f0}
+.cta-gallery-bar>span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6f8374}
+.cta-bg-chips{display:flex;gap:4px}
+.cta-bg-chips button{min-height:32px;padding:6px 12px;border:1px solid #cbdccb;border-radius:5px;background:#fafdf7;color:#53675c;font:inherit;font-size:11px;cursor:pointer}
+.cta-bg-chips button[aria-pressed="true"]{background:#dfeedd;border-color:#a9c8ab;color:#1b4231;font-weight:600}
+.cta-motion-note{margin:0;flex:1 1 220px;min-width:0;font-size:11px;color:#6b7f6f}
+.cta-gallery-section{margin:0;padding:16px 20px 4px}
+.cta-gallery-section h3{margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6f8374}
+.cta-gallery-section p{margin:4px 0 0;font-size:11.5px;color:#5b7265}
+.cta-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:12px;padding:12px 20px 20px}
+.cta-gallery-grid[data-bg="sky"]{--cta-stage:#f2f9fa}
+.cta-gallery-grid[data-bg="sage"]{--cta-stage:#eaf1e5}
+.cta-gallery-grid[data-bg="paper"]{--cta-stage:#fbfaf3}
+.cta-card{display:grid;grid-template-rows:auto 1fr auto;border:1px solid #dbe5d9;border-radius:11px;background:#fff;overflow:hidden}
+.cta-card.is-current{border-color:#7eaa8c;box-shadow:0 0 0 1px #7eaa8c}
+.cta-card-head{display:flex;align-items:baseline;gap:9px;margin:0;padding:11px 14px 9px;font-size:12.5px;color:#2f5340}
+.cta-letter{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:4px;background:#e3eee1;color:#255340;font-size:10px;font-weight:700;flex:none}
+.cta-card.is-current .cta-letter{background:#255340;color:#f1f8ee}
+.cta-card-badge{margin-left:auto;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#7b8d80}
+.cta-card-stage{display:flex;align-items:center;justify-content:center;min-height:132px;padding:22px 16px;background:var(--cta-stage,#f2f9fa);border-block:1px solid #e6ece3}
+.cta-card-stage .i-primary{cursor:pointer}
+.cta-card-note{margin:0;padding:10px 14px 12px;font-size:11.5px;line-height:1.5;color:#5b7265}
+.cta-gallery-foot{margin:0;padding:0 20px 20px;font-size:11px;color:#6b7f6f}
+@media(max-width:700px){
+ .cta-gallery{width:calc(100vw - 16px);max-height:92svh}
+ .cta-gallery-head{flex-direction:column;gap:12px;padding:14px}
+ .cta-gallery-bar,.cta-gallery-section,.cta-gallery-grid,.cta-gallery-foot{padding-inline:14px}
+ .cta-gallery-grid{grid-template-columns:minmax(0,1fr)}
+}

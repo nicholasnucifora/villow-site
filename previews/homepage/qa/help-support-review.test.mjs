@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recentWindow, publicAmountLabel, relativeSupportDate, withPreviewSamples } from '../help-support-feed.js';
-import { amountIssue } from '../help-currency.js';
+import { mountSupporterFeed, recentWindow, publicAmountLabel, relativeSupportDate, withPreviewSamples } from '../help-support-feed.js';
+import { feedFixture } from './support-feed-fixture.mjs';
+import { amountIssue, currencyForLocales, oneTimeCurrencies } from '../help-currency.js';
 
 test('browsing wraps through only the newest 50 messages', () => {
   const records = Array.from({ length: 70 }, (_, index) => index);
@@ -13,6 +14,8 @@ test('browsing wraps through only the newest 50 messages', () => {
   assert.equal(publicAmountLabel({ kind: 'monthly' }), '');
   assert.equal(publicAmountLabel({ amount: 500, currency: 'aud', kind: 'monthly' }), 'A$5 / month');
   assert.equal(publicAmountLabel({ amount: 1234, currency: 'aud', kind: 'once' }), 'A$12.34');
+  assert.match(publicAmountLabel({ amount: 1500, currency: 'jpy', kind: 'once' }), /1,500$/);
+  assert.match(publicAmountLabel({ amount: 3500000, currency: 'ugx', kind: 'once' }), /35,000$/);
 });
 
 test('relative dates use the supplied day without inventing payment hours', () => {
@@ -38,4 +41,35 @@ test('private samples yield to real messages and cannot fill a public feed', () 
 test('custom amount validity matches server limits without changing entered cents', () => {
   for (const value of ['', '4.99', '0', '-5', '5e2', '5.001', '5.0.0', 'Infinity', '10000.01']) assert(amountIssue(value));
   for (const value of ['5', '12.34', '10000']) assert.equal(amountIssue(value), '');
+  assert.equal(amountIssue('3,50', 'USD', oneTimeCurrencies.USD), '');
+  assert(amountIssue('299', 'JPY', oneTimeCurrencies.JPY));
+  assert(amountIssue('500.01', 'JPY', oneTimeCurrencies.JPY));
+  assert.equal(amountIssue('500', 'JPY', oneTimeCurrencies.JPY), '');
+  assert.equal(currencyForLocales(oneTimeCurrencies, ['en-US']), 'USD');
+  assert.equal(currencyForLocales(oneTimeCurrencies, ['en', 'fr-CA']), 'CAD');
+  assert.equal(currencyForLocales(oneTimeCurrencies, ['en-IN']), 'INR');
+  assert.equal(currencyForLocales(oneTimeCurrencies, ['es-MX']), 'MXN');
+  assert.equal(currencyForLocales(oneTimeCurrencies, ['es-EC']), 'USD');
+  assert.equal(currencyForLocales(oneTimeCurrencies, ['fr-SN']), 'XOF');
+  assert.equal(currencyForLocales(oneTimeCurrencies, ['en-GH']), 'AUD');
+});
+
+test('all card treatments use only the shared AUD amount on each note, including loop copies', async t => {
+  const {root, get} = feedFixture(t);
+  const cases = [
+    [{amount: 2500, currency: 'aud'}, undefined], [{amount: 4999, currency: 'aud'}, undefined],
+    [{amount: 5000, currency: 'AUD', kind: 'monthly'}, '50'], [{amount: 9999, currency: 'aud'}, '50'],
+    [{amount: 10000, currency: 'aud'}, '100'], [{amount: 24999, currency: 'aud'}, '100'],
+    [{amount: 25000, currency: 'aud'}, '250'], [{kind: 'monthly', monthlyStatus: 'active'}, undefined],
+    [{amount: 25000, currency: 'usd'}, undefined], [{amount: -5, currency: 'aud'}, undefined],
+  ];
+  const supporters = cases.map(([details], i) => ({ displayName: String(i), message: 'Hello', ...details }));
+  const feed = mountSupporterFeed(root, { request: async () => ({supporters}), examples: () => null });
+  await feed.load();
+  const cards = [...get('[data-supporters]').children, ...get('[data-supporters-secondary]').children];
+  assert(cards.length > cases.length);
+  for (const card of cards) {
+    const i = Number(card.querySelector('strong').textContent);
+    assert.equal(card.dataset.artBand, cases[i][1]);
+  }
 });

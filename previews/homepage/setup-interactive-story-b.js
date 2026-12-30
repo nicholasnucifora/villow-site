@@ -13,6 +13,7 @@ export function initialiseExtensionStory(story) {
   theme: 'light',
   includeStory: true,
   youtubeLogoUrl: 'assets/extension-youtube-logo.png',
+  thumbnailBaseUrl: new URL('./images/extension-story/', import.meta.url).href,
   onStateChange: updateHome,
  });
  updateHome(demo.getState());

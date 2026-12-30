@@ -1,0 +1,142 @@
+/* Local design study: fast responses for the hero "Get started" action.
+
+   Three rounds were reviewed and rejected and are kept in
+   _archive/cta-2026-11-20/: shapes and colours, then slow arrow and disc
+   animation, then a near-silent round. From the third the owner chose the disc
+   lift — the mint disc brightening alongside the darkening the pill already does
+   — and asked for it WITHOUT a transition, because instant felt right and eased
+   felt laggy. That is now the button's own behaviour, in i.css, not a preset.
+
+   So the brief for this round is immediacy. Everything here is instant or under
+   a tenth of a second; nothing eases over 220ms, nothing loops, nothing sweeps.
+   The arrow is back in play, because the owner asked for an arrow idea done
+   properly — but only as a snap or a kick, never a drift, pass or draw.
+
+   Preset A is the button as it now stands and has no rules of its own. A preset
+   is chosen in the private preview rail, applies to every .i-primary on the page
+   (the hero and the closing invitation) and is remembered for the tab only.
+   Nothing is published, and no copy, destination, shape, size or palette
+   changes. .is-demo is the gallery's held-open state and never reaches the real
+   button. */
+
+[data-cta] .i-primary{position:relative;isolation:isolate}
+/* Held-open hover for gallery samples, mirroring the button's own hover.
+   Deliberately low specificity so a preset's own rules still override it. */
+.i-primary.is-demo{background:#295d59}
+.i-primary.is-demo>span{background:#e8faf0}
+
+/* B · Arrow snap — the arrow jumps four pixels and jumps back. No transition at
+   all, so there is nothing to wait for. Works even on a reduced-motion device. */
+[data-cta="b"] .i-primary:is(:hover,:focus-visible,.is-demo)>span svg{transform:translateX(4px)}
+
+/* C · Arrow flick — the same four pixels over 90ms on a hard ease-out curve:
+   smoothed at the end, still effectively instant at the start. */
+[data-cta="c"] .i-primary>span svg{transition:transform .09s cubic-bezier(.2,.9,.3,1)}
+[data-cta="c"] .i-primary:is(:hover,:focus-visible,.is-demo)>span svg{transform:translateX(4px)}
+
+/* D · Arrow kick — hover is left alone entirely. The arrow kicks five pixels the
+   moment the button is pressed, which is the one moment it means something. */
+[data-cta="d"] .i-primary:is(:active,.is-demo)>span svg{transform:translateX(5px)}
+
+/* E · Disc pop — the disc snaps up a tenth in 80ms and holds. */
+[data-cta="e"] .i-primary>span{transition:transform .08s cubic-bezier(.2,.9,.3,1)}
+[data-cta="e"] .i-primary:is(:hover,:focus-visible,.is-demo)>span{transform:scale(1.09)}
+
+/* F · Press — hover untouched; the whole pill gives two per cent in 60ms when
+   pressed, and springs straight back. */
+[data-cta="f"] .i-primary{transition:transform .06s ease-out}
+[data-cta="f"] .i-primary:is(:active,.is-demo){transform:scale(.98)}
+
+/* G · Lean — the disc and the arrow both shift right, instantly, so the whole
+   right-hand end leans towards the click. */
+[data-cta="g"] .i-primary:is(:hover,:focus-visible,.is-demo)>span{transform:translateX(3px)}
+[data-cta="g"] .i-primary:is(:hover,:focus-visible,.is-demo)>span svg{transform:translateX(2px)}
+
+/* H · Flash — the disc hits near-white on contact and falls back to its hover
+   tone in 220ms. The brightness arrives instantly; only the recovery is timed. */
+[data-cta="h"] .i-primary:is(:hover,:focus-visible,.is-demo)>span{animation:cta-flash .22s ease-out}
+@keyframes cta-flash{from{background:#fbfffd}to{background:#e8faf0}}
+
+/* I · Snap and pop — B and E together: the arrow jumps with no delay while the
+   disc swells behind it. The liveliest of the set, and still under 80ms. */
+[data-cta="i"] .i-primary>span{transition:transform .08s cubic-bezier(.2,.9,.3,1)}
+[data-cta="i"] .i-primary:is(:hover,:focus-visible,.is-demo)>span{transform:scale(1.07)}
+[data-cta="i"] .i-primary:is(:hover,:focus-visible,.is-demo)>span svg{transform:translateX(4px)}
+
+@media(prefers-reduced-motion:reduce){
+ /* The base page stops every transition with !important for reduced motion. B, D
+    and G have none to stop and behave identically either way; the rest need the
+    rail's existing opt-in before the real button will move. */
+ :root:has(body[data-r-preview-motion]) .i-primary{transition:transform .06s ease-out!important}
+ :root:has(body[data-r-preview-motion]) .i-primary>span{transition:transform .08s cubic-bezier(.2,.9,.3,1)!important}
+ :root:has(body[data-r-preview-motion]) [data-cta="c"] .i-primary>span svg{transition:transform .09s cubic-bezier(.2,.9,.3,1)!important}
+ :root:has(body[data-r-preview-motion]) [data-cta="h"] .i-primary:is(:hover,:focus-visible)>span{animation:cta-flash .22s ease-out!important}
+ /* Gallery samples are a motion inspector and animate on a reduced-motion device
+    too, each keeping its own timing, because that timing is what is being judged. */
+ .cta-swatch[data-cta="c"] .i-primary>span svg{transition:transform .09s cubic-bezier(.2,.9,.3,1)!important}
+ .cta-swatch:is([data-cta="e"],[data-cta="i"]) .i-primary>span{transition:transform .08s cubic-bezier(.2,.9,.3,1)!important}
+ .cta-swatch[data-cta="f"] .i-primary{transition:transform .06s ease-out!important}
+ .cta-swatch[data-cta="h"] .i-primary:is(:hover,:focus-visible,.is-demo)>span{animation:cta-flash .22s ease-out!important}
+}
+
+/* ---- Private comparison chrome. Never part of the product interface. ---- */
+.cta-rail{display:flex;align-items:center;gap:4px;flex:none;font:11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#42594f}
+.cta-rail-label{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#6b7f6f;padding-right:3px}
+.cta-rail-current{display:inline-flex;align-items:center;justify-content:center;min-width:116px;min-height:30px;padding:4px 9px;border:1px solid #cbdccb;border-radius:5px;background:#fafdf7;color:#20412d;font-weight:600;white-space:nowrap}
+.cta-rail button{min-width:30px;min-height:30px;padding:4px 7px;border:1px solid transparent;border-radius:5px;background:transparent;color:#53675c;font:inherit;line-height:1;cursor:pointer}
+.cta-rail button:hover{background:#eaf3e8;color:#153f32}
+.cta-rail-all{padding-inline:11px!important;border-color:#cbdccb!important}
+.cta-rail button:focus-visible{outline:2px solid #936826;outline-offset:1px}
+@media(max-width:1200px){.cta-rail-label{display:none}.cta-rail-current{min-width:34px;padding-inline:6px}.cta-rail-current .cta-rail-current-name{display:none}}
+@media(max-width:900px){.cta-rail{grid-column:2;grid-row:1;justify-self:end}.cta-rail-step{display:none!important}}
+@media(max-width:560px){.cta-rail-current{display:none}}
+
+.cta-gallery{width:min(1180px,calc(100vw - 32px));max-height:88svh;padding:0;border:1px solid #b7cdbb;border-radius:14px;background:#f8fbf6;color:#2c4a3b;overflow:auto;overscroll-behavior:contain;box-shadow:0 26px 60px #1d3f3140;font:13px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.cta-gallery::backdrop{background:#15332c8c}
+.cta-gallery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:18px 20px 14px;border-bottom:1px solid #dde7dc;position:sticky;top:0;background:#f8fbf6;z-index:2}
+.cta-gallery-kicker{margin:0;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#6f8374}
+.cta-gallery h2{margin:3px 0 0;font:400 23px/1.2 'Varela Round',system-ui,sans-serif;letter-spacing:-.02em;color:#1d4435}
+.cta-gallery-note{margin:7px 0 0;max-width:62ch;color:#4d6557}
+.cta-gallery-dismiss{flex:none;min-height:36px;padding:7px 15px;border:1px solid #c3d5c4;border-radius:6px;background:#fff;color:#2f5340;font:inherit;cursor:pointer}
+.cta-gallery-dismiss:hover{background:#eef5ec}
+.cta-gallery-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:11px 20px;border-bottom:1px solid #e4ece2;background:#f2f7f0}
+.cta-gallery-bar>span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6f8374}
+.cta-bg-chips{display:flex;gap:4px}
+.cta-bg-chips button{min-height:32px;padding:6px 12px;border:1px solid #cbdccb;border-radius:5px;background:#fafdf7;color:#53675c;font:inherit;font-size:11px;cursor:pointer}
+.cta-bg-chips button[aria-pressed="true"]{background:#dfeedd;border-color:#a9c8ab;color:#1b4231;font-weight:600}
+.cta-motion-note{margin:0;flex:1 1 220px;min-width:0;font-size:11px;color:#6b7f6f}
+.cta-gallery-section{margin:0;padding:16px 20px 4px}
+.cta-gallery-section h3{margin:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6f8374}
+.cta-gallery-section p{margin:4px 0 0;font-size:11.5px;color:#5b7265}
+.cta-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:12px;padding:12px 20px 20px}
+.cta-gallery-grid[data-bg="sky"]{--cta-stage:#f2f9fa}
+.cta-gallery-grid[data-bg="sage"]{--cta-stage:#eaf1e5}
+.cta-gallery-grid[data-bg="paper"]{--cta-stage:#fbfaf3}
+.cta-card{display:grid;grid-template-rows:auto 1fr auto;border:1px solid #dbe5d9;border-radius:11px;background:#fff;overflow:hidden}
+.cta-card.is-current{border-color:#7eaa8c;box-shadow:0 0 0 1px #7eaa8c}
+.cta-card-head{display:flex;align-items:baseline;gap:9px;margin:0;padding:11px 14px 9px;font-size:12.5px;color:#2f5340}
+.cta-letter{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:4px;background:#e3eee1;color:#255340;font-size:10px;font-weight:700;flex:none}
+.cta-card.is-current .cta-letter{background:#255340;color:#f1f8ee}
+.cta-card-badge{margin-left:auto;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#7b8d80}
+.cta-card-stage{display:grid;gap:13px;justify-items:center;align-content:center;min-height:132px;padding:20px 16px;background:var(--cta-stage,#f2f9fa);border-block:1px solid #e6ece3}
+.cta-card-stage .i-primary{cursor:pointer}
+/* Each sample sits under the current button so the two can be read together. */
+.cta-swatch{display:grid;gap:6px;justify-items:center}
+.cta-swatch-tag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#80917f}
+.cta-swatch-now .i-primary{cursor:default}
+.cta-demo-toggle{min-height:32px;padding:6px 12px;border:1px solid #cbdccb;border-radius:5px;background:#fafdf7;color:#53675c;font:inherit;font-size:11px;cursor:pointer}
+.cta-demo-toggle[aria-pressed="true"]{background:#dfeedd;border-color:#a9c8ab;color:#1b4231;font-weight:600}
+/* A device preference that silences every preset deserves more than a footnote. */
+.cta-motion-banner{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:0;padding:11px 20px;background:#fdf4e3;border-bottom:1px solid #ecdcbb;color:#6a5126;font-size:12px}
+.cta-motion-banner b{color:#4e3a16}
+.cta-motion-banner button{min-height:34px;padding:7px 13px;border:1px solid #d8bc84;border-radius:5px;background:#fffaf0;color:#5c4519;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.cta-motion-banner button:hover{background:#fdf0d8}
+.cta-motion-banner button[aria-pressed="true"]{background:#e7efdd;border-color:#aac7a4;color:#2c4a2a}
+.cta-card-note{margin:0;padding:10px 14px 12px;font-size:11.5px;line-height:1.5;color:#5b7265}
+.cta-gallery-foot{margin:0;padding:0 20px 20px;font-size:11px;color:#6b7f6f}
+@media(max-width:700px){
+ .cta-gallery{width:calc(100vw - 16px);max-height:92svh}
+ .cta-gallery-head{flex-direction:column;gap:12px;padding:14px}
+ .cta-gallery-bar,.cta-gallery-section,.cta-gallery-grid,.cta-gallery-foot{padding-inline:14px}
+ .cta-gallery-grid{grid-template-columns:minmax(0,1fr)}
+}

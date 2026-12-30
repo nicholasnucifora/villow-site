@@ -1,6 +1,7 @@
 // Source links work without JavaScript. Enhanced citations open a small,
 // non-modal summary on hover/focus/tap, with the full paper one click away.
 let activeCitation;
+export function closeActiveCitation() { activeCitation?.close(); }
 for (const citation of document.querySelectorAll('.cb-citation')) {
  const trigger = citation.querySelector('[data-citation-trigger]');
  const popup = citation.querySelector('.cb-citation-popover');
@@ -13,12 +14,35 @@ for (const citation of document.querySelectorAll('.cb-citation')) {
 
  const position = () => {
   const anchor = trigger.getBoundingClientRect();
-  const box = popup.getBoundingClientRect();
   const gutter = 12, gap = 8;
-  const left = Math.max(gutter, Math.min(anchor.left, innerWidth - box.width - gutter));
+  const map = popup.dataset.avoidAnchor === 'true' && popup.querySelector('.cb-record-map');
+  const expandedRecord = popup.dataset.recordExpanded === 'true';
+  if (map && !expandedRecord) {
+   // Keep a growing history from covering the icon that opens/pins it.
+   const available = Math.max(anchor.top-gap-gutter, innerHeight-anchor.bottom-gap-gutter);
+   const chrome = popup.scrollHeight-map.getBoundingClientRect().height;
+   map.style.maxHeight = `${Math.max(84,Math.min(340,available-chrome-1))}px`;
+  }
+  const box = popup.getBoundingClientRect();
+  if (expandedRecord) {
+   // Grow from the existing lower/right edge. Only move an edge when the
+   // viewport requires it; never turn an expansion into a recentered popup.
+   const right = Math.min(innerWidth-gutter, Number(popup.dataset.recordRight) || anchor.right);
+   const bottom = Math.min(innerHeight-gutter, Number(popup.dataset.recordBottom) || anchor.bottom);
+   popup.style.left = `${Math.max(gutter,right-box.width)}px`;
+   popup.style.top = `${Math.max(gutter,bottom-box.height)}px`;
+   return;
+  }
+  const centeredAbove = popup.dataset.placement === 'above';
+  const preferredLeft = popup.dataset.alignment === 'end' ? anchor.right - box.width
+   : centeredAbove ? (anchor.left + anchor.right - box.width) / 2 : anchor.left;
+  const left = Math.max(gutter, Math.min(preferredLeft, innerWidth - box.width - gutter));
   const below = anchor.bottom + gap;
   const above = anchor.top - box.height - gap;
-  const top = below + box.height <= innerHeight - gutter ? below : above >= gutter ? above : Math.max(gutter, innerHeight - box.height - gutter);
+  const maxTop = Math.max(gutter, innerHeight - box.height - gutter);
+  let top = below;
+  if (centeredAbove) top = Math.max(gutter, Math.min(above, maxTop));
+  else if (below > maxTop) top = above >= gutter ? above : maxTop;
   popup.style.left = `${left}px`;
   popup.style.top = `${top}px`;
  };
@@ -58,6 +82,9 @@ for (const citation of document.querySelectorAll('.cb-citation')) {
   else {show(); pinned = true;}
  };
  const controller = {close, position, citation};
+ if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(() => {if (!popup.hidden) position();}).observe(popup);
+ }
  trigger.addEventListener('pointerenter', event => {if (event.pointerType !== 'touch') show();});
  trigger.addEventListener('pointerleave', scheduleClose);
  popup.addEventListener('pointerenter', () => clearTimeout(closeTimer));
@@ -84,6 +111,10 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('pointerdown', event => {
  if (activeCitation && !activeCitation.citation.contains(event.target)) activeCitation.close();
+});
+// Radio-key navigation can hide a citation trigger without a pointer event.
+document.addEventListener('change', event => {
+ if (event.target.name === 'cb-video-view' || event.target.name === 'cb-action-example') activeCitation?.close();
 });
 window.addEventListener('resize', () => activeCitation?.position());
 window.addEventListener('scroll', () => activeCitation?.position(), {passive:true,capture:true});

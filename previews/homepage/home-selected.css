@@ -1,0 +1,201 @@
+.home-horizon {
+  position: absolute;
+  inset: auto 0 -1px;
+  width: 100%;
+  height: clamp(20px, 3vw, 68px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-home-layout] .wf-section .wf-complete {
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  gap: 18px;
+}
+[data-home-layout] .wf-complete h3 {
+  font-size: clamp(25px, 2.4vw, 32px);
+  line-height: 1.22;
+  color: #285649;
+  text-wrap: balance;
+  max-width: 15ch;
+}
+
+[data-home-layout] .finish-icon {width:96px;height:96px}
+.finish-burst {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:min(128%,98vw); height:117%; pointer-events:none; z-index:-1;
+}
+
+/* Each question keeps both sides available, even on phones. */
+[data-home-layout] .x-life .xl-comparisons .xc-shared-control {display:none}
+[data-home-layout] .x-life .xl-pair > .xl-compare-cell {
+  grid-area:auto; visibility:visible; opacity:1; transform:none; pointer-events:auto;
+}
+
+/* The comparison panel fades from warm to green in reading order. */
+[data-home-layout] .x-life {
+  --pair-fill:linear-gradient(to right,#f6eada 38%,#e0eedb 62%);
+}
+[data-home-layout] .x-life .xl-comparisons {margin-inline:0;background:none;overflow:visible}
+body.version-r-motion[data-home-layout] .l-topics-ready .xl-compare-row:not([hidden]) {animation:none !important}
+[data-home-layout] .x-life .xl-pair {
+  border-radius:28px;overflow:hidden;background:var(--pair-fill);
+}
+[data-home-layout] .x-life .xl-pair > .xl-compare-cell {background:transparent}
+[data-home-layout] .x-life .topic-question {
+  grid-column:1/-1;font:400 clamp(22px,2.1vw,29px)/1.3 'Varela Round',sans-serif;
+  letter-spacing:-.035em;color:#254e42;text-wrap:balance;text-align:center;margin:28px 16px 0;
+}
+/* Keep each example and its explanation together. */
+[data-home-layout] .x-life .xl-pair > .xl-compare-cell {padding-block:18px 26px}
+[data-home-layout] .x-life .xl-compare-cell > p {
+  display:block;min-height:0;max-width:460px;text-wrap:balance;
+  font:500 16px/1.45 'Navigation Nunito',sans-serif;
+}
+[data-home-layout] .x-life .comparison-detail {
+  display:block;margin-top:6px;font-size:14px;line-height:1.5;
+}
+[data-home-layout] .x-life .xl-cell-pattern > p {color:#664d3b}
+[data-home-layout] .x-life .xl-cell-pattern .comparison-detail {color:#74614f}
+[data-home-layout] .x-life .xl-cell-villow > p {color:#295641}
+[data-home-layout] .x-life .xl-cell-villow .comparison-detail {color:#466752}
+[data-home-layout] .x-life .xl-compare-cell .xl-compare-art {margin-bottom:16px}
+/* A taller to-do list must not stretch the 16:9 video across its neighbour. */
+[data-home-layout] .x-life .xl-watch-video {width:100%}
+@media(min-width:601px) and (max-width:800px) {
+  [data-home-layout] .x-life .xl-watch-composition {grid-template-columns:minmax(0,1.45fr) minmax(104px,1fr)}
+}
+
+/* Varela Round has one weight. Thicken the strokes without changing the letter shapes. */
+[data-home-layout] .x-life .comparison-name {
+  font:400 1.06em/1.4 'Varela Round',sans-serif;letter-spacing:-.02em;
+  white-space:nowrap;color:#28614b;-webkit-text-stroke:.028em currentColor;
+}
+[data-home-layout] .x-life .xl-cell-pattern .comparison-name {color:#834d2d}
+
+[data-home-layout] .x-life .l-topic-tab:focus-visible {outline:3px solid #346a5a;outline-offset:-3px}
+[data-home-layout] .x-life .l-topic-icon {flex:none;box-shadow:none;background:none;color:inherit}
+[data-home-layout] .x-life .l-topic-icon,
+[data-home-layout] .x-life .l-topic-icon svg {width:21px;height:21px}
+
+/* Keep the compact control centred on the panel edge across all four layouts. */
+[data-home-layout] .x-life .l-topic-tabs {
+  display:grid;grid-template-columns:1fr 1.24fr 1.24fr .94fr;align-items:stretch;
+  position:relative;z-index:1;width:min(96%,604px);margin:0 auto -26px;gap:2px;
+  padding:5px;background:#fffef9;border-radius:999px;box-shadow:0 3px 14px #1d43341a,0 1px 3px #1d433410;
+}
+[data-home-layout] .x-life .l-topic-tab {
+  font:700 15px/1.25 'Navigation Nunito',sans-serif;color:#496558;
+  min-width:0;max-width:none;justify-content:center;
+  flex-direction:row;gap:5px;min-height:42px;border-radius:999px;
+}
+[data-home-layout] .x-life .l-topic-tab[aria-selected="false"]:hover {
+  background:#f5f4ed;color:#324e42;
+}
+
+[data-home-layout] .x-life .l-topic-tab[aria-selected="true"] {
+  background:#ede9df;color:#253e35;font-weight:800;
+}
+
+[data-home-layout] .x-life .l-topics-ready .topic-question {margin-top:54px}
+
+@media(max-width:740px) {
+  [data-home-layout] .x-life .l-topic-tabs {width:min(100%,604px);margin-bottom:-27px}
+  [data-home-layout] .x-life .l-topic-tab {min-height:44px;padding:0;gap:4px;font-size:13px}
+  [data-home-layout] .x-life .l-topic-icon,
+  [data-home-layout] .x-life .l-topic-icon svg {width:18px;height:18px}
+  [data-home-layout] .x-life .l-topics-ready .topic-question {margin-top:48px}
+}
+@media(max-width:600px) {
+  [data-home-layout] .x-life {--pair-fill:linear-gradient(#f6eada 42%,#e0eedb 58%)}
+}
+@media(max-width:540px) {
+  [data-home-layout] .x-life .l-topic-tabs {
+    padding-inline:4px;gap:0;grid-template-columns:1fr 1.08fr 1.08fr .92fr;
+  }
+  [data-home-layout] .x-life .l-topic-tab {gap:3px;font-size:clamp(11px,3.2vw,13px);line-height:1.12}
+  [data-home-layout] .x-life .l-topic-tab:is([data-l-topic="sidebar"],[data-l-topic="usage"]) {gap:7px}
+  [data-home-layout] .x-life .l-topic-tab > span:last-child {
+    text-align:left;max-width:4em;text-wrap:balance;
+  }
+  [data-home-layout] .x-life .l-topic-icon,
+  [data-home-layout] .x-life .l-topic-icon svg {width:16px;height:16px}
+}
+@media print {
+  [data-home-layout] .x-life .l-topic-tabs {display:none}
+}
+
+/* Only the homepage has the dark footer. */
+[data-home-layout] .fs-closing h2 {text-wrap: balance}
+[data-home-layout] .fs-closing h2 span {text-wrap: balance;display:inline-block}
+
+/* Anchor the art at the base so
+   wrapping the copy never moves the horizon into the text. */
+[data-home-layout] .n-closing-stack {
+  --footer-ink:#103938;
+  --scene:url("assets/home-daylight-cel.webp");
+  /* Match both ends when the browser rounds fractional section boundaries. */
+  background:linear-gradient(#fbfaf3 100px,var(--footer-ink) 100px);
+}
+/* Paddle is the selected illustration for Soft Nunito. */
+[data-home-layout] .n-closing-stack {
+  --water:url("assets/home-turtle-paddle.webp");
+}
+[data-home-layout] .n-closing-stack .fs-closing {
+  --landscape:clamp(288px,33.333vw,620px);
+  background:linear-gradient(#fbfaf3 calc(100% - 6px),var(--footer-ink) 0);
+  padding-top:clamp(44px,4.4vw,68px);
+  padding-bottom:max(var(--landscape) * .4, 158px - 9vw);
+}
+[data-home-layout] .fs-closing .hc-actions {min-height:92px;margin-top:18px}
+[data-home-layout] .fs-closing .fs-closing-lead {margin-top:20px;text-wrap:balance}
+[data-home-layout] .n-closing-stack .fs-closing::after {
+  height:min(100%,var(--landscape));bottom:-1px;
+  /* Keep the right detail centred on the waterline as it shrinks on phones. */
+  --frame-width:max(100%,864px);
+  background:
+    linear-gradient(transparent 72%, #1039381a 81%, #1039389c 92%, var(--footer-ink) 99%),
+    var(--water,none) var(--water-frame,right 82% / min(175vw,var(--frame-width)) min(58.333vw,var(--landscape))) no-repeat,
+    var(--scene) left bottom / var(--frame-width) var(--landscape) no-repeat;
+  mask-image:linear-gradient(transparent 25%, #0004 42%, #000d 59%, #000 70%);
+}
+
+/* Leave the full directory available, with lighter type than the header menu. */
+[data-home-layout] .n-closing-stack footer.shared-preview-footer {
+  --nav-ink:#b1c8be;--nav-hover:#fff;background:var(--footer-ink);color:var(--nav-ink);
+  --nav-font:'Navigation Nunito',sans-serif;--nav-weight:500;--nav-size:14px;
+  --nav-heading-weight:500;--nav-heading-size:15px;padding-top:30px;
+}
+[data-home-layout] footer.shared-preview-footer[data-directory-variant] :is(.n-footer-nav h2,.n-footer-brand) {color:#d4e1d9}
+[data-home-layout] footer.shared-preview-footer[data-directory-variant] :is(.n-footer-project p,.shared-footer-email,.shared-footer-bottom) {color:var(--nav-ink)}
+[data-home-layout] footer.shared-preview-footer .n-footer-nav :is(a,li>span) {color:var(--nav-ink)}
+[data-home-layout] footer.shared-preview-footer[data-directory-variant] .n-footer-brand:is(:hover,:focus-visible),
+[data-home-layout] footer.shared-preview-footer .n-footer-nav :is(a,li>span):is(:hover,:focus-visible) {background:#ffffff19;color:white}
+[data-home-layout] footer.shared-preview-footer a:focus-visible {outline-color:#ffce8a}
+[data-home-layout] footer.shared-preview-footer .n-footer-project {background:none}
+/* Keep the soft side light at the leg tips on every dark footer. */
+[data-home-layout] footer .footer-spidey {
+  --leg-light:#e3efc71e;
+  filter:drop-shadow(0 0 3px #e3efc794);
+}
+[data-home-layout] footer .footer-spidey::before {
+  content:"";position:absolute;inset:0 -6px;
+  background:radial-gradient(ellipse 8px 15px at 18% 54%,var(--leg-light),transparent),
+             radial-gradient(ellipse 8px 15px at 82% 54%,var(--leg-light),transparent);
+}
+/* Footer attribution follows the directory on the homepage. */
+[data-home-layout] footer.shared-preview-footer .rd-attribution {
+  grid-column:1/-1; width:100%; max-width:none; margin:0;
+  font:500 12px/1.6 'Navigation Nunito',sans-serif; color:#a6c0b7;
+  background:none; padding:18px 0 0; border-top:1px solid #ffffff2e;
+  text-align:left; text-wrap:pretty;
+}
+[data-home-layout] footer .rd-attribution + .shared-footer-bottom {border-top:0;padding:0;margin-top:-18px}
+[data-home-layout] footer.shared-preview-footer .n-footer-nav h2 {font-weight:500;font-size:15px;margin-bottom:10px}
+[data-home-layout] footer.shared-preview-footer .shared-footer-inner {padding-top:6px}
+@media(max-width:850px) {
+  [data-home-layout] .n-closing-stack footer.shared-preview-footer {padding-top:16px}
+  [data-home-layout] footer .rd-attribution + .shared-footer-bottom {margin-top:-10px}
+}

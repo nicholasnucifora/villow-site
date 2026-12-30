@@ -1,0 +1,142 @@
+/* Use the same scale, type and spacing as ViewingReviewPanel. The date rail
+   and tabs stay in place while the selected guest diary changes below. */
+.time-preview .tt-history.vh {
+  --surface:white;--quiet:#50676f;--accent:#2b716d;
+  padding:0;background:var(--surface);color:#102e3a;text-align:left;
+  font:400 14px/1.45 'Villow Inter',system-ui,sans-serif;letter-spacing:normal
+}
+.vh [hidden] {display:none!important}
+.vh button,.vh select {font:inherit;color:inherit;cursor:pointer;border:0;padding:0}
+.vh-head {padding:16px 24px}
+.vh-head strong {display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:32px}
+.vh-head>span {display:block;margin-top:4px;color:var(--quiet)}
+.vh-top,.vh-top nav {display:flex;align-items:center;gap:4px}
+.vh-top {flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:16px;min-height:44px}
+.vh-top>span {font-weight:550;margin-right:6px;color:var(--quiet)}
+.vh-top button {font-weight:600;color:var(--quiet);background:transparent;padding:8px 14px;border-radius:40px}
+.vh-top button:hover {color:var(--accent)}
+.vh-top button[aria-pressed=true] {color:var(--accent);background:#deebe7}
+.vh-carousel {position:relative;margin:0 20px 10px}
+.vh-days {position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;user-select:none}
+.vh-carousel:has([data-advance="-1"]:not([hidden])) {--fade-left:transparent}
+.vh-carousel:has([data-advance="1"]:not([hidden])) {--fade-right:transparent}
+.vh-days {mask-image:linear-gradient(to right,var(--fade-left,black),black 54px,black calc(100% - 54px),var(--fade-right,black))}
+.vh-days button {flex:none;display:grid;position:relative;background:#e9f5f1;width:168px;height:102px;border-radius:12px;padding:14px;text-align:left}
+.vh-days button:active {cursor:grabbing}
+.vh-days button[aria-pressed=true] {box-shadow:inset 0 0 0 2px #52716f;background:white}
+.vh-days button[aria-pressed=true]::before {content:"";position:absolute;right:14px;top:14px;width:8px;height:8px;border-radius:50%;background:#102e3a}
+.vh-days button:hover {box-shadow:inset 0 0 0 2px #52716f}
+.vh-days button span {font-size:12px;font-weight:600}
+.vh-days b {font-size:24px;font-weight:650;letter-spacing:-.03em}
+.vh-days button>i {display:flex;align-self:end;height:6px;border-radius:20px;overflow:hidden;background:#d8e3df}
+.vh-days .vh-worth {background:#10b981}
+.vh-days .vh-not {background:#f43f5e}
+.vh-days .vh-watch {background:repeating-conic-gradient(#5d9897 0 25%,#add7d3 0 50%) 0/10px 10px}
+.vh-days .vh-browsing {background:repeating-linear-gradient(-45deg,#d5d5db 0 4px,#c5c9d2 4px 8px)}
+.vh-days .vh-unrated {background:#d3d4da}
+.vh .vh-arrow {position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;background:white;border:1px solid #d1e1dc;box-shadow:0 3px 6px #16374020;color:#476664;border-radius:50%;right:8px}
+.vh .vh-arrow:hover {background:#f4f9f7}
+.vh .vh-arrow[data-advance="-1"] {left:8px;right:auto}
+.vh-arrow[data-advance="-1"] svg {transform:rotate(180deg)}
+.vh .tt-history-view {position:relative;padding:18px clamp(14px,3vw,26px) 32px}
+.vh-top select,.vh .vh-more {background:transparent;color:var(--accent);font-weight:600;padding:8px}
+.vh .vh-more {display:block;margin:12px auto 0}
+.vh .vh-more:hover {text-decoration:underline}
+.vh-days .tv-strip {height:6px;margin:0;align-self:end}
+.vh-summary,.vh-key {display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;color:var(--quiet);margin-bottom:15px}
+.vh-summary strong,.vh-summary b {font-size:18px;font-weight:600;color:#102e3a}
+.vh-summary strong {margin-right:auto}
+.vh-key {font-size:13px}
+.vh-key i {display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}
+.vh-hour {display:grid;grid-template-columns:5em 1fr;align-items:center;font-size:13px;color:#50676f;padding-block:5px}
+.vh-hour b {font-weight:560}
+.vh-hour div {position:relative;height:32px;background:repeating-linear-gradient(90deg,#edf4f1 0 calc(25% - 1px),#ccdfda calc(25% - 1px) 25%);border-radius:6px}
+.vh .vh-hour button {position:absolute;height:100%;border-radius:4px;box-shadow:inset 0 0 0 1px #ffffff90;min-width:2px}
+.vh-hour button:is(:hover,:focus-visible) {outline:2px solid #163f3b;z-index:1}
+.vh-gap {margin:5px 0 5px 5em;color:#617878;font-size:13px}
+.vh .vh-hour [data-inspected] {outline:2px solid #163f3b;z-index:1}
+.vh-visit {
+  position:fixed;left:0;top:0;z-index:10000;box-sizing:border-box;width:256px;
+  max-width:calc(100vw - 16px);padding:12px;pointer-events:none;text-align:left;
+  border-radius:16px;background:rgb(237 247 242 / 94%);box-shadow:0 12px 32px -10px #0005;
+  backdrop-filter:blur(24px) saturate(1.6);will-change:transform;
+  color:#50676f;font:400 12px/16px 'Villow Inter',system-ui,sans-serif;
+}
+.vh-visit[role=dialog] {pointer-events:auto}
+.vh-visit>div {position:relative}
+.vh-visit img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#e7f2ec}
+.vh-visit button {display:grid;place-items:center;position:absolute;top:6px;right:6px;padding:0;width:24px;height:24px;border:0;background:none;cursor:pointer;color:inherit}
+.vh-visit img+button {color:white;filter:drop-shadow(0 1px 2px #000)}
+.vh-visit button:hover {opacity:.7}
+.vh-visit .vh-visit-title {display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14px;line-height:20px;color:#102e3a;font-weight:600}
+.vh-visit>div+.vh-visit-title {margin-top:8px}
+.vh-visit p {font:inherit;letter-spacing:normal;margin:4px 0 0}
+.vh-visit b {color:#102e3a}
+.vh-visit-info {display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.vh-visit [data-result="0"] {color:#047857}
+.vh-visit [data-result="1"] {color:#be123c}
+.vh-visit [data-result="2"] {color:#916111}
+.vh [data-view-panel]:not([data-view-panel="0"]) {padding:0 24px 24px;min-height:345px}
+.vh .vh-filter {display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-block:6px 14px}
+.vh-filter b {font-size:17px;margin-right:auto;font-weight:600}
+.vh-filter select {color:#244652;border-radius:12px;background:#f0f4f3;padding:10px;max-width:100%}
+.vh article {display:grid;grid-template-columns:23% 1fr auto;gap:20px;align-items:start;padding:20px 0;border-top:1px solid #dbe9e4}
+.vh article img {width:100%;background:#e7f2ec;border-radius:11px;aspect-ratio:16/9;object-fit:cover}
+.vh article>div {display:grid;gap:5px;color:var(--quiet);font-size:16px}
+.vh article small {font-size:14px}
+.vh article strong {font-size:19px;color:#102e3a;font-weight:600}
+.vh-verdict {font-size:14px;font-weight:600;padding:9px 14px;background:#ebebee;color:#606571;border-radius:12px}
+.vh-verdict[data-answer-label="0"] {background:#e1f4ec;color:#047857}
+.vh-verdict[data-answer-label="1"] {background:#f9e8ed;color:#be123c}
+.vh-empty {padding-block:20px;color:var(--quiet)}
+.time-preview .vh .tu-channels {background:none;font:500 14px/1.45 'Villow Inter',system-ui,sans-serif;color:#102e3a;padding:0;margin:0}
+.vh .tu-channels caption {font-size:17px;font-weight:650}
+.vh .tu-channels caption span {display:none}
+.time-preview .vh .tu-channels+.tu-channels {margin-top:24px}
+.vh .tu-channels :is(th,td) {font-size:14px;font-weight:600}
+.vh .tu-channels tbody tr:nth-child(odd) {background:transparent}
+.vh .tu-channels tbody tr:nth-child(even) {background:#e9f5f1}
+.vh .tu-channels thead th {font-size:13px}
+.vh .tu-channels th>span {width:40px;height:40px;vertical-align:middle;overflow:hidden;background:#102e3a14;color:#50676f}
+.vh .vh-source-icon {width:20px;height:20px}
+.vh .vh-browser {width:24px;height:24px}
+.vh .tu-channels tbody th {display:flex;align-items:center}
+.vh .tu-channels tbody th>span {flex:none}
+.vh .tu-channels tbody th small {display:block;font-size:12px;color:#50676f;font-weight:500;line-height:1.4;margin-top:2px;text-wrap:pretty}
+.vh .tu-channels th>span img {width:100%;height:100%;object-fit:cover}
+.time-explore #history>h2 {margin-bottom:28px}
+.time-explore .vh .vh-head {padding:0 clamp(14px,3vw,24px) 18px}
+.time-explore .vh .tj-index {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.time-explore .vh .tj-index button {font-family:'Navigation Nunito',Nunito,system-ui,sans-serif;font-weight:720;text-align:center}
+.time-explore .vh .tj-index button[aria-pressed=true] {background:#dbefe2;color:#164a38;font-weight:820}
+.time-explore .vh .vh-top p {margin:0;color:#3e6058;max-width:690px;flex:1;min-height:2lh;font:500 16px/1.5 'Navigation Nunito',Nunito,system-ui,sans-serif;text-wrap:pretty}
+.time-explore .vh .vh-top select {margin-left:auto}
+.time-explore .vh .vh-more {border-radius:22px;background:#e4f1e7;color:#235d4b;padding:11px 20px}
+.time-explore .vh .vh-more:hover {text-decoration:none;background:#d5ebda}
+@media(max-width:700px){
+  .time-explore .vh .vh-top p {flex-basis:100%;font-size:15px;min-height:3lh}
+  .time-explore .vh .tj-index button {font-size:clamp(12px,3.4vw,15px);height:100%}
+  .vh .tu-channels th>span {width:32px;height:32px}
+  .time-preview .vh.tt-history {--surface:#f6fbf8}
+  .vh-head {padding:12px}
+  .vh-top {gap:10px;margin-top:12px}
+  .vh-top nav {width:100%;justify-content:space-between;max-width:340px;gap:0}
+  .vh-top button {font-size:clamp(11px,3.3vw,14px);padding:9px clamp(4px,2vw,12px)}
+  .vh-top>span {font-size:13px}
+  .vh-carousel {margin-inline:10px}
+  .vh-days button {width:clamp(125px,36vw,168px);height:92px;padding:12px}
+  .vh-days button[aria-pressed=true]::before {width:6px;height:6px;right:9px}
+  .vh-days b {font-size:22px}
+  .vh .vh-arrow {width:32px;height:32px;right:2px}
+  .vh .vh-arrow[data-advance="-1"] {left:2px}
+  .vh [data-view-panel]:not([data-view-panel="0"]) {padding-inline:12px}
+  .vh .vh-filter b {width:100%}
+  .vh-filter select {font-size:12px;padding:8px 3px;flex:1 1 40%;min-width:0}
+  .vh article {grid-template-columns:32% 1fr;gap:8px 12px;padding:16px 0}
+  .vh article div {grid-row:1/3;grid-column:2;font-size:14px}
+  .vh article strong {font-size:15px}
+  .vh article small {font-size:12px}
+  .vh-verdict {font-size:12px;text-align:center;padding:6px 2px}
+  .vh .tu-channels :is(th,td) {font-size:13px}
+  .vh .tu-channels thead th {font-size:11px}
+}

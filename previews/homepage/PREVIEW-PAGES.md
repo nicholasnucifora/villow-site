@@ -3,7 +3,8 @@
 The local preview has independent page families:
 
 - Homepage — **34 · Soft Nunito**, the sole active homepage preset. `/` and `index.html` show the same page; retired homepage URLs redirect to 34.
-- Set up your feed — `setup-b.html` (Guided choice).
+- Set up your feed — **X** at `/download` is the selected comparison. X, Y and Z vary only the invitation to explore Viewing habits.
+- Viewing habits — **U · By product** at `/time-usage` is the only active version. The Villow app and Villow extension have separate tabs. Both trend charts are in Viewing history → Trends. Earlier links, including `/previews/time-by-product`, open U. The previous layouts are kept in `_archive/viewing-habits-before-u/`.
 - Setup instructions — `setup-instructions-b.html`.
 - Hosting your Villow — `setup-hosting-b.html`, `setup-hosting-c.html`, and `setup-hosting-d.html`.
 - Design concepts — `concepts-b.html` (Open chapters).
@@ -91,7 +92,27 @@ The extension chat was consulted directly for the original comparison, whose wor
 
 Hosting prices checked on 30 October 2026: [Vercel Pro](https://vercel.com/pricing) is listed at US$20/month and [Supabase Pro](https://supabase.com/pricing) from US$25/month. If both are needed, their combined base is US$45/month before tax, add-ons and extra usage; this is not a total-cost ceiling or a claim every group needs both. Free allowances may not cover a group. Membership revocation is implemented in the app Admin page, but does not delete stored data, reset provider quotas or reverse accrued billing.
 
-## Setup B: guided choice
+## Setup comparisons on /download
+
+X is the local starting point at `/download`. It centres the heading on the page and shifts the three equal product columns 5% to the right. Customisable limits has three green ticks. Hover, focus or tap the amber tick with an asterisk for the extension’s extra browser setup on phones and tablets. Without JavaScript the explanation expands inline.
+
+The rail shortcut moves between the comparison and the invitation. When the invitation is in view, switching tabs keeps that part of the page visible. Direct links can end in `#setup-habits`.
+
+- X (Still deciding) has a short invitation to compare the app and extension through interactive examples.
+- Y (Examples) at `/previews/setup-examples` puts the app and extension examples side by side above a single link.
+- Z (By product) at `/previews/setup-by-product` links directly to the corresponding product on Viewing habits.
+
+The product headings stay pinned until the last comparison row reaches them. The active button reads “Hide setup” and clears the choice when pressed again. For the combined option the two paths converge on one connection note. The standalone instructions retain their full preview. With reduced motion the page only moves enough to reveal the introduction. Preview motion in the design rail opts in to scrolling for this tab. The earlier N, T, U and X pairings are in `_archive/setup-before-x/`.
+
+Selecting a product reveals its setup under the table. Compare options returns to the highlighted column. Use `?path=web#setup-steps`, `?path=extension#setup-steps` or `?path=both#setup-steps` to link to open instructions. Opening a setup button in another tab or following it with JavaScript disabled still uses the standalone setup page. Both pages reuse the app and extension guides. Only the comparison uses `setup-inline.js`.
+
+The previous button designs are in `_archive/setup-before-inline/`. The earlier weighted columns, V and W layouts and text invitations are in `_archive/setup-weighted-first-pass/`. The former numbered picker, Features, Three columns, Corner title and Symbol key are in `_archive/setup-first-alignment/`. Older H, N and P designs are in `_archive/setup-before-alignment/`.
+
+Edit `setup-choice-copy.mjs` for the wording. The table, styling and disclosure live in `setup-choices.mjs`, `setup-choices.css` and `setup-choices.js`. Run `node previews/homepage/render-secondary-pages.mjs --page=setup` to refresh the saved setup previews or use `--page=time` for Viewing habits. Use `npm run dev` on loopback port 4411.
+
+Retired setup links open the selected comparison. The previous templates and saved pages are in `_archive/setup-layouts-before-wording/`, `_archive/setup-wording-before-habits/` and `_archive/setup-first-invitations/`. The earlier guide notes below are historical.
+
+## Original guided choice (formerly Setup B)
 
 ### Current owner-guide preview (2 November 2026)
 

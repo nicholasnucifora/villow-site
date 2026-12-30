@@ -1,8 +1,10 @@
 # Homepage: habits and controls
 
-The local homepage 34 and its index alias show “See your habits. Adjust on
-the spot.” followed by “Learn from what you watch.” Keep these saved pages
-synchronized via `sync-preview-pages.mjs`.
+The local homepage 34 and its index alias open with “Learn from what you watch.”
+The “See when you watch” disclosure replaces the feed suggestion and its
+introduction with “See your habits. Adjust on the spot.” in the same space.
+Closing it returns to the suggestion. The disclosure works without JavaScript.
+Keep these saved pages synchronized via `sync-preview-pages.mjs`.
 
 “See your habits. Adjust on the spot.” explains the benefit of seeing activity
 and editing settings together. The example uses fictional activity only. It has
@@ -18,7 +20,7 @@ only within this section. Other motion behavior is unaffected.
 
 The saved markup uses the default fictional curve from
 `watch-pattern-geometry.js` and `watch-pattern-spline.js`. The weekday-selector
-script is historical source. The adjacent “Learn from what you watch” example
+script is historical source. The default “Learn from what you watch” example
 shows how ratings and skips for the fictional Rory, Somehow channel can
 inform a suggestion to consider unsubscribing.
 

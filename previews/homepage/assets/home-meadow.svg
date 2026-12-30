@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 320" fill="none">
+  <style>.scene{display:none}.scene:target{display:inline}</style>
+  <defs>
+    <linearGradient id="grass" x2="0.2" y2="1">
+      <stop stop-color="#aec49c"/><stop offset="1" stop-color="#809f7e"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#d7e8dc"/><stop offset="1" stop-color="#91baae"/>
+    </linearGradient>
+    <linearGradient id="roof" x2="0.3" y2="1">
+      <stop stop-color="#51816e"/><stop offset="1" stop-color="#315d51"/>
+    </linearGradient>
+    <path id="fir" d="M-23 0Q-6-99 0-99Q7-99 24 0" fill="currentColor"/>
+    <g id="grove">
+      <use href="#fir" color="#668970" transform="translate(-29) scale(.73)"/>
+      <use href="#fir" color="#476f5b"/>
+      <use href="#fir" color="#749477" transform="translate(26) scale(.52)"/>
+      <path d="M-53 0q0-27 20-26 12-23 29 0 25-10 24 26" fill="#54795e"/>
+    </g>
+    <g id="birds" stroke="#537764" stroke-width="4" stroke-linecap="round">
+      <path d="M0 18q9-3 16 8 4-11 13-11m34-13q12-5 19 9 6-13 17-10m11 43q7-3 12 6 4-8 12-8"/>
+    </g>
+    <g id="lodge">
+      <path d="M9 43 42 7h77l33 39v52H9Z" fill="#e0a56d"/>
+      <path d="M72 45h80v53H72" fill="#bd7650"/>
+      <path d="M11 61h59m-59 9h59m-59 9h59M76 56h75m-75 10h75m-75 10h75m-75 10h75" stroke="#a1583d" opacity=".3" stroke-width="2"/>
+      <path d="M101 17V-6h14v26" fill="#9e6349"/>
+      <path d="M-2 48 37 3h86l39 45H70L40 13 8 48Z" fill="url(#roof)"/>
+      <path d="M72 48 40 10 6 48" stroke="#294f45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="30" y="57" width="19" height="39" rx="2" fill="#734c39"/>
+      <circle cx="39" cy="38" r="8" fill="#ffe8aa" stroke="#996341" stroke-width="3"/>
+      <path d="M88 58h20v20H88zm30 0h20v20h-20z" fill="#ffe8aa" stroke="#824934" stroke-width="3"/>
+      <path d="M98 58v20m30-20v20M88 68h50" stroke="#a36241" stroke-width="2"/>
+      <path d="M107-16c19-21-19-29 9-50" stroke="#d5ddcd" stroke-width="6" stroke-linecap="round" opacity=".69"/>
+    </g>
+    <path id="foot" d="M0 241C292 214 489 300 845 259S1334 211 1600 253V320H0Z" fill="#c7cfb7"/>
+  </defs>
+
+  <g class="scene" id="meadow">
+    <use href="#birds" transform="translate(1238 118) scale(.77)"/>
+    <path d="M0 156Q246 122 630 208T1258 192Q1463 145 1600 174V320H0Z" fill="#e5e9d6"/>
+    <use href="#grove" transform="translate(183 198) scale(.89)"/>
+    <use href="#lodge" transform="translate(235 140) scale(.57)"/>
+    <use href="#grove" transform="translate(354 213) scale(.51)"/>
+    <path d="M0 196Q162 170 384 209T835 259Q1229 214 1600 200V320H0Z" fill="#b3c5a3"/>
+    <path d="M0 228Q216 274 611 246T1160 207T1600 223V320H0Z" fill="#dce3cd"/>
+    <use href="#foot"/>
+  </g>
+
+  <g class="scene" id="cabin">
+    <use href="#birds" transform="translate(305 75) scale(.92)"/>
+    <path d="M0 129C380 87 489 236 743 214S1225 98 1600 156V320H0Z" fill="#e3e8d6"/>
+    <path d="M0 209Q167 124 477 179T879 246Q1446 112 1600 160V320H0Z" fill="#c9d8bc"/>
+    <use href="#grove" transform="translate(143 205) scale(.9)"/>
+    <use href="#grove" transform="translate(211 212) scale(.6)"/>
+    <path d="M0 172Q260 195 617 254T1600 156V320H0Z" fill="#abc09e"/>
+    <use href="#grove" transform="translate(1418 180) scale(1.42)"/>
+    <use href="#grove" transform="translate(1510 188) scale(.9)"/>
+    <use href="#grove" transform="translate(1160 203) scale(.8)"/>
+    <use href="#lodge" transform="translate(1214 93)"/>
+    <path d="M1600 191Q1361 143 1118 202T566 279L1600 320Z" fill="url(#grass)"/>
+    <path d="M1254 180q-89 20-57 31t-25 39h64q36-22-13-39-30-10 42-31" fill="#f4dfb2"/>
+    <path d="M0 218Q400 185 828 276Q1250 204 1600 221V320H0Z" fill="#dce4cc"/>
+    <use href="#foot"/>
+  </g>
+
+  <g class="scene" id="lake">
+    <use href="#birds" transform="translate(269 94) scale(.72)"/>
+    <path d="M0 124Q225 95 521 169T1129 162T1600 138V320H0Z" fill="#dce5d6"/>
+    <path d="M0 165Q180 113 511 202T1214 180T1600 158V290H0Z" fill="#b6cdb7"/>
+    <path d="M0 192Q700 213 1600 185V320H0Z" fill="url(#water)"/>
+    <path d="M841 234h54m155-10h42m-175-7h117m-401 10h83" stroke="#edf5e3" stroke-width="4" stroke-linecap="round"/>
+    <path d="M926 197h108l-20 17h-71Z" fill="#87543d"/>
+    <path d="M981 197V92" stroke="#365a51" stroke-width="4"/>
+    <path d="M973 100v87h-58Z" fill="#f7dfac"/>
+    <path d="M989 113v74h42Z" fill="#efb37a"/>
+    <use href="#grove" transform="translate(1336 212) scale(.89)"/>
+    <path d="M0 172Q335 183 687 280L0 320ZM1600 166Q1374 180 1026 262L1600 291Z" fill="url(#grass)"/>
+    <path d="M0 211Q307 181 852 280T1600 208V320H0Z" fill="#d4dec4"/>
+    <use href="#foot"/>
+  </g>
+</svg>

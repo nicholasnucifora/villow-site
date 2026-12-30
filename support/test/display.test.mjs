@@ -14,7 +14,7 @@ test('converted estimates use up to two decimals, respecting currencies without 
   assert.equal(roundedEstimate(5, 0.6), 3);
   assert.equal(roundedEstimate(12.34, 0.657), 8.11);
   assert.match(money(10), /A\$10/);
-  assert(!money(1002, 'JPY', true).includes('.'));
+  assert(!money(1002, 'JPY', 'symbol').includes('.'));
   for (const invalid of [0, -1, Infinity, NaN]) assert.throws(() => roundedEstimate(5, invalid));
 });
 

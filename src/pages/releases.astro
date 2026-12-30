@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import ReleaseEntry from '../components/ReleaseEntry.astro';
+import {releases} from '../lib/release-history';
+import {windowsDownload} from '../lib/releases.mjs';
+
+const setup = releases.find(release => release.product === 'setup');
+const sections = [
+  {product: 'app', title: 'Web app'},
+  {product: 'setup', title: 'Villow Setup for Windows'},
+];
+---
+<Base title="Release notes" description="Changes to the Villow web app and Windows Setup, including required security updates and the latest Setup download." path="/releases">
+  <div class="release-page container">
+    <header>
+      <h1>Release notes</h1>
+      <p class="release-lead">What changed in Villow, and when to update.</p>
+    </header>
+    <aside class="release-guide" aria-label="How to update">
+      <h2>Updating your Villow</h2>
+      <p>Open Villow Setup on the Windows PC and user account you used to set up your Villow. Choose <strong>Check for updates</strong>. When Setup offers a compatible update, choose <strong>Update my app</strong>.</p>
+      <p>If you need Setup again, <a href="#setup">check for a Windows download</a>. If you installed the web app by hand, use your deployment’s update procedure. If you joined someone else’s Villow, the person who hosts it handles the update.</p>
+      <details class="update-help"><summary>My installation or update is missing</summary>
+        <p>If an update was interrupted, reopen Setup and choose <strong>Resume update</strong> when offered. If Setup shows the welcome screen, check that you opened the same edition under the original Windows account before starting a new installation. A re-download alone cannot recover missing credentials.</p>
+      </details>
+    </aside>
+    {sections.map(({product, title}) => {
+      const history = releases.filter(release => release.product === product);
+      const securityFix = history.find(release => release.priority === 'security');
+      return <section id={product} aria-labelledby={`${product}-heading`}>
+        <h2 id={`${product}-heading`}>{title}</h2>
+        {securityFix && <p class="security-advice">If your {product === 'app' ? 'web app' : 'Windows Setup'} version is older than <strong>{securityFix.version}</strong>, it needs a security update.</p>}
+        {product === 'setup' && (setup ? <div class="windows-download">
+          <a class="btn btn--primary" href={windowsDownload(setup)}>Download Villow Setup {setup.version} for Windows</a>
+          <p>Double-click the x64 installer, then open Villow Setup from the Start menu.</p>
+          <details><summary>Installer checksum (SHA-256)</summary><code>{setup.windows.sha256}</code></details>
+        </div> : <p>A public Windows installer is not available yet.</p>)}
+        {product === 'app' && !history.length && <p>The first web app release will appear here.</p>}
+        {history.length > 0 && <ol class="release-list" aria-label={`${title} releases, newest version first`}>
+          {history.slice(0, 3).map(release => <ReleaseEntry release={release} />)}
+        </ol>}
+        {history.length > 3 && <details class="older-releases">
+          <summary>Earlier {product === 'app' ? 'web app' : 'Windows Setup'} releases ({history.length - 3})</summary>
+          <ol class="release-list" start={4}>{history.slice(3).map(release => <ReleaseEntry release={release} />)}</ol>
+        </details>}
+      </section>;
+    })}
+  </div>
+</Base>
+<style>
+  .release-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem) 0; }
+  .release-lead { font-size: 1.15rem; margin-top: .75rem; }
+  .release-guide { background: var(--color-surface); border-radius: 20px; margin-top: 2rem; padding: clamp(1.25rem, 4vw, 2rem); }
+  .release-page .release-guide h2 { font-size: 1.35rem; }
+  .release-guide p, .windows-download p { margin-top: .65rem; }
+  .update-help { margin-top: .85rem; }
+  .update-help summary { cursor: pointer; font-weight: 600; }
+  .release-page section { margin-top: 2.75rem; scroll-margin-top: 3rem; }
+  .release-page section > h2 { margin-bottom: 1rem; }
+  .release-list { list-style: none; padding: 0; margin: 0; }
+  .security-advice { background: #fbe7d2; color: #7a3d13; border-radius: .65rem; padding: .65rem 1rem; margin: 0 0 1rem; }
+  .older-releases summary { cursor: pointer; padding: .75rem 0; }
+  .windows-download { margin-bottom: 1.25rem; }
+  .windows-download summary { cursor: pointer; }
+  .windows-download code { overflow-wrap: anywhere; }
+</style>
