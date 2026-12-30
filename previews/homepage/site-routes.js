@@ -3,6 +3,7 @@ import {deviceArtStudies} from './homepage-control-presets.js';
 
 export const selectedConceptPreset = 'g';
 export const conceptStudies = [[selectedConceptPreset, 'Content-fit box'], ['i', 'Notebook'], ['j', 'By theme']];
+export const timePageTitle = 'Watch time and limits';
 export const selectedTimePreset = 'u';
 export const timeStudies = [[selectedTimePreset, 'By product']];
 export const retiredTimeStudies = {
@@ -13,21 +14,15 @@ export const retiredTimeStudies = {
 };
 export const retiredConceptPresets = ['a', 'b', 'c', 'd', 'e', 'f', 'h'];
 export const selectedSupportPreset = 'j';
-// X is the selected comparison. The other tabs only vary its invitation.
-export const setupStudies = [
-  ['x', 'Still deciding', '/download'],
-  ['aa', 'Short', '/previews/setup-short'],
-  ['ab', 'Hands-on', '/previews/setup-hands-on'],
-  ['ac', 'No setup', '/previews/setup-no-install'],
-];
-export const selectedSetupPreset = setupStudies.find(([, ,path])=>path==='/download')[0];
+export const selectedSetupPreset = 'x';
+export const setupStudies = [[selectedSetupPreset, 'Still deciding', '/download']];
 export const retiredSetupStudies = {
   b:'highlight', c:'filter', d:'ask-first', e:'quick-scan', f:'in-your-words',
   g:'details', h:null, i:'in-practice', j:'checklist', k:'simple-link', l:'two-demos',
   m:'week-preview', n:null, o:'original', p:'live-preview',
   q:'three-columns', r:'corner-title', s:'symbol-key', t:'weighted',
   u:'shared-centre', v:'left-edge', w:'compact',
-  y:'examples', z:'by-product',
+  y:'examples', z:'by-product', aa:'short', ab:'hands-on', ac:'no-install',
 };
 
 export const siteRoutes = {

@@ -32,6 +32,6 @@ test('every saved page has exactly one shared page footer with the right scope',
   if(secondaryStudyRoutes.includes(file))assert.ok(html.indexOf(shared[0])>html.indexOf('</main>'),`${file} footer follows main content`);
   assert.equal(applyPreviewFooter(html),html,`${file} stays stable on sync`);
   const choice=previewPages.setup.presets.find(([key])=>file===`setup-${key}.html`);
-  if(choice)assert.ok(html.includes(localizePreviewLinks(setupChoices(choice[0]))),`${file} keeps the complete table and viewing habits link`);
+  if(choice)assert.ok(html.includes(localizePreviewLinks(setupChoices())),`${file} keeps the complete table and watch time link`);
  }
 });

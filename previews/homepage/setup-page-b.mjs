@@ -41,7 +41,7 @@ export function setupPageBodyB() {
   <aside class="setup-habits" aria-labelledby="setup-habits-title">
    <h2 id="setup-habits-title">Still unsure?</h2>
    <p>Try the app’s charts and YouTube limits before you choose.</p>
-   <a href="time-u.html" data-keep-preset>Explore viewing habits <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+   <a href="time-u.html" data-keep-preset>See Villow in action <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
   </aside>
  </section>`;
 }

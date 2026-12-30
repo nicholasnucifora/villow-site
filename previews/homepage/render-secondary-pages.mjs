@@ -11,7 +11,7 @@ import {helpPageBody} from './help-page-a.mjs';
 import {contactPageBody} from './contact-form.mjs';
 import {partnersPageBody} from './partners-page.mjs';
 import {conceptsPageBodyB} from './concepts-page-b.mjs';
-import {conceptStudies,selectedSupportPreset,setupStudies,selectedTimePreset} from './site-routes.js';
+import {conceptStudies,selectedSupportPreset,selectedSetupPreset,selectedTimePreset,timePageTitle} from './site-routes.js';
 import {timeTourBody} from './time-tour.mjs';
 import {conceptStudyBody} from './concept-studies.mjs';
 import {applyFooterSpidey} from './footer-spidey-markup.mjs';
@@ -23,16 +23,16 @@ const header = () => previewHeader();
 const footer = (label,preset) => `<footer class="sp-footer" aria-label="Footer"><div class="sp-width"><div class="sp-footer-inner"><div class="sp-footer-project"><a class="sp-footer-brand" href="https://fixtheweb.org"><img src="assets/fixtheweb-spider.svg" width="37" height="37" alt=""><span>A Fix the Web project</span></a><p>Villow is an app for YouTube, made by Fix the Web to show what better looks like.</p></div><nav class="sp-footer-nav" aria-label="Footer navigation"><div><h2>Villow</h2><ul><li><a href="setup-a.html">Get started</a></li><li><span>Running your Villow</span></li><li><span>About</span></li></ul></div><div><h2>Help</h2><ul><li><span>FAQ</span></li><li><span>Privacy</span></li><li><span>Terms</span></li><li><a href="mailto:support@villow.app">Contact</a></li></ul></div><div><h2>Community</h2><ul><li><span>Discord</span></li><li><span>Reddit</span></li><li><span>How to help</span></li></ul></div><div><h2>Project</h2><ul><li><span>GitHub</span></li><li><a href="https://fixtheweb.org">fixtheweb.org</a></li></ul></div></nav><div class="sp-footer-bottom"><span>This site uses no analytics.</span><span>${label} · ${preset.toUpperCase()} · Local preview</span></div></div><p class="sp-footer-disclaimer">Villow uses YouTube’s videos and official player. An independent project, not affiliated with, endorsed by, or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.</p></div></footer>`;
 const pages = [
  {
-  key:'time',preset:selectedTimePreset,title:'Viewing habits',className:'time-u time-explore',
+  key:'time',preset:selectedTimePreset,title:timePageTitle,className:'time-u time-explore',
   body:timeTourBody,js:'time-tour.js',
   css:['time-page.css','time-examples.css','time-tour.css','time-layouts.css','time-extension.css','time-topics.css'],
  },
- ...setupStudies.map(([preset])=>({
-  key:'setup',preset,title:'Set up your feed',
-  body:()=>setupChoices(preset),
+ {
+  key:'setup',preset:selectedSetupPreset,title:'Set up your feed',
+  body:setupChoices,
   css:['setup-page-b.css','setup-extension-guide-b.css','setup-choices.css'],
   js:'setup-choices.js',
- })),
+ },
  {key:'setup',navigationKey:'setup-instructions',preset:'b',fileName:'setup-instructions-b.html',title:'Setup instructions',body:setupInstructionsBodyB,css:['setup-page-a.css','setup-page-b.css','setup-extension-guide-b.css','assets/extension-story-demo/extension-story-demo.css'],js:'setup-instructions-b.js',className:'setup-b-preview'},
  {key:'setup',navigationKey:'setup-instructions',preset:'b',fileName:'manual-setup.html',title:'Set up Villow manually',body:manualSetupBody,css:['setup-manual.css'],js:'setup-manual.js'},
  {key:'setup',navigationKey:'setup-hosting',preset:'b',fileName:'setup-hosting-b.html',title:'Hosting your Villow',body:setupHostingBodyB,css:['setup-page-a.css','setup-page-b.css','hosting-guide-b.css'],js:'setup-hosting-b.js',className:'setup-b-preview setup-hosting-preview'},

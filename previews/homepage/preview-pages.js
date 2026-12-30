@@ -1,5 +1,5 @@
 import {controlStudies} from './homepage-control-presets.js';
-import {conceptStudies,mainSiteURL,selectedConceptPreset,selectedSetupPreset,selectedSupportPreset,selectedTimePreset,setupStudies,timeStudies} from './site-routes.js';
+import {conceptStudies,mainSiteURL,selectedConceptPreset,selectedSetupPreset,selectedSupportPreset,selectedTimePreset,setupStudies,timePageTitle,timeStudies} from './site-routes.js';
 
 // 34 is the selected homepage.
 export const homeStudies = [...controlStudies];
@@ -12,7 +12,7 @@ export const previewPages = {
  setup:{label:'Set up your feed',summary:'Set up your feed previews',selectedPreset:selectedSetupPreset,presets:setupStudies},
  'setup-instructions':{label:'Setup instructions',summary:'Setup instructions previews',presets:[['b','Setup']],companionRoutes:['manual-setup.html']},
  'setup-hosting':{label:'Hosting your Villow',summary:'Hosting your Villow previews',presets:[['b','Owner guide'],['c','Host essentials'],['d','Hosting, simplified']]},
- time:{label:'Viewing habits',summary:'Viewing habits previews',selectedPreset:selectedTimePreset,presets:timeStudies},
+ time:{label:timePageTitle,summary:`${timePageTitle} previews`,selectedPreset:selectedTimePreset,presets:timeStudies},
  concepts:{label:'Design concepts',summary:'Design concepts previews',selectedPreset:selectedConceptPreset,presets:conceptStudies},
  help:{label:'Get involved',summary:'Get involved previews',selectedPreset:selectedSupportPreset,presets:[[selectedSupportPreset,'Honey light']]},
  contact:{label:'Contact',summary:'Contact previews',presets:[['a','Send a message']]},

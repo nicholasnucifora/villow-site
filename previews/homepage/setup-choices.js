@@ -38,10 +38,10 @@ function pinComparisonHead() {
 }
 pinComparisonHead();
 
-// While comparing the invitations, keep the reader at that end of the page.
+// Keep the preview shortcut and the X link in sync with the open guide.
 if (rail) {
   const invite = document.getElementById('setup-habits');
-  const tabs = rail.querySelectorAll('.preview-tabs a');
+  const tab = rail.querySelector('.preview-tabs a[aria-current="page"]');
   const devices = document.querySelector('.ways-steps .sg-devices');
   const jump = document.createElement('button');
   jump.className = 'ways-jump';
@@ -52,7 +52,7 @@ if (rail) {
   motion.replaceWith(tools);
   tools.append(motion,jump);
   let atInvite, lastPath, lastDevice;
-  function syncTabs() {
+  function syncRail() {
     const readingEnd = window.scrollY > 90 && invite.getBoundingClientRect().top < innerHeight * .7;
     const path = table.querySelector('tfoot [data-selected]')?.dataset.path;
     const device = path === 'extension' ? devices.querySelector('[aria-pressed=true]')?.dataset.device : undefined;
@@ -61,28 +61,26 @@ if (rail) {
     lastPath = path;
     lastDevice = device;
     jump.textContent = atInvite ? 'Comparison ↑' : 'Still unsure? ↓';
-    for (const tab of tabs) {
-      const url = new URL(tab.href);
-      if (path) url.searchParams.set('path',path);
-      else url.searchParams.delete('path');
-      if (device && device !== 'computer') url.searchParams.set('device',device);
-      else url.searchParams.delete('device');
-      url.hash = atInvite ? invite.id : '';
-      tab.href = url.href;
-    }
+    const url = new URL(tab.href);
+    if (path) url.searchParams.set('path',path);
+    else url.searchParams.delete('path');
+    if (device && device !== 'computer') url.searchParams.set('device',device);
+    else url.searchParams.delete('device');
+    url.hash = atInvite ? invite.id : '';
+    tab.href = url.href;
   }
-  const selection = new MutationObserver(syncTabs);
+  const selection = new MutationObserver(syncRail);
   selection.observe(table.tFoot,{subtree:true,attributeFilter:['data-selected']});
   selection.observe(devices,{subtree:true,attributeFilter:['aria-pressed']});
   jump.onclick = () => {
     const bounds = invite.getBoundingClientRect();
     scrollSetupTo(atInvite ? 0 : scrollY + bounds.top + (bounds.height - innerHeight)/2);
-    syncTabs();
+    syncRail();
   };
-  window.addEventListener('scroll',syncTabs,{passive:true});
-  window.addEventListener('resize',syncTabs);
-  window.addEventListener('pageshow',syncTabs);
-  syncTabs();
+  window.addEventListener('scroll',syncRail,{passive:true});
+  window.addEventListener('resize',syncRail);
+  window.addEventListener('pageshow',syncRail);
+  syncRail();
 }
 
 let active;

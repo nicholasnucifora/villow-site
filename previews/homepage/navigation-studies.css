@@ -24,6 +24,9 @@
 /* 34 uses the approved Nunito typography. */
 [data-directory-variant="34"]{--nav-font:'Navigation Nunito',sans-serif;--nav-weight:450;--nav-size:15px;--nav-heading-weight:650;--nav-heading-size:15.5px}
 body:has([data-study-page="home"][data-preview="34"]) footer.shared-preview-footer{--nav-heading-weight:500}
+@media(min-width:701px){
+ [data-directory-variant="34"] .n-footer-nav{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) repeat(2,minmax(0,1fr))}
+}
 @media(max-width:1100px) and (min-width:851px){
  [data-directory-variant] .site-directory-content{grid-template-columns:240px minmax(0,1fr);gap:28px}
  [data-directory-variant] .n-footer-nav{column-gap:16px}

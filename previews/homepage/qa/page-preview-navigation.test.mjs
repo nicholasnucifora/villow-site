@@ -31,7 +31,7 @@ homeStudies.pop(); previewPages.setup.presets.pop();
 
 const pageKeys=['home','setup','setup-instructions','setup-hosting','time','concepts','help','contact','partners'];
 assert.deepEqual(secondaryStudyRoutes,[
- 'setup-x.html','setup-aa.html','setup-ab.html','setup-ac.html',
+ 'setup-x.html',
  'setup-instructions-b.html','manual-setup.html','setup-hosting-b.html','setup-hosting-c.html','setup-hosting-d.html',
  'time-u.html',
  'concepts-g.html','concepts-i.html','concepts-j.html',
@@ -61,7 +61,7 @@ for(const page of pageKeys){
  }else{
   assert.equal((presets.match(/<a /g)||[]).length,previewPages[page].presets.length,'Each page advertises its current designs');
   if(page==='concepts')assert.ok(presets.includes('G</span><span class="preview-tab-name">&nbsp;· Content-fit box'));
-  if(page==='setup')assert.deepEqual([...presets.matchAll(/aria-label="Version ([^"]+)"/g)].map(m=>m[1]),['X: Still deciding','AA: Short','AB: Hands-on','AC: No setup']);
+  if(page==='setup')assert.deepEqual([...presets.matchAll(/aria-label="Version ([^"]+)"/g)].map(m=>m[1]),['X: Still deciding']);
   assert.ok(!rail.includes('study-navigation-scroll.js'),'Secondary pages do not use homepage landmarks');
  }
  // Removing the enhancement scripts leaves a native picker and ordinary links.
@@ -72,6 +72,10 @@ assert.throws(()=>pageStudyNavigation('home'),/Use studyNavigation/);
 assert.throws(()=>pageStudyNavigation('setup','zz'),/Unknown setup preset/);
 assert.throws(()=>previewPageURL('invented'),/Unknown preview page/);
 const setupX=pageStudyNavigation('setup','x');
+for (const preset of ['aa','ab','ac']) {
+ assert.throws(()=>previewPageURL('setup',preset),/Unknown setup preset/);
+ assert.equal(latestPreviewURL(`setup-${preset}.html?path=both#setup-steps`),`${previewPageURL('setup')}?path=both#setup-steps`);
+}
 assert.ok(setupX.includes(`href="${previewPageURL('setup','x')}" aria-label="Version X: Still deciding" aria-current="page"`));
 assert.equal((setupX.match(/<nav class="preview-tabs"[\s\S]*?<\/nav>/)[0].match(/aria-current="page"/g)||[]).length,1);
 const conceptsG=pageStudyNavigation('concepts','g');
@@ -128,7 +132,7 @@ for(const name of ['index',...homeStudies.map(([key])=>key),...secondaryStudyRou
   assert.ok(region.includes(`<a href="${previewPageURL('help')}"><span>Get involved</span></a>`),`${name} links to the broad involvement page`);
 
   assert.ok(region.includes(`<h2>Project</h2><ul><li><a href="${previewPageURL('concepts')}"><span>Design concepts</span></a></li><li><a href="/releases">`),`${name} puts Design concepts first under Project`);
-  assert.ok(region.includes(`<a href="${previewPageURL('time')}"><span>Viewing habits</span></a>`));
+  assert.ok(region.includes(`<a href="${previewPageURL('time')}"><span>Watch time and limits</span></a>`));
   assert.equal((region.match(/href="https:\/\/fixtheweb\.org"/g)||[]).length,1);
   assert.match(region, /A Fix the Web project<\/span><svg aria-hidden="true"/);
   assert.ok(!region.includes('<li><span>Preview</span></li>'),`${name} removes the Preview placeholder`);

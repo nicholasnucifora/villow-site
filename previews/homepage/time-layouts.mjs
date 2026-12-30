@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+import {timePageTitle} from './site-routes.js';
 import {shortcut} from './time-journey.mjs';
 import {viewCopy} from './time-guide-copy.js';
 import {extensionExamples} from './time-extension.mjs';
@@ -61,8 +62,8 @@ export function habitsLayout(parts){
   ];
   const subjects = [...topics,['extension','YouTube limits']];
   return `<header class="hb-intro">
-    <h1>Viewing habits</h1>
-    <p><strong>You don’t need to use every tool.</strong> Here are a few we’re testing to help you see where your time goes and what feels worth watching.</p>
+    <h1>${timePageTitle}</h1>
+    <p><strong>See where your time goes</strong> and what feels worth watching. Then set your own daily limits or choose which hours to keep free.</p>
   </header>
   <div class="hb-desk" id="explore">
     ${topicNav()}

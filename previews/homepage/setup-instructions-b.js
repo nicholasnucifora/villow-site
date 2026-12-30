@@ -1,7 +1,7 @@
 import {initialiseExtensionGuides} from './setup-extension-guide-b.js';
 import {createSetupTransition} from './setup-transitions.js';
 import './setup-motion.js';
-import {previewPageURL,previewPages} from './preview-pages.js';
+import {previewPageURL} from './preview-pages.js';
 
 const descriptions = {
  web: ['Set up or join a Villow.', 'Create your own private Villow, or join one run by someone you trust.'],
@@ -39,9 +39,7 @@ function renderPath(path) {
   link.href = url.href;
  });
  document.querySelectorAll('.setup-instructions-back').forEach(link => {
-  const from = new URLSearchParams(location.search).get('from');
-  const preset = from && previewPages.setup.presets.some(([key])=>key===from) ? from : undefined;
-  link.href = previewPageURL('setup',preset);
+  link.href = previewPageURL('setup');
  });
  displayedPath = path;
 }

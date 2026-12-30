@@ -2,7 +2,6 @@ import {setupChoiceIcons} from './setup-choice-icons.mjs';
 import {setupWebOptionsB} from './setup-web-options-b.mjs';
 import {extensionGuideB} from './setup-extension-guide-b.mjs';
 import {comparisonRows} from './setup-choice-copy.mjs';
-import {selectedSetupPreset} from './site-routes.js';
 
 const choices = [
   {path:'web', title:'Villow app', action:'Get the app'},
@@ -19,14 +18,13 @@ function responsiveLabel(wide,short) {
   return `<span class="wide-label">${wide}</span><span class="short-label">${short}</span>`;
 }
 
-function actionLink({path,action},preset) {
-  const returnPreset = preset===selectedSetupPreset?'':`&amp;from=${preset}`;
+function actionLink({path,action}) {
   const short = {web:'Get app',extension:'Get extension',both:'Get both'};
   const label = responsiveLabel(action,short[path]);
-  return `<a class="sp-button" href="setup-instructions-b.html?path=${path}${returnPreset}">${label}<span class="ways-collapse">Hide setup</span></a>`;
+  return `<a class="sp-button" href="setup-instructions-b.html?path=${path}">${label}<span class="ways-collapse">Hide setup</span></a>`;
 }
 
-function comparisonTable(preset) {
+function comparisonTable() {
   const shortTitles = {web:'App',extension:'Extension',both:'Both'};
   const mark = value => {
     if (typeof value==='string') return value;
@@ -44,7 +42,7 @@ function comparisonTable(preset) {
     <tbody>${comparisonRows.map(([label,...values])=>`
       <tr><th scope="row">${label}</th>${choices.map(({path},i)=>`<td data-path="${path}">${mark(values[i])}</td>`).join('')}</tr>`).join('')}
     </tbody>
-    <tfoot><tr><td></td>${choices.map(choice=>`<td data-path="${choice.path}">${actionLink(choice,preset)}</td>`).join('')}</tr></tfoot>
+    <tfoot><tr><td></td>${choices.map(choice=>`<td data-path="${choice.path}">${actionLink(choice)}</td>`).join('')}</tr></tfoot>
   </table>`;
 }
 
@@ -78,33 +76,16 @@ function inlineSetup() {
   </section>`;
 }
 
-// One quiet invitation to the shared app and extension examples.
-function invitation(preset) {
-  const [title,description,action] = {
-    x:['Still deciding?', 'Compare the app and extension with interactive examples.', 'See Villow in action'],
-    aa:['Still deciding?', '', 'See Villow in action'],
-    ab:['Still deciding?', 'Explore viewing stats and see how YouTube limits work.', 'Try the examples'],
-    ac:['Want a closer look?', 'Try the app and extension without installing anything.', 'Explore viewing habits'],
-  }[preset];
-  const prompt = preset === 'x'
-    ? `<p><strong>${title}</strong> ${description}</p>`
-    : `<div>
-      <h2>${title}</h2>${description ? `
-      <p>${description}</p>` : ''}
-    </div>`;
-  return `<aside class="ways-invite" id="setup-habits" data-invite="${preset}" aria-label="Preview Villow">
-    ${prompt}
-    <a class="setup-habits" href="time-u.html">${action} ${arrow}</a>
-  </aside>`;
-}
-
-export function setupChoices(preset) {
+export function setupChoices() {
   return `<section class="sp-width ways" data-chooser="x" aria-labelledby="setup-title">
     <div class="ways-intro"><h1 id="setup-title" tabindex="-1">Three ways to use Villow.</h1></div>
-    ${comparisonTable(preset)}
+    ${comparisonTable()}
   </section>
   <div class="ways-end">
     ${inlineSetup()}
-    ${invitation(preset)}
+    <aside class="ways-invite" id="setup-habits" data-invite="x" aria-label="Preview Villow">
+      <p><strong>Still deciding?</strong> Compare the app and extension with interactive examples.</p>
+      <a class="setup-habits" href="time-u.html">See Villow in action ${arrow}</a>
+    </aside>
   </div>`;
 }

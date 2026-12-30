@@ -41,37 +41,28 @@ test('X keeps customisable limits green and explains only the mobile extension e
   assert.match(instructions,/doesn’t run in the YouTube app/);
 });
 
-test('each setup invitation keeps a single viewing habits action and the same install choices', () => {
-  const variants = [['x','download'],['aa','previews/setup-short'],['ab','previews/setup-hands-on'],['ac','previews/setup-no-install']];
-  const table = html => html.match(/<tbody>[\s\S]*?<\/tbody>/)[0];
-  const baseline = table(renderDesignPage('download'));
-  for (const [key,path] of variants) {
-    const guide = renderDesignPage(path).match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-    assert.equal(table(guide),baseline);
-    assert.equal((guide.match(/id="setup-habits"/g)||[]).length,1);
-    assert.match(guide,/class="setup-habits" href="\/time-usage"/);
-    const actions=[...guide.matchAll(/href="\/setup-instructions\?path=(\w+)(?:&amp;from=(\w+))?"/g)].map(m=>m.slice(1));
-    assert.deepEqual(actions,['web','extension','both'].map(path=>[path,key==='x'?undefined:key]));
-    assert.equal((guide.match(/<h1 id="setup-title" tabindex="-1">Three ways to use Villow\.<\/h1>/g)||[]).length,1);
-    assert.match(guide,/<\/table>[\s\S]*?<section id="setup-steps"[^>]* hidden>[\s\S]*?<aside class="ways-invite"/);
-    assert.doesNotMatch(guide,/data-habit-preview|<dialog class="habit-preview"|habits-(?:blooms|sun)\.svg/);
-    assert.match(guide,/<h1[^>]*>[^<]+<\/h1>[\s\S]*?<table[\s\S]*?<thead><tr><td><\/td>/);
-    assert.doesNotMatch(guide,/ways-features|ways-key|ways-corner|ways-picker/);
-    assert.ok(guide.includes('data-invite="'+key+'"'));
-    assert.match(guide,/data-chooser="x"/);
-    const invitation = guide.match(/<aside class="ways-invite"[^>]*>([\s\S]*?)<\/aside>/)[1];
-    assert.equal((invitation.match(/<a /g)||[]).length,1);
-    assert.doesNotMatch(invitation,/habits-examples|habits-products/);
-    if (key === 'x') {
-      assert.match(invitation,/<p><strong>Still deciding\?<\/strong> Compare the app and extension with interactive examples\.<\/p>/);
-      assert.doesNotMatch(invitation,/<h2/);
-    } else if (key === 'aa') assert.doesNotMatch(invitation,/<p>/);
-    else if (key === 'ab') assert.match(invitation,/viewing stats.*YouTube limits/);
-    else assert.match(invitation,/without installing anything/);
-    assert.equal((guide.match(/class="ways-collapse">Hide setup/g)||[]).length,3);
-    const targets = [...invitation.matchAll(/class="setup-habits" href="([^"]+)"/g)].map(m=>m[1]);
-    assert.deepEqual(targets,['/time-usage']);
-  }
+test('X keeps the three setup paths and one Still deciding invitation', () => {
+  assert.deepEqual(setupStudies,[['x','Still deciding','/download']]);
+  const html = renderDesignPage('download');
+  const tabs = html.match(/<nav class="preview-tabs"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.equal((tabs.match(/<a /g)||[]).length,1);
+  assert.match(tabs,/aria-label="Version X: Still deciding" aria-current="page"/);
+  const guide = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const actions = [...guide.matchAll(/href="\/setup-instructions\?path=(\w+)"/g)].map(m=>m[1]);
+  assert.deepEqual(actions,['web','extension','both']);
+  assert.equal((guide.match(/<h1 id="setup-title" tabindex="-1">Three ways to use Villow\.<\/h1>/g)||[]).length,1);
+  assert.match(guide,/<\/table>[\s\S]*?<section id="setup-steps"[^>]* hidden>[\s\S]*?<aside class="ways-invite"/);
+  assert.doesNotMatch(guide,/data-habit-preview|<dialog class="habit-preview"|habits-(?:blooms|sun)\.svg/);
+  assert.match(guide,/<h1[^>]*>[^<]+<\/h1>[\s\S]*?<table[\s\S]*?<thead><tr><td><\/td>/);
+  assert.doesNotMatch(guide,/ways-features|ways-key|ways-corner|ways-picker/);
+  assert.match(guide,/data-chooser="x"/);
+  assert.equal((guide.match(/class="ways-collapse">Hide setup/g)||[]).length,3);
+  assert.equal((guide.match(/id="setup-habits"/g)||[]).length,1);
+  const invitation = guide.match(/<aside class="ways-invite"[^>]*>([\s\S]*?)<\/aside>/)[1];
+  assert.equal((invitation.match(/<a /g)||[]).length,1);
+  assert.doesNotMatch(invitation,/habits-examples|habits-products|<h2/);
+  assert.match(invitation,/<p><strong>Still deciding\?<\/strong> Compare the app and extension with interactive examples\.<\/p>/);
+  assert.match(invitation,/class="setup-habits" href="\/time-usage">See Villow in action/);
   assert.match(renderDesignPage('time-usage'),/class="hb-invitation"[\s\S]*?<a class="sp-button" href="\/download">Set up Villow/);
 });
 
@@ -104,9 +95,13 @@ test('Get started reuses the guides without a second product picker', () => {
 
 test('retired setup routes open the default without adding old layouts to the rail', () => {
   const html = renderDesignPage('download');
-  for (const [key,slug] of [['y','examples'],['z','by-product']]) {
+  for (const [key,slug] of [['y','examples'],['z','by-product'],['aa','short'],['ab','hands-on'],['ac','no-install']]) {
+    const path = '/previews/setup-'+slug;
     assert.equal(siteLink('setup-'+key+'.html'),'/download');
-    assert.equal(siteLink('/previews/setup-'+slug),'/download');
+    assert.equal(siteLink(path+'?path=both#setup-steps'),'/download?path=both#setup-steps');
+    assert.equal(designAliases[path],'/download');
+    assert.ok(!html.includes(path));
+    assert.equal(renderDesignPage(path.slice(1)),null);
   }
   for (const slug of ['highlight','filter','ask-first','quick-scan','in-your-words','details','in-practice','checklist','simple-link','two-demos','week-preview','original','closer-look','live-preview','three-columns','corner-title','symbol-key','left-edge','compact','weighted','shared-centre','middle-ground']) {
     const path = '/previews/setup-'+slug;
@@ -254,6 +249,9 @@ test('active pages retain presets, keep navigation local and use existing commun
     assert.match(await readFile(new URL(path.slice(1)+'.html',dist),'utf8'),/data-study-page="time" data-preview="u"/);
   }
   const guide = renderDesignPage('time-usage');
+  assert.match(guide,/<title>Watch time and limits · Villow/);
+  assert.match(guide,/<h1>Watch time and limits<\/h1>/);
+  assert.doesNotMatch(guide,/Viewing habits/i);
   assert.deepEqual([...guide.matchAll(/aria-label="Version ([^"]+)"/g)].map(m=>m[1]),['U: By product']);
   assert.doesNotMatch(guide,/time-reader|Enlarge|Sample activity|data-limit-day|time-usage\/(?:desktop\/)?(?:recent|ratings|channels)\./);
   assert.match(guide, /class="tu-channels"/);

@@ -74,7 +74,7 @@ blocks:
   - type: section
     id: this-website
     heading: This website
-    body: The site adds no analytics or advertising trackers. Cloudflare handles page and support-service requests. Contact messages are delivered through Resend, Stripe processes support payments, and optional Discord linking uses an identity/role connection and a temporary security cookie. The [website privacy policy](link:sitePrivacy) explains these records, public-sharing choices and removal options.
+    body: The site adds no analytics or advertising trackers. Cloudflare handles page and support-service requests. Stripe processes support payments. Optional Discord linking uses an identity and role connection and a temporary security cookie. The [website privacy policy](link:sitePrivacy) explains these records, public-sharing choices and removal options.
 
   - type: cards
     id: policies
@@ -82,7 +82,7 @@ blocks:
     items:
       - title: Villow app privacy policy · Draft
         href: link:appPrivacy
-        body: Google permissions, hosting, device storage, social and task data, retention and deletion. Includes the connected app's 16+ rule. This local revision is not yet effective.
+        body: Google permissions, hosting, device storage, social and task data, retention and deletion. Includes the connected app's 16+ rule. Explains current limits on deleting older and shared YouTube records.
       - title: Villow extension privacy policy
         href: link:extensionPrivacy
         body: Saved videos, local records, daily counts and settings synchronization with the instance you choose.

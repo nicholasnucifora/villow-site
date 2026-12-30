@@ -21,7 +21,7 @@ const server=createServer(async(req,res)=>{
   if(retiredHomeStudies.some(key=>name===`${key}.html`)){res.writeHead(302,{'Location':'/'+defaultPage+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
   // Old help links now open the matching inline answer. Browsers retain the fragment.
   if(name==='setup-hosting-troubleshooting-d.html'){res.writeHead(302,{'Location':'/setup-hosting-d.html'+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
-  if(name==='setup-a.html'||Object.keys(retiredSetupStudies).some(key=>name===`setup-${key}.html`)){res.writeHead(302,{'Location':new URL(previewPageURL('setup')).pathname,'Cache-Control':'no-store'});res.end();return;}
+  if(name==='setup-a.html'||Object.keys(retiredSetupStudies).some(key=>name===`setup-${key}.html`)){res.writeHead(302,{'Location':new URL(previewPageURL('setup')).pathname+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
   if(retiredConceptPresets.some(preset=>name===`concepts-${preset}.html`)){res.writeHead(302,{'Location':new URL(previewPageURL('concepts')).pathname+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
   if(Object.keys(retiredTimeStudies).some(key=>name===`time-${key}.html`)){res.writeHead(302,{'Location':new URL(previewPageURL('time')).pathname+new URL(req.url,'http://localhost').search,'Cache-Control':'no-store'});res.end();return;}
   // Serve saved homepage alternatives and actual secondary-page drafts only.
